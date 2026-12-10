@@ -85,6 +85,26 @@ module.exports = (sequelize, DataTypes) => {
             type: DataTypes.INTEGER,
             allowNull: true,
             defaultValue: null
+        },
+        // Transfers (helpers/transfer.js). urgent: served before the other waiting tickets (a NEW
+        // ticket heads its service's queue; a TRANSFERRED one is the agent's next customer).
+        // Cleared when an agent takes the ticket.
+        urgent: {
+            type: DataTypes.BOOLEAN,
+            allowNull: false,
+            defaultValue: false
+        },
+        // Sent to another service "to come back": the agent who wants the customer back, and
+        // the service to requeue in when that agent is not connected. Cleared on return.
+        returnAgentID: {
+            type: DataTypes.INTEGER,
+            allowNull: true,
+            defaultValue: null
+        },
+        returnServiceID: {
+            type: DataTypes.INTEGER,
+            allowNull: true,
+            defaultValue: null
         }
     });
 

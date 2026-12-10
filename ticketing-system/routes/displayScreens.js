@@ -95,6 +95,7 @@ router.get('/tickets/waiting', async (req, res) => {
       .split(',').map(v => parseInt(v, 10)).filter(Number.isFinite));
     const rows = store.tickets
       .filter(t => t.statusID === 0 && (!serviceIds.size || serviceIds.has(Number(t.serviceID))))
+      .sort((a, b) => (b.urgent ? 1 : 0) - (a.urgent ? 1 : 0)) // urgent transfers first, as they are called
       // Public endpoint: only what a screen needs
       .map(t => pick(t, ['id', 'number', 'label', 'serviceID', 'isPriority', 'createdAt']));
 

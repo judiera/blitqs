@@ -9,6 +9,7 @@
  *   ticketDetails(id)                           -> extra fields for GET /tickets/:id/details
  *   agentAction(agent)                          the agent calls a customer (await-ed)
  *   agentView(agent)                            -> agent as the ticket routing sees it
+ *   agentAvailable(agent)                       -> false when the agent is known to be away (not connected)
  *   start()                                     after the database and the memory store are ready
  *
  * GET /modules (public) tells the apps which edition runs and which modules are active, so they
@@ -18,7 +19,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const HOOKS = ['ticketCreated', 'ticketDetails', 'agentAction', 'agentView', 'start'];
+const HOOKS = ['ticketCreated', 'ticketDetails', 'agentAction', 'agentView', 'agentAvailable', 'start'];
 const registered = new Map(); // id -> { id, name, hooks, publicPreferences }
 let edition = 'community';
 let isActive = () => false;
@@ -75,6 +76,17 @@ function agentView(agent) {
     }, agent);
 }
 
+/**
+ * Can a ticket be sent to this agent? Community has no way to know: always true. A module
+ * (Pro presence) may answer false when the agent is not connected.
+ */
+function agentAvailable(agent) {
+    if (!agent) return false;
+    return withHook('agentAvailable').every(m => {
+        try { return m.hooks.agentAvailable(agent) !== false; } catch (err) { console.error(`[modules] ${m.id}.agentAvailable failed:`, err.message); return true; }
+    });
+}
+
 function start() {
     for (const m of registered.values()) {
         if (typeof m.hooks.start !== 'function') continue;
@@ -117,6 +129,6 @@ function load(app) {
 
 module.exports = {
     HOOKS, register, setEdition, has, info, load, start,
-    ticketCreated, ticketDetails, agentAction, agentView, isPublicPreference,
+    ticketCreated, ticketDetails, agentAction, agentView, agentAvailable, isPublicPreference,
     _reset: () => { registered.clear(); setEdition('community'); },
 };

@@ -23,6 +23,12 @@ number of git commits, so each commit is one build. Newest changes first.
   The installers include `TRADEMARKS.txt`; the Pro installer shows the licence agreement
   (`EULA-PRO.txt`) and must be accepted. Program properties and third-party notices no longer
   mention Apache 2.0.
+- **Transfers:** **Transfer** now offers *To a service* or *To an agent*. To a service, the customer
+  keeps their arrival time; **Urgent** puts them at the head of the queue. **Send the customer back
+  to me afterwards**: the agent of the other service (for example the cash desk) gets a **Send
+  back to …** button, and the first agent gets the customer at their next *Get Next Ticket*,
+  before the queue (Pro: if that agent is not connected, the customer heads their service's
+  queue). Accepting a transferred ticket now sets the counter and screens of the agent.
 - **Fix:** a licence file saved with a byte-order mark (Notepad, "UTF-8 with BOM") was refused as
   "not a BlitQS licence file".
 

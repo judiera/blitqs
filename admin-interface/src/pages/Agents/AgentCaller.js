@@ -92,6 +92,12 @@ const AgentCaller = () => {
   const [notes, setNotes] = useState('');
   const [showTransferModal, setShowTransferModal] = useState(false);
   const [selectedTransferAgent, setSelectedTransferAgent] = useState('');
+  // Transfer: to one agent, or to a service's queue (urgent = head of the queue,
+  // returnToMe = the customer comes back to me afterwards, e.g. after paying at the cash desk)
+  const [transferMode, setTransferMode] = useState('service');
+  const [transferService, setTransferService] = useState('');
+  const [transferUrgent, setTransferUrgent] = useState(false);
+  const [transferReturn, setTransferReturn] = useState(false);
   const [showHoldTickets, setShowHoldTickets] = useState(false);
   const [showTransferredTickets, setShowTransferredTickets] = useState(false);
   const [showRequeueModal, setShowRequeueModal] = useState(false);
@@ -649,36 +655,33 @@ const AgentCaller = () => {
     }
   };
 
+  const openTransferModal = () => {
+    setTransferMode('service');
+    setTransferService('');
+    setSelectedTransferAgent('');
+    setTransferUrgent(false);
+    setTransferReturn(false);
+    setShowTransferModal(true);
+  };
+
   const handleTransferTicket = async () => {
-    if (!currentTicket || !selectedTransferAgent) {
-      showMessage('Please select an agent to transfer to', true);
+    const toAgent = transferMode === 'agent';
+    if (!currentTicket?.id || (toAgent ? !selectedTransferAgent : !transferService)) {
+      showMessage(toAgent ? 'Please select an agent to transfer to' : 'Please select a service', true);
       return;
     }
-
     const ticketID = currentTicket.id;
-    if (!ticketID) {
-      showMessage('Invalid ticket ID', true);
-      return;
-    }
-
     try {
       setLoading(true);
       await saveNotes(ticketID); // before the transfer: the note is from this agent
+      await api.put(`/tickets/${ticketID}/transfer`, toAgent
+        ? { toAgentID: Number(selectedTransferAgent) }
+        : { toServiceID: Number(transferService), urgent: transferUrgent, returnToMe: transferReturn });
 
-      // First change status to TRANSFERRED
-      await api.put('/tickets/changeStatus', { 
-        ticketID, 
-        newStatusID: TICKET_STATUS.TRANSFERRED 
-      });
-      
-      // Then update agent assignment
-      await api.put(`/tickets/${ticketID}/assign`, {
-        agentID: selectedTransferAgent
-      });
-
-      showMessage('Ticket transferred successfully!');
+      showMessage(toAgent
+        ? 'Ticket transferred successfully!'
+        : `Sent to ${getServiceName(Number(transferService))}${transferUrgent ? ' (urgent)' : ''}${transferReturn ? ': it will come back to you' : ''}`);
       setShowTransferModal(false);
-      setSelectedTransferAgent('');
       setCurrentTicket(null);
       setNotes('');
       setSelectedWrapUpCode('');
@@ -692,6 +695,33 @@ const AgentCaller = () => {
     }
   };
 
+  /** The agent who sent this customer here wants them back (e.g. after the payment). */
+  const handleReturnTicket = async () => {
+    if (!currentTicket?.id) return;
+    const ticketID = currentTicket.id;
+    const name = agentName(currentTicket.returnAgentID);
+    try {
+      setLoading(true);
+      await saveNotes(ticketID);
+      const res = await api.put(`/tickets/${ticketID}/return`);
+      showMessage(res.data?.to === 'queue'
+        ? `${name} is not connected: the customer heads the queue of ${getServiceName(res.data.ticket?.serviceID)}`
+        : `Sent back to ${name}`);
+      setCurrentTicket(null);
+      setNotes('');
+      setSelectedWrapUpCode('');
+      setSelectedWrapUpCodes([]);
+      fetchCounts(agent);
+    } catch (err) {
+      console.error('Failed to send the ticket back:', err);
+      showMessage(err?.response?.data?.error || 'Failed to send the ticket back', true);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const agentName = (agentID) => agents.find(a => Number(a.agentID) === Number(agentID))?.agentName || 'the agent';
+
   const handleAcceptTransferredTicket = async (ticket) => {
     if (!ticket || !ticket.id) {
       showMessage('Invalid ticket', true);
@@ -700,12 +730,10 @@ const AgentCaller = () => {
 
     try {
       setLoading(true);
-      const response = await api.put('/tickets/changeStatus', { 
-        ticketID: ticket.id, 
-        newStatusID: TICKET_STATUS.ASSIGNED 
-      });
+      // Takes the ticket at this agent's counter (screens, SLA kept)
+      const response = await api.put(`/tickets/${ticket.id}/accept`);
       showMessage('Transferred ticket accepted successfully!');
-      const acceptedTicket = response.data.ticket || ticket;
+      const acceptedTicket = response.data || ticket;
       setCurrentTicket(acceptedTicket);
       
       // Reset wrap-up codes and fetch attached codes for this ticket
@@ -992,6 +1020,16 @@ const AgentCaller = () => {
 
                 {/* Action Buttons */}
                 <div className="action-buttons">
+                  {currentTicket.returnAgentID && Number(currentTicket.returnAgentID) !== Number(agent?.agentID) && (
+                    <button
+                      onClick={handleReturnTicket}
+                      disabled={loading}
+                      className="btn-primary"
+                      title="This agent asked to get the customer back when you are done"
+                    >
+                      ↪ Send back to {agentName(currentTicket.returnAgentID)}
+                    </button>
+                  )}
                   <button 
                     onClick={() => handleChangeStatus(TICKET_STATUS.CLOSED)}
                     disabled={loading}
@@ -1007,7 +1045,7 @@ const AgentCaller = () => {
                     ⏸ Put on Hold
                   </button>
                   <button 
-                    onClick={() => setShowTransferModal(true)}
+                    onClick={openTransferModal}
                     disabled={loading}
                     className="btn-info"
                   >
@@ -1283,24 +1321,64 @@ const AgentCaller = () => {
               <button className="modal-close" onClick={() => setShowTransferModal(false)}>✕</button>
             </div>
             <div className="modal-body">
-              <div className="form-group">
-                <label htmlFor="transferAgent">Select Agent to Transfer To:</label>
-                <select
-                  id="transferAgent"
-                  value={selectedTransferAgent}
-                  onChange={(e) => setSelectedTransferAgent(e.target.value)}
-                  className="form-control"
-                >
-                  <option value="">-- Select an agent --</option>
-                  {agents
-                    .filter(a => a.agentID !== agent?.agentID)
-                    .map(a => (
-                      <option key={a.agentID} value={a.agentID}>
-                        {a.agentName} {a.agentCounter && a.agentCounter !== 'none' ? `(${a.agentCounter})` : ''}
-                      </option>
-                    ))}
-                </select>
+              <div className="transfer-mode" role="radiogroup" aria-label="Transfer to">
+                <label className={transferMode === 'service' ? 'is-selected' : ''}>
+                  <input type="radio" name="transferMode" checked={transferMode === 'service'} onChange={() => setTransferMode('service')} />
+                  <span><strong>To a service</strong><small>Back in that service's queue, any of its agents can take the customer</small></span>
+                </label>
+                <label className={transferMode === 'agent' ? 'is-selected' : ''}>
+                  <input type="radio" name="transferMode" checked={transferMode === 'agent'} onChange={() => setTransferMode('agent')} />
+                  <span><strong>To an agent</strong><small>Only this agent; the customer waits in their "Transferred" list</small></span>
+                </label>
               </div>
+
+              {transferMode === 'service' ? (
+                <>
+                  <div className="form-group">
+                    <label htmlFor="transferService">Service:</label>
+                    <select
+                      id="transferService"
+                      value={transferService}
+                      onChange={(e) => setTransferService(e.target.value)}
+                      className="form-control"
+                    >
+                      <option value="">-- Select a service --</option>
+                      {services.map(service => (
+                        <option key={service.serviceCode} value={service.serviceCode}>
+                          [{service.serviceCode}] {service.description || service.title_en || `Service ${service.serviceCode}`}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <label className="transfer-option">
+                    <input type="checkbox" checked={transferUrgent} onChange={(e) => setTransferUrgent(e.target.checked)} />
+                    <span><strong>Urgent</strong>: must be served right away (head of the queue). Otherwise the customer keeps their arrival time.</span>
+                  </label>
+                  <label className="transfer-option">
+                    <input type="checkbox" checked={transferReturn} onChange={(e) => setTransferReturn(e.target.checked)} />
+                    <span><strong>Send the customer back to me afterwards</strong>: you get them at your next "Next" to finish the file.</span>
+                  </label>
+                </>
+              ) : (
+                <div className="form-group">
+                  <label htmlFor="transferAgent">Agent:</label>
+                  <select
+                    id="transferAgent"
+                    value={selectedTransferAgent}
+                    onChange={(e) => setSelectedTransferAgent(e.target.value)}
+                    className="form-control"
+                  >
+                    <option value="">-- Select an agent --</option>
+                    {agents
+                      .filter(a => a.agentID !== agent?.agentID)
+                      .map(a => (
+                        <option key={a.agentID} value={a.agentID}>
+                          {a.agentName} {a.agentCounter && a.agentCounter !== 'none' ? `(${a.agentCounter})` : ''}
+                        </option>
+                      ))}
+                  </select>
+                </div>
+              )}
             </div>
             <div className="modal-footer">
               <button 
@@ -1313,7 +1391,7 @@ const AgentCaller = () => {
               <button 
                 onClick={handleTransferTicket}
                 className="btn-primary"
-                disabled={loading || !selectedTransferAgent}
+                disabled={loading || (transferMode === 'agent' ? !selectedTransferAgent : !transferService)}
               >
                 Transfer Ticket
               </button>
@@ -1396,7 +1474,9 @@ const AgentCaller = () => {
                     <div key={ticket.id} className="ticket-item">
                       <div className="ticket-item-header">
                         <h3>Ticket #{ticketLabel(ticket)}</h3>
-                        {getStatusBadge(ticket.statusID)}
+                        {ticket.urgent
+                          ? <span className="status-badge returned" title='You asked to get this customer back: they come with your next "Next"'>Back to you</span>
+                          : getStatusBadge(ticket.statusID)}
                       </div>
                       <div className="ticket-item-details">
                         <p><strong>Service:</strong> {getServiceName(ticket.serviceID)}</p>

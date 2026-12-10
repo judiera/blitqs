@@ -119,6 +119,7 @@ const auth = authRouter.auth; // auth middleware
 
 // Définition des statuts de ticket
 const modules = require('../helpers/modules'); // optional modules (Pro): SMS, agent presence
+const transfer = require('../helpers/transfer'); // transfers to an agent / a service, return to the agent
 
 const TICKET_STATUS = {
     DRAFT: -1,
@@ -161,7 +162,7 @@ async function getAssignedTicket(agentID) {
 /** Oldest NEW ticket whose service is in `serviceIDs`, as a writable instance (or null). */
 async function oldestNewTicket(serviceIDs) {
     const wanted = new Set((serviceIDs || []).map(Number));
-    const [ticket] = store.tickets.filter(t => t.statusID === TICKET_STATUS.NEW && wanted.has(Number(t.serviceID)));
+    const [ticket] = transfer.urgentFirst(store.tickets.filter(t => t.statusID === TICKET_STATUS.NEW && wanted.has(Number(t.serviceID))));
     return ticket ? store.tickets.instance(ticket.id) : null;
 }
 
@@ -179,9 +180,12 @@ function findBreachedWaitingTicket() {
 
 /** screens: where the call is shown, "1,3" (null = all screens), normally those of the agent's counter. */
 async function assignTicket(ticket, agentID, counterName, screens) {
+    const wasWaiting = Number(ticket.statusID) === TICKET_STATUS.NEW;
     ticket.statusID = TICKET_STATUS.ASSIGNED;
+    ticket.urgent = false;
     ticket.agentID = agentID;
-    ticket.assignedAt = new Date(); // SLA: waiting ends, resolving starts
+    // SLA: waiting ends, resolving starts (a transferred ticket keeps its first taking)
+    if (wasWaiting || !ticket.assignedAt) ticket.assignedAt = new Date();
     ticket.showingLabel = 1;
     ticket.showTime = new Date(); // Record when shown on screen
     ticket.counterName = counterName;
@@ -212,6 +216,7 @@ async function requeueTicket(ticketID) {
     ticket.assignedAt = null;
     ticket.showingLabel = 0;
     ticket.screenId = null;
+    ticket.urgent = false;
     await ticket.save();
     await logHistory(ticket.id, ticket.statusID, ticket.agentID, ticket.serviceID, "REQUEUE");
     return ticket;
@@ -297,6 +302,11 @@ async function assignNextTicketToAgent(agentID, treatPriorityAsRegular) {
     let assignedTicket = await getAssignedTicket(agentID);
     if (assignedTicket) {
         return assignedTicket; // L'agent doit d'abord traiter ce ticket
+    }
+    // A customer sent back to this agent (helpers/transfer.js) comes before the queue
+    const returned = transfer.returnedFor(agentID);
+    if (returned) {
+        return await assignTicket(await store.tickets.instance(returned.id), agentID, agent.agentCounter, screensForAgent(agent));
     }
 
     let priorityServiceList = agent.priorityServiceCodeList;
@@ -846,6 +856,64 @@ router.put('/changeStatus', auth, async (req, res) => {
     }
 });
 
+/*
+ * Transfers (helpers/transfer.js), protected:
+ *   PUT /tickets/:id/transfer  { toAgentID }                                  to one agent
+ *                              { toServiceID, urgent?, returnToMe? }          to a service's queue
+ *   PUT /tickets/:id/return    back to the agent who asked for it (returnToMe)
+ *   PUT /tickets/:id/accept    the agent takes a ticket transferred to them
+ */
+const transferError = (res, err) => {
+    if (err instanceof transfer.TransferError) return res.status(err.status).json({ error: err.message });
+    console.error('Transfer error:', err);
+    return res.status(400).json({ error: 'An error occurred' });
+};
+
+router.put('/:id(\\d+)/transfer', auth, async (req, res) => {
+    try {
+        const { toAgentID, toServiceID, urgent, returnToMe } = req.body || {};
+        const byAgentID = req.agent && req.agent.agentID;
+        let ticket;
+        if (toAgentID !== undefined && toAgentID !== null && toAgentID !== '') {
+            ticket = await transfer.toAgent(req.params.id, Number(toAgentID), { byAgentID });
+        } else if (toServiceID !== undefined && toServiceID !== null && toServiceID !== '') {
+            ticket = await transfer.toService(req.params.id, Number(toServiceID), { urgent: !!urgent, returnToMe: !!returnToMe, byAgentID });
+        } else {
+            return res.status(400).json({ error: 'toAgentID or toServiceID is required' });
+        }
+        res.status(200).json(ticket);
+    } catch (err) {
+        transferError(res, err);
+    }
+});
+
+router.put('/:id(\\d+)/return', auth, async (req, res) => {
+    try {
+        const { ticket, to } = await transfer.returnToOrigin(req.params.id);
+        res.status(200).json({ ticket, to });
+    } catch (err) {
+        transferError(res, err);
+    }
+});
+
+router.put('/:id(\\d+)/accept', auth, async (req, res) => {
+    try {
+        const agentID = req.agent && req.agent.agentID;
+        const ticket = await store.tickets.instance(req.params.id);
+        if (!ticket) return res.status(404).json({ error: 'Ticket not found' });
+        if (Number(ticket.statusID) !== TICKET_STATUS.TRANSFERRED || Number(ticket.agentID) !== Number(agentID)) {
+            return res.status(400).json({ error: 'This ticket is not waiting for you' });
+        }
+        if (await getAssignedTicket(agentID)) {
+            return res.status(400).json({ error: 'Finish your current customer first' });
+        }
+        const agent = await findAgent(agentID);
+        res.status(200).json(await assignTicket(ticket, agentID, agent.agentCounter, screensForAgent(agent)));
+    } catch (err) {
+        transferError(res, err);
+    }
+});
+
 // Réinjection du ticket en file d'attente (protected)
 router.put('/requeue', auth, async (req, res) => {
     try {
@@ -1139,7 +1207,7 @@ router.get('/queue/:agentID', auth, async (req, res) => {
         const allAgents = store.agents.all().map(modules.agentView);
 
         // Get all new tickets in queue (oldest first, max 100)
-        const queueTickets = store.tickets.filter(t => t.statusID === TICKET_STATUS.NEW).slice(0, 100);
+        const queueTickets = transfer.urgentFirst(store.tickets.filter(t => t.statusID === TICKET_STATUS.NEW)).slice(0, 100);
 
         console.log('Found', queueTickets.length, 'new tickets in queue');
 

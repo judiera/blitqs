@@ -752,16 +752,22 @@
     <tbody>
       <tr><td><b class="ui">Close Ticket</b></td><td>The customer has been served.</td></tr>
       <tr><td><b class="ui">Put on Hold</b></td><td>The customer will come back later (missing document…).</td></tr>
-      <tr><td><b class="ui">Transfer</b></td><td>A colleague must take it: choose the agent, then <b class="ui">Transfer Ticket</b>.</td></tr>
+      <tr><td><b class="ui">Transfer</b></td><td>The customer must go through another service or a colleague. Choose:
+        <ul>
+          <li><b class="ui">To a service</b>: the customer goes back to that service’s queue, and any of its agents can take them. They keep their arrival time, so they pass everyone who came after them. Tick <b class="ui">Urgent</b> if they must be served right away (head of the queue). Tick <b class="ui">Send the customer back to me afterwards</b> to get them back.</li>
+          <li><b class="ui">To an agent</b>: one colleague; the ticket waits in their <b class="ui">Transferred</b> list.</li>
+        </ul></td></tr>
+      <tr><td><b class="ui">Send back to …</b></td><td>Shown when the colleague who sent you the customer asked to get them back: the customer returns to them and is served at their next <b class="ui">Get Next Ticket</b>, before the queue. If that colleague is not connected (Pro edition, agent presence), the customer heads the queue of their service.</td></tr>
       <tr><td><b class="ui">Requeue</b></td><td>Put back in the queue; if the customer chose the wrong service, select the right one before confirming.</td></tr>
       <tr><td><b class="ui">Revoke</b></td><td>Cancel (customer left, mistake).</td></tr>
     </tbody>
   </table>
+  <div class="note"><strong>Example</strong>A customer reports a lost SIM. Agent 1 registers the new SIM, then <b class="ui">Transfer</b> › <b class="ui">To a service</b> › Cash desk, ticking <b class="ui">Send the customer back to me afterwards</b>. Any cashier takes the payment, then clicks <b class="ui">Send back to Agent 1</b>: agent 1 gets the customer at their next ticket and finishes the file.</div>
   <h3>7.3 The lists</h3>
   <figure class="shot"><img src="img/caller-queue.jpg" alt="Queue list with type and possible agents" loading="lazy"><figcaption><b class="ui">Queue</b>: each waiting ticket, its type for you (<b class="ui">Priority</b>, <b class="ui">Regular</b>, <b class="ui">Not Eligible</b>) and the agents who can take it.</figcaption></figure>
   <ul>
     <li><b class="ui">Hold</b>: your tickets on hold → <b class="ui">Resume</b>.</li>
-    <li><b class="ui">Transferred</b>: tickets a colleague passed to you → <b class="ui">Accept &amp; Work</b>.</li>
+    <li><b class="ui">Transferred</b>: tickets a colleague passed to you → <b class="ui">Accept &amp; Work</b>. <b class="ui">Back to you</b> marks a customer you asked to get back: they are given to you automatically at your next <b class="ui">Get Next Ticket</b>.</li>
     <li><b class="ui">Queue Statistics</b> (on the right): open tickets, priority and regular queues, on hold, cancelled, closed today.</li>
   </ul>
   </section>

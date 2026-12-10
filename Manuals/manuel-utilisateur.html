@@ -752,16 +752,22 @@
     <tbody>
       <tr><td><b class="ui">Close Ticket</b></td><td>Le client a été servi.</td></tr>
       <tr><td><b class="ui">Put on Hold</b></td><td>Le client revient plus tard (document manquant…).</td></tr>
-      <tr><td><b class="ui">Transfer</b></td><td>Un collègue doit le prendre : choisissez l’agent, puis <b class="ui">Transfer Ticket</b>.</td></tr>
+      <tr><td><b class="ui">Transfer</b></td><td>Le client doit passer par un autre service ou un collègue. Choisissez :
+        <ul>
+          <li><b class="ui">To a service</b> : le client retourne dans la file de ce service, n’importe lequel de ses agents peut le prendre. Il garde son heure d’arrivée : il passe devant ceux arrivés après lui. Cochez <b class="ui">Urgent</b> s’il doit être servi tout de suite (tête de file). Cochez <b class="ui">Send the customer back to me afterwards</b> pour le récupérer ensuite.</li>
+          <li><b class="ui">To an agent</b> : un collègue précis ; le ticket attend dans sa liste <b class="ui">Transferred</b>.</li>
+        </ul></td></tr>
+      <tr><td><b class="ui">Send back to …</b></td><td>Visible quand le collègue qui vous a envoyé le client a demandé à le récupérer : le client lui revient et sera servi à son prochain <b class="ui">Get Next Ticket</b>, avant la file. S’il n’est pas connecté (édition Pro, présence des agents), le client passe en tête de la file de son service.</td></tr>
       <tr><td><b class="ui">Requeue</b></td><td>Remettre dans la file ; si le client s’est trompé de service, choisissez le bon avant de valider.</td></tr>
       <tr><td><b class="ui">Revoke</b></td><td>Annuler (client parti, erreur).</td></tr>
     </tbody>
   </table>
+  <div class="note"><strong>Exemple</strong>Un client déclare la perte de sa SIM. L’agent 1 enregistre la nouvelle SIM, puis <b class="ui">Transfer</b> › <b class="ui">To a service</b> › Caisse, en cochant <b class="ui">Send the customer back to me afterwards</b>. N’importe quel caissier encaisse, puis clique <b class="ui">Send back to Agent 1</b> : l’agent 1 retrouve le client à son prochain ticket et termine le dossier.</div>
   <h3>7.3 Les listes</h3>
   <figure class="shot"><img src="img/caller-queue.jpg" alt="Liste de la file d’attente avec type et agents possibles" loading="lazy"><figcaption><b class="ui">Queue</b> : chaque ticket en attente, son type pour vous (<b class="ui">Priority</b>, <b class="ui">Regular</b>, <b class="ui">Not Eligible</b>) et les agents qui peuvent le prendre.</figcaption></figure>
   <ul>
     <li><b class="ui">Hold</b> : vos tickets mis de côté → <b class="ui">Resume</b>.</li>
-    <li><b class="ui">Transferred</b> : les tickets qu’un collègue vous a passés → <b class="ui">Accept &amp; Work</b>.</li>
+    <li><b class="ui">Transferred</b> : les tickets qu’un collègue vous a passés → <b class="ui">Accept &amp; Work</b>. <b class="ui">Back to you</b> marque un client que vous aviez demandé à récupérer : il vous est donné automatiquement à votre prochain <b class="ui">Get Next Ticket</b>.</li>
     <li><b class="ui">Queue Statistics</b> (à droite) : tickets ouverts, files prioritaire et normale, mis de côté, annulés, clôturés aujourd’hui.</li>
   </ul>
   </section>

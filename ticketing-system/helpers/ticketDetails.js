@@ -72,6 +72,12 @@ function describeHistory(historyRows) {
             type = 'status'; label = 'Status changed';
         } else if (message === 'REQUEUE') {
             type = 'requeued'; label = 'Sent back to the queue';
+        } else if (message === 'URGENT') {
+            type = 'urgent'; label = 'Urgent: head of the queue';
+        } else if (message === 'RETURN REQUESTED') {
+            type = 'return-requested'; label = 'To be sent back to this agent afterwards';
+        } else if (message === 'RETURNED') {
+            type = 'returned'; label = 'Sent back to the agent';
         } else if (message === 'SCREEN CALL') {
             type = 'called'; label = 'Called on screen';
         } else if (message === 'SHOWED') {

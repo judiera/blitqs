@@ -928,6 +928,37 @@ button:disabled {
   }
 }
 
+/* Transfer: to a service or to an agent */
+.transfer-mode {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.transfer-mode label {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.transfer-mode label.is-selected { border-color: #0f6cbd; background: #ebf3fc; }
+.transfer-mode input { margin-top: 0.2rem; }
+.transfer-mode span { display: flex; flex-direction: column; gap: 0.15rem; }
+.transfer-mode small { color: #616161; line-height: 1.35; }
+.transfer-option {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin-top: 0.6rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.transfer-option input { margin-top: 0.2rem; }
+.status-badge.returned { background: #fde7c3; color: #8a4b00; }
+
 .modal-description {
   color: #4a5568;
   margin-bottom: 1.5rem;

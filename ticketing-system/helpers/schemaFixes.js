@@ -191,6 +191,28 @@ async function addTicketPrefixes() {
     return changed;
 }
 
+/**
+ * Transfers (added 2026-12-10, helpers/transfer.js): Tickets.urgent (head of the queue) and
+ * returnAgentID / returnServiceID (sent to another service, to come back to the agent).
+ */
+async function addTicketTransferFields() {
+    const qi = db.sequelize.getQueryInterface();
+    const table = tableName(db.Ticket);
+    const columns = await qi.describeTable(table);
+    let changed = false;
+    if (!columns.urgent) {
+        await qi.addColumn(table, 'urgent', { type: db.Sequelize.BOOLEAN, allowNull: false, defaultValue: false });
+        changed = true;
+    }
+    for (const name of ['returnAgentID', 'returnServiceID']) {
+        if (columns[name]) continue;
+        await qi.addColumn(table, name, { type: db.Sequelize.INTEGER, allowNull: true, defaultValue: null });
+        changed = true;
+    }
+    if (changed) console.log(`[SchemaFixes] added ${table}.urgent / returnAgentID / returnServiceID`);
+    return changed;
+}
+
 /** Tickets.screenId was one screen number; a call can now go to several screens ("1,3"). */
 async function ticketScreensAsList() {
     const qi = db.sequelize.getQueryInterface();
@@ -222,10 +244,11 @@ async function runSchemaFixes() {
     await addWrapUpCodeIsActive();
     await addTicketTokenID();
     await addTicketPrefixes();
+    await addTicketTransferFields();
     await ticketScreensAsList();
     await counterScreensAsList();
     await allowHistoryWithoutAgent();
     await backfillCreateHistory();
 }
 
-module.exports = { runSchemaFixes, addAgentAllowedCounters, addAgentPresence, addTicketAssignedAt, addTicketHoldTracking, addWrapUpCodeIsActive, addTicketTokenID, addTicketPrefixes, ticketScreensAsList, counterScreensAsList, allowHistoryWithoutAgent, backfillCreateHistory };
+module.exports = { runSchemaFixes, addAgentAllowedCounters, addAgentPresence, addTicketAssignedAt, addTicketHoldTracking, addWrapUpCodeIsActive, addTicketTokenID, addTicketPrefixes, addTicketTransferFields, ticketScreensAsList, counterScreensAsList, allowHistoryWithoutAgent, backfillCreateHistory };

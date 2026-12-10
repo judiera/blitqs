@@ -18,6 +18,7 @@
 const { Op } = require('sequelize');
 const db = require('../models');
 const store = require('./memoryStore');
+const { urgentFirst } = require('./transfer');
 
 const STATUS = { NEW: 0, ASSIGNED: 1, CLOSED: 4 };
 const DEFAULT_DURATION_S = 300;
@@ -87,7 +88,8 @@ async function buildCounterForecast({ depth = 3 } = {}) {
     return { ...a, counter: counter ? { id: counter.id, name: counter.name } : null };
   });
   const assigned = store.tickets.filter(t => t.statusID === STATUS.ASSIGNED);
-  const waiting = store.tickets.filter(t => t.statusID === STATUS.NEW);
+  // Same order as the agents' "Next": urgent transfers first, then by arrival
+  const waiting = urgentFirst(store.tickets.filter(t => t.statusID === STATUS.NEW));
   const durations = await loadDurations();
   const durationOf = (serviceID) => durations.byService[serviceID] ?? durations.overall;
 
