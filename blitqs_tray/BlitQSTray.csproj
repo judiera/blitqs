@@ -10,7 +10,7 @@
     <RootNamespace>BlitQSTray</RootNamespace>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <ApplicationVisualStyles>true</ApplicationVisualStyles>
-    <Copyright>Copyright 2026 Judie RAKOTONAVALONA. Apache License 2.0.</Copyright>
+    <Copyright>Copyright 2026 Judie RAKOTONAVALONA. GNU AGPL v3.0.</Copyright>
     <Product>BlitQS Tray</Product>
     <Description>Tray supervisor for the BlitQS services</Description>
   </PropertyGroup>

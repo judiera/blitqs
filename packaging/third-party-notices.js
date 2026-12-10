@@ -84,7 +84,8 @@ const rule = '-'.repeat(78);
 const out = [
   'BlitQS - third-party notices',
   '',
-  'BlitQS is licensed under the Apache License 2.0 (see LICENSE.txt and NOTICE.txt).',
+  'BlitQS Community is licensed under the GNU Affero General Public License v3.0 (see LICENSE.txt).',
+  'The BlitQS Pro components are proprietary (see EULA-PRO.txt in the Pro edition). See NOTICE.txt.',
   'It ships with the third-party components below, each under its own license.',
   '',
   rule,

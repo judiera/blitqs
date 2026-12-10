@@ -23,7 +23,9 @@
 #   mariadb\                 MariaDB server and client (embedded database)
 #   tools\                   set up the server, install / uninstall the service, reset the admin password
 #   manual\                  user manual (French)
-#   LICENSE.txt, NOTICE.txt  Apache License 2.0
+#   LICENSE.txt, NOTICE.txt  GNU AGPL v3.0 (Community) and the dual-licensing notice
+#   TRADEMARKS.txt           trademark policy
+#   EULA-PRO.txt             Pro licence agreement (Pro edition only; also shown by the Pro installer)
 #   THIRD-PARTY-NOTICES.txt  licenses of the bundled components (packaging\third-party-notices.js)
 # dist\prereqs holds the .NET Desktop and ASP.NET Core runtimes; the installer adds them when missing.
 # Downloads are checksum-verified and cached in dist\.cache. The version is in packaging\VERSION.
@@ -250,6 +252,11 @@ Copy-Item (Join-Path $repo 'Manuals\img') (Join-Path $Out 'manual') -Recurse
 Step 'Licenses'
 Copy-Item (Join-Path $repo 'LICENSE') (Join-Path $Out 'LICENSE.txt')
 Copy-Item (Join-Path $repo 'NOTICE') (Join-Path $Out 'NOTICE.txt')
+# Written with a BOM: the Pro installer shows EULA-PRO.txt and Inno Setup reads a .txt without BOM as ANSI.
+foreach ($doc in @(@('TRADEMARKS.md', 'TRADEMARKS.txt'), @('EULA-PRO.md', 'EULA-PRO.txt'))) {
+    $text = [IO.File]::ReadAllText((Join-Path $repo $doc[0]), [Text.Encoding]::UTF8)
+    [IO.File]::WriteAllText((Join-Path $Out $doc[1]), $text, (New-Object Text.UTF8Encoding $true))
+}
 Copy-Item (Join-Path $repo 'CHANGELOG.md') (Join-Path $Out 'CHANGELOG.md')
 # The server's installed packages plus the runtime dependencies of the web apps (their builds bundle them)
 & (Join-Path $Out 'node\node.exe') (Join-Path $PSScriptRoot 'third-party-notices.js') (Join-Path $Out 'THIRD-PARTY-NOTICES.txt') `
@@ -278,7 +285,7 @@ if ($editions -contains 'Community') {
     $cOut = Join-Path $dist 'BlitQS-Community'
     if (Test-Path $cOut) { Remove-Item $cOut -Recurse -Force -ErrorAction Stop }
     Copy-Item $Out $cOut -Recurse
-    $proParts = 'server\pro', 'agent', 'apps\screen\blitqs-windows.exe', 'apps\screen\blitqs-android.apk', 'apps\admin'
+    $proParts = 'server\pro', 'agent', 'apps\screen\blitqs-windows.exe', 'apps\screen\blitqs-android.apk', 'apps\admin', 'EULA-PRO.txt'
     foreach ($p in $proParts) { Remove-Item (Join-Path $cOut $p) -Recurse -Force -ErrorAction SilentlyContinue }
     $communityAdmin = Join-Path $repo 'admin-interface\build-community'
     if (-not (Test-Path (Join-Path $communityAdmin 'index.html'))) {

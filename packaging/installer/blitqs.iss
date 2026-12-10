@@ -58,6 +58,10 @@ SetupLogging=yes
 CloseApplications=yes
 UninstallDisplayName=BlitQS {#Edition} {#AppVersion} (build {#AppBuild})
 UninstallDisplayIcon={app}\tray\BlitQSTray.exe
+#if Edition == "Pro"
+; The Pro licence agreement must be accepted (Community: AGPL, nothing to accept for use)
+LicenseFile={#SourceDir}\EULA-PRO.txt
+#endif
 
 [Languages]
 Name: "fr"; MessagesFile: "compiler:Languages\French.isl"
@@ -133,7 +137,11 @@ Filename: "{commondesktop}\{cm:AdminShortcut}.url"; Section: "InternetShortcut";
 Name: "{group}\BlitQS Tray"; Filename: "{app}\tray\BlitQSTray.exe"
 Name: "{group}\{cm:ManualShortcut}"; Filename: "{app}\manual\manuel-utilisateur.html"; Languages: fr
 Name: "{group}\{cm:ManualShortcut}"; Filename: "{app}\manual\manuel-utilisateur-en.html"; Languages: en
+#if Edition == "Pro"
+Name: "{group}\{cm:LicenseShortcut}"; Filename: "{app}\EULA-PRO.txt"
+#else
 Name: "{group}\{cm:LicenseShortcut}"; Filename: "{app}\LICENSE.txt"
+#endif
 Name: "{commonstartup}\BlitQS Tray"; Filename: "{app}\tray\BlitQSTray.exe"
 
 [Run]
@@ -153,6 +161,7 @@ Type: filesandordirs; Name: "{app}\agent"
 Type: files; Name: "{app}\apps\screen\blitqs-windows.exe"
 Type: files; Name: "{app}\apps\screen\blitqs-android.apk"
 Type: filesandordirs; Name: "{app}\apps\admin\static"
+Type: files; Name: "{app}\EULA-PRO.txt"
 ; Shortcuts of a copy installed under the old name QMS
 Type: filesandordirs; Name: "{commonprograms}\QMS"
 Type: files; Name: "{commonstartup}\QMS Tray.lnk"

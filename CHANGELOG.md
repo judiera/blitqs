@@ -20,6 +20,11 @@ number of git commits, so each commit is one build. Newest changes first.
 - **Licences:** Community is now under the **GNU Affero General Public License v3.0** (`LICENSE`);
   Pro is proprietary under `EULA-PRO.md`. The "BlitQS" name and logo are trademarks, covered by
   `TRADEMARKS.md` and granted by neither licence.
+  The installers include `TRADEMARKS.txt`; the Pro installer shows the licence agreement
+  (`EULA-PRO.txt`) and must be accepted. Program properties and third-party notices no longer
+  mention Apache 2.0.
+- **Fix:** a licence file saved with a byte-order mark (Notepad, "UTF-8 with BOM") was refused as
+  "not a BlitQS licence file".
 
 ### Builds 32–34: agent presence
 

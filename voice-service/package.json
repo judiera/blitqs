@@ -1,7 +1,7 @@
 {
   "name": "voice-service",
   "version": "1.0.0",
-  "license": "Apache-2.0",
+  "license": "AGPL-3.0-only",
   "description": "Standalone offline voice synthesis service using espeak",
   "main": "server.js",
   "scripts": {

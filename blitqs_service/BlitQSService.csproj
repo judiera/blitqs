@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>BlitQSService</AssemblyName>
     <RootNamespace>BlitQSService</RootNamespace>
-    <Copyright>Copyright 2026 Judie RAKOTONAVALONA. Apache License 2.0.</Copyright>
+    <Copyright>Copyright 2026 Judie RAKOTONAVALONA. GNU AGPL v3.0.</Copyright>
     <Product>BlitQS Server service</Product>
     <Description>Windows service that runs the BlitQS server (Node.js) and restarts it if it stops</Description>
   </PropertyGroup>
