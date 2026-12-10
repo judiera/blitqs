@@ -1,0 +1,4 @@
+.container-widget {
+  transition: box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(25, 118, 210, 0.08);
+}

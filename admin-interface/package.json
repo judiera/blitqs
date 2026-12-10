@@ -1,0 +1,52 @@
+{
+  "name": "admin-interface",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "proxy": "http://localhost:3000",
+  "dependencies": {
+    "@testing-library/jest-dom": "^5.17.0",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/user-event": "^13.5.0",
+    "axios": "^1.7.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.6.0",
+    "react-scripts": "5.0.1",
+    "web-vitals": "^2.1.4"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3"
+  },
+  "scripts": {
+    "prestart": "node ../packaging/build-info.js src/buildInfo.json",
+    "start": "cross-env HOST=0.0.0.0 PORT=3001 react-scripts start",
+    "prestart:lan": "node ../packaging/build-info.js src/buildInfo.json",
+    "start:lan": "cross-env HOST=0.0.0.0 PORT=3001 react-scripts start",
+    "prebuild": "node ../packaging/build-info.js src/buildInfo.json",
+    "build": "react-scripts build",
+    "prebuild:lan": "node ../packaging/build-info.js src/buildInfo.json",
+    "build:lan": "react-scripts build",
+    "pretest": "node ../packaging/build-info.js src/buildInfo.json",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}

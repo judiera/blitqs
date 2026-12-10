@@ -1,0 +1,128 @@
+.ts-ticket-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(56, 239, 125, 0.3);
+  min-height: 400px;
+}
+
+.ts-ticket-preview h4 {
+  margin: 0 0 12px 0;
+  color: var(--color-primary, #38ef7d);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.ts-preview-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  background: #fff;
+  border: 1px dashed rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  padding: 16px;
+  min-height: 200px;
+  overflow: auto;
+}
+
+.ts-preview-58mm {
+  /* 58mm paper width */
+}
+
+.ts-preview-88mm {
+  /* 88mm paper width */
+}
+
+.ts-preview-card {
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 0;
+  padding: 20px 12px;
+  width: 95%;
+  max-width: 300px;
+  text-align: center;
+  color: #000;
+}
+
+.ts-preview-58mm .ts-preview-card {
+  max-width: 180px;
+  padding: 16px 10px;
+}
+
+.ts-preview-88mm .ts-preview-card {
+  max-width: 280px;
+  padding: 20px 12px;
+}
+
+.ts-preview-company {
+  font-size: var(--preview-company-size, 14px);
+  font-weight: 700;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ts-preview-site {
+  font-size: var(--preview-site-size, 12px);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.ts-preview-datetime {
+  font-size: var(--preview-datetime-size, 11px);
+  margin-bottom: 12px;
+  font-weight: 400;
+}
+
+.ts-preview-separator {
+  border-top: 1px solid #ffffff;
+  margin: 0px 0;
+  width: 90%;
+  margin-left: 5%;
+  margin-right: 5%;
+}
+
+.ts-preview-title {
+  font-size: var(--preview-title-size, 18px);
+  margin-top: 12px;
+  margin-bottom: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.ts-preview-number {
+  font-size: var(--preview-number-size, 48px);
+  font-weight: 900;
+  margin-bottom: 8px;
+  margin-top: 4px;
+  letter-spacing: 2px;
+  line-height: 1.1;
+}
+
+.ts-preview-service {
+  font-size: var(--preview-service-size, 20px);
+  margin-bottom: 12px;
+  margin-top: 8px;
+  font-weight: 600;
+  line-height: var(--preview-line-spacing, 1.4);
+  word-wrap: break-word;
+  word-break: break-word;
+}
+
+.ts-preview-thanks {
+  font-size: var(--preview-thanks-size, 12px);
+  margin-top: 3px;
+  padding-top: 12px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  max-width: 90%;
+  margin-left: 5%;
+  margin-right: 5%;
+}

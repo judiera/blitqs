@@ -1,0 +1,189 @@
+{
+  "format": "blitqs-service-template",
+  "version": 1,
+  "id": "airport",
+  "companyType": "airport",
+  "name": "Airport",
+  "description": "Airport or airline counters: check-in, ticket office, baggage, assistance, formalities, information.",
+  "services": [
+    {
+      "title": {
+        "fr": "Enregistrement",
+        "mg": "Fisoratana anarana",
+        "en": "Check-in"
+      },
+      "prefix": "A",
+      "picture": "icon:plane",
+      "color": "#2563eb",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Classe économique",
+            "mg": "Kilasy ekonomika",
+            "en": "Economy"
+          },
+          "picture": "icon:plane"
+        },
+        {
+          "title": {
+            "fr": "Affaires / prioritaire",
+            "mg": "Kilasy affaires / laharam-pahamehana",
+            "en": "Business / priority"
+          },
+          "picture": "icon:plane"
+        },
+        {
+          "title": {
+            "fr": "Dépôt de bagages (enregistré en ligne)",
+            "mg": "Fametrahana entana (voasoratra an-tserasera)",
+            "en": "Bag drop (checked in online)"
+          },
+          "picture": "icon:luggage"
+        },
+        {
+          "title": {
+            "fr": "Groupes",
+            "mg": "Vondrona",
+            "en": "Groups"
+          },
+          "picture": "icon:user"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Billetterie",
+        "mg": "Fivarotana tapakila",
+        "en": "Ticket office"
+      },
+      "prefix": "B",
+      "picture": "icon:ticket",
+      "color": "#7c3aed",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Achat de billet",
+            "mg": "Fividianana tapakila",
+            "en": "Buy a ticket"
+          },
+          "picture": "icon:ticket"
+        },
+        {
+          "title": {
+            "fr": "Modification / annulation",
+            "mg": "Fanovana / fanafoanana",
+            "en": "Change / cancel a booking"
+          },
+          "picture": "icon:calendar"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Bagages",
+        "mg": "Entana",
+        "en": "Baggage"
+      },
+      "prefix": "C",
+      "picture": "icon:luggage",
+      "color": "#ea580c",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Excédent de bagages",
+            "mg": "Entana mihoatra",
+            "en": "Excess baggage"
+          },
+          "picture": "icon:luggage"
+        },
+        {
+          "title": {
+            "fr": "Bagage perdu / retardé",
+            "mg": "Entana very / tara",
+            "en": "Lost / delayed baggage"
+          },
+          "picture": "icon:luggage"
+        },
+        {
+          "title": {
+            "fr": "Bagages spéciaux",
+            "mg": "Entana manokana",
+            "en": "Special baggage"
+          },
+          "picture": "icon:luggage"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Assistance passagers",
+        "mg": "Fanampiana ny mpandeha",
+        "en": "Passenger assistance"
+      },
+      "prefix": "D",
+      "picture": "icon:user",
+      "color": "#db2777",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Mobilité réduite",
+            "mg": "Olona sahirana mihetsika",
+            "en": "Reduced mobility"
+          },
+          "picture": "icon:user"
+        },
+        {
+          "title": {
+            "fr": "Mineurs non accompagnés",
+            "mg": "Zaza tsy misy mpiaraka",
+            "en": "Unaccompanied minors"
+          },
+          "picture": "icon:user"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Formalités",
+        "mg": "Fombafomba",
+        "en": "Formalities"
+      },
+      "prefix": "E",
+      "picture": "icon:idcard",
+      "color": "#4f46e5",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Visa à l'arrivée",
+            "mg": "Visa rehefa tonga",
+            "en": "Visa on arrival"
+          },
+          "picture": "icon:idcard"
+        },
+        {
+          "title": {
+            "fr": "Déclaration en douane",
+            "mg": "Fanambarana amin'ny ladoany",
+            "en": "Customs declaration"
+          },
+          "picture": "icon:document"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Informations",
+        "mg": "Fanazavana",
+        "en": "Information"
+      },
+      "prefix": "F",
+      "picture": "icon:info",
+      "color": "#0d9488"
+    }
+  ]
+}

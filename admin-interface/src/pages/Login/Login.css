@@ -1,0 +1,138 @@
+/* ========================================
+   Sign-in window (desktop style).
+   All rules are scoped under .login-container: Login.css is always
+   loaded, so unscoped selectors would leak into every page.
+   ======================================== */
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-lg);
+  background: var(--bg-secondary);
+}
+
+.login-container .login-box {
+  width: 100%;
+  max-width: 380px;
+  padding: 32px 32px 24px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  animation: slideUp var(--transition-slow) ease-out;
+}
+
+.login-container .login-header {
+  margin-bottom: 24px;
+}
+
+.login-container .login-header h1 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.login-container .login-header p {
+  margin: 0;
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+}
+
+.login-container .form-group {
+  margin-bottom: 14px;
+}
+
+.login-container .form-group label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+}
+
+.login-container .form-group input {
+  width: 100%;
+}
+
+.login-container .error-message {
+  margin-bottom: 14px;
+  padding: 8px 12px;
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  background: var(--danger-50);
+  border: 1px solid var(--danger-200);
+  border-radius: var(--radius-md);
+}
+
+.login-container .login-btn {
+  width: 100%;
+  min-height: 34px;
+  margin-top: 6px;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: #ffffff;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-bottom-color: var(--accent-pressed);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.login-container .login-btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.login-container .login-btn:active:not(:disabled) {
+  background: var(--accent-pressed);
+}
+
+.login-container .login-btn:disabled {
+  color: var(--text-disabled);
+  background: var(--bg-tertiary);
+  border-color: var(--border-light);
+  cursor: wait;
+}
+
+.login-container .login-footer {
+  margin-top: 20px;
+  padding-top: 14px;
+  text-align: center;
+  border-top: 1px solid var(--border-light);
+}
+
+.login-container .login-footer small {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+.login-container .login-back {
+  display: block;
+  margin-bottom: 8px;
+  font-size: var(--font-size-base);
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+/* Same look when it is a button (new-password step) */
+button.login-back {
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.login-container .login-back:hover {
+  text-decoration: underline;
+}
+
+.login-version {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-tertiary, #8a8a8a);
+}

@@ -1,0 +1,113 @@
+.emergency-alert {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: #fff;
+  z-index: 999;
+  box-sizing: border-box;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  border: 3px solid rgba(255, 255, 255, 0.5);
+}
+
+.emergency-alert.fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+}
+
+.emergency-alert-content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  max-width: 1400px;
+}
+
+.emergency-alert-title {
+  font-weight: 900;
+  font-size: 32px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.emergency-alert-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.emergency-alert-message {
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.5;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+  margin: 0;
+  word-wrap: break-word;
+  white-space: normal;
+  max-width: 100%;
+}
+
+.message-separator {
+  border: none;
+  border-top: 3px solid rgba(255, 255, 255, 0.8);
+  width: 80%;
+  margin: 0 auto;
+}
+
+@keyframes emergencyBlink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .emergency-alert {
+    min-height: 80px;
+    padding: 16px 12px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+  }
+
+  .emergency-alert-title {
+    font-size: 24px;
+    letter-spacing: 1px;
+  }
+
+  .emergency-alert-message {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .emergency-alert {
+    min-height: 70px;
+    padding: 12px 8px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+  }
+
+  .emergency-alert-title {
+    font-size: 18px;
+    letter-spacing: 0.5px;
+  }
+
+  .emergency-alert-message {
+    font-size: 12px;
+  }
+}

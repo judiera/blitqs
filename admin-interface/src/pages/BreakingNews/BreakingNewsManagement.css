@@ -1,0 +1,46 @@
+.breaking-news-management {
+  animation: fadeIn 0.3s ease-in;
+}
+
+.breaking-news-management .title-cell {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.breaking-news-management .content-preview {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  max-width: 400px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Modal specific overrides for Breaking News */
+.breaking-news-management .modal {
+  max-width: 500px;
+}
+
+.breaking-news-management .form-input,
+.breaking-news-management .form-textarea,
+.breaking-news-management .form-select {
+  background: var(--bg-secondary);
+}
+
+.breaking-news-management .form-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.breaking-news-management .empty-state {
+  padding: 60px;
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: var(--font-size-base);
+}
+
+@media (max-width: 768px) {
+  .breaking-news-management .content-preview {
+    display: none;
+  }
+}

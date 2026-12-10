@@ -1,0 +1,208 @@
+{
+  "format": "blitqs-service-template",
+  "version": 1,
+  "id": "bank",
+  "companyType": "bank",
+  "name": "Bank",
+  "description": "Bank branch: cash desk, accounts, cards, loans and advice, transfers, customer service.",
+  "services": [
+    {
+      "title": {
+        "fr": "Caisse",
+        "mg": "Fandoavam-bola",
+        "en": "Cash desk"
+      },
+      "prefix": "A",
+      "picture": "icon:cash",
+      "color": "#16a34a",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Dépôt",
+            "mg": "Fametrahana vola",
+            "en": "Deposit"
+          },
+          "picture": "icon:cash"
+        },
+        {
+          "title": {
+            "fr": "Retrait",
+            "mg": "Fanalana vola",
+            "en": "Withdrawal"
+          },
+          "picture": "icon:cash"
+        },
+        {
+          "title": {
+            "fr": "Change de devises",
+            "mg": "Fanakalozana vola vahiny",
+            "en": "Currency exchange"
+          },
+          "picture": "icon:transfer"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Comptes",
+        "mg": "Kaonty",
+        "en": "Accounts"
+      },
+      "prefix": "B",
+      "picture": "icon:user",
+      "color": "#2563eb",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Ouverture de compte",
+            "mg": "Fanokafana kaonty",
+            "en": "Open an account"
+          },
+          "picture": "icon:user"
+        },
+        {
+          "title": {
+            "fr": "Relevés / attestations",
+            "mg": "Fanambarana / fanamarinana",
+            "en": "Statements / certificates"
+          },
+          "picture": "icon:document"
+        },
+        {
+          "title": {
+            "fr": "Modification / clôture de compte",
+            "mg": "Fanovana / fanakatonana kaonty",
+            "en": "Account changes / closing"
+          },
+          "picture": "icon:user"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Cartes bancaires",
+        "mg": "Karatra banky",
+        "en": "Bank cards"
+      },
+      "prefix": "C",
+      "picture": "icon:card",
+      "color": "#7c3aed",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Nouvelle carte / renouvellement",
+            "mg": "Karatra vaovao / fanavaozana",
+            "en": "New card / renewal"
+          },
+          "picture": "icon:card"
+        },
+        {
+          "title": {
+            "fr": "Carte bloquée / code PIN",
+            "mg": "Karatra voasakana / kaody PIN",
+            "en": "Blocked card / PIN code"
+          },
+          "picture": "icon:card"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Crédits et conseil",
+        "mg": "Fampindramam-bola sy torohevitra",
+        "en": "Loans and advice"
+      },
+      "prefix": "D",
+      "picture": "icon:bank",
+      "color": "#4f46e5",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Demande de prêt",
+            "mg": "Fangatahana fampindramam-bola",
+            "en": "Loan application"
+          },
+          "picture": "icon:bank"
+        },
+        {
+          "title": {
+            "fr": "Épargne et placements",
+            "mg": "Tahiry sy fampiasam-bola",
+            "en": "Savings and investments"
+          },
+          "picture": "icon:wallet"
+        },
+        {
+          "title": {
+            "fr": "Clients entreprises",
+            "mg": "Mpanjifa orinasa",
+            "en": "Business customers"
+          },
+          "picture": "icon:building"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Virements et transferts",
+        "mg": "Famindram-bola",
+        "en": "Transfers"
+      },
+      "prefix": "E",
+      "picture": "icon:transfer",
+      "color": "#0891b2",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Virement national",
+            "mg": "Famindram-bola anatiny",
+            "en": "Domestic transfer"
+          },
+          "picture": "icon:transfer"
+        },
+        {
+          "title": {
+            "fr": "Transfert international",
+            "mg": "Famindram-bola any ivelany",
+            "en": "International transfer"
+          },
+          "picture": "icon:transfer"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Service client",
+        "mg": "Fikarakarana mpanjifa",
+        "en": "Customer service"
+      },
+      "prefix": "F",
+      "picture": "icon:headset",
+      "color": "#0d9488",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Réclamation",
+            "mg": "Fitarainana",
+            "en": "Complaint"
+          },
+          "picture": "icon:headset"
+        },
+        {
+          "title": {
+            "fr": "Renseignements",
+            "mg": "Fanazavana",
+            "en": "Information"
+          },
+          "picture": "icon:info"
+        }
+      ]
+    }
+  ]
+}

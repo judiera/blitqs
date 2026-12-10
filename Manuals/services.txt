@@ -1,0 +1,17 @@
+Create a Service:
+
+POST /services
+Body: { "description": "Service Description", "parent": null, "hasChild": "no" }
+Get All Services:
+
+GET /services
+Get a Specific Service by ID:
+
+GET /services/:id
+Update a Service:
+
+PUT /services/:id
+Body: { "description": "Updated Description", "parent": 1, "hasChild": "yes" }
+Delete a Service:
+
+DELETE /services/:id

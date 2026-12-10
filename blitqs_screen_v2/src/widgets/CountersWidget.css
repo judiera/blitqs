@@ -1,0 +1,145 @@
+/* Counters widget (current / next / both, cards or table) */
+.ctw {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family: 'Segoe UI Variable Display', 'Segoe UI', Arial, sans-serif;
+}
+
+.ctw-title {
+  flex-shrink: 0;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ctw-subtitle {
+  flex-shrink: 0;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ctw-table-mode .ctw-subtitle {
+  margin-bottom: 0.4em;
+}
+
+/* ----- table ----- */
+.ctw-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.ctw-table th {
+  padding: 0.6em 0.8em;
+  font-weight: 700;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-bottom: 2px solid var(--ctw-line);
+}
+
+.ctw-table td {
+  padding: 0 0.6em;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+.ctw-table tbody td:first-child { border-radius: 0.3em 0 0 0.3em; }
+.ctw-table tbody td:last-child { border-radius: 0 0.3em 0.3em 0; }
+
+.ctw-counter {
+  font-weight: 800 !important;
+}
+
+.ctw-badge {
+  display: inline-block;
+  padding: 0.1em 0.55em;
+  border: 2px solid transparent;
+  border-radius: 0.3em;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.ctw-badge.is-outline {
+  background: transparent;
+}
+
+.ctw-none {
+  font-style: italic;
+}
+
+/* ----- cards ----- */
+.ctw-grid {
+  flex: 1;
+  display: grid;
+  grid-auto-rows: 1fr;
+  min-height: 0;
+}
+
+.ctw-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  overflow: hidden;
+  text-align: center;
+  transition: background-color 0.4s;
+}
+
+.ctw-card-name {
+  max-width: 100%;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ctw-card-label {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ctw-card-number {
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ctw-card-next {
+  margin-top: 0.4em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* New call: brief pulse */
+.ctw-card.is-new,
+.ctw-table tr.is-new {
+  animation: ctw-flash 1s ease-in-out 3;
+}
+
+@keyframes ctw-flash {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctw-card.is-new,
+  .ctw-table tr.is-new {
+    animation: none;
+  }
+}

@@ -1,0 +1,44 @@
+.about-page { max-width: 960px; }
+
+.about-builds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.about-build {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.about-build-what { color: var(--text-secondary); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+.about-build-version { font-size: 24px; font-weight: 600; margin-top: 4px; }
+.about-build-number { font-size: 15px; font-weight: 600; color: var(--accent-text); }
+.about-build-meta { color: var(--text-tertiary); font-size: 12px; margin-top: 4px; font-family: Consolas, monospace; }
+
+.about-changelog {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 4px 20px 16px;
+}
+
+.about-section-title { font-size: 16px; font-weight: 600; margin: 14px 0 4px; }
+.about-muted { color: var(--text-secondary); padding: 8px 0; }
+
+.about-changelog .md h2 { font-size: 18px; font-weight: 600; margin: 20px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--border-light); }
+.about-changelog .md h3 { font-size: 15px; font-weight: 600; margin: 14px 0 4px; }
+.about-changelog .md h4, .about-changelog .md h5 { font-size: 13px; font-weight: 600; margin: 10px 0 4px; color: var(--text-secondary); }
+.about-changelog .md p { margin: 6px 0; color: var(--text-secondary); }
+.about-changelog .md ul { margin: 4px 0 8px; padding-left: 20px; }
+.about-changelog .md li { margin: 2px 0; line-height: 1.5; }
+.about-changelog .md code {
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+  padding: 1px 4px;
+}

@@ -1,0 +1,9 @@
+.card-widget {
+  transition: box-shadow 0.2s;
+}
+.card-widget-title {
+  border-bottom: 1px solid #eee;
+}
+.card-widget-content {
+  text-align: center;
+}

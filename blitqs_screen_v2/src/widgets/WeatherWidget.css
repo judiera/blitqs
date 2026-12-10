@@ -1,0 +1,127 @@
+/* Weather widget */
+.ww {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family: 'Segoe UI Variable Display', 'Segoe UI', Arial, sans-serif;
+}
+
+.ww.is-side {
+  flex-direction: row;
+  align-items: center;
+}
+
+.ww-message {
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.ww-now {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.ww-main {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.ww-now.is-stacked {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.ww-now.is-stacked .ww-info {
+  align-items: center;
+  max-width: 100%;
+}
+
+.ww-now.is-stacked .ww-details {
+  justify-content: center;
+}
+
+.ww-icon {
+  flex: none;
+}
+
+.ww-temp {
+  flex: none;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.ww-deg {
+  font-size: 0.45em;
+  font-weight: 600;
+  vertical-align: super;
+  margin-left: 0.05em;
+}
+
+.ww-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  min-width: 0;
+}
+
+.ww-city {
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ww-cond {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ww-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 0.9em;
+  font-weight: 500;
+}
+
+.ww-stale {
+  font-style: italic;
+}
+
+.ww-days {
+  display: grid;
+  box-sizing: border-box;
+  border: 0 solid;
+  min-height: 0;
+}
+
+.ww-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15em;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ww-day-name {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ww-day-temps {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}

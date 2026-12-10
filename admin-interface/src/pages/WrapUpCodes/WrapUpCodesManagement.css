@@ -1,0 +1,142 @@
+/* Wrap-up codes page (shared tokens; same layout as Counters / SLA; switch from CountersManagement.css) */
+
+.wuc-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.wuc-create {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+}
+
+.wuc-create-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 180px;
+}
+
+.wuc-form-error {
+  flex-basis: 100%;
+  color: var(--danger-600);
+  font-size: var(--font-size-sm);
+}
+
+.wuc-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-md) var(--spacing-lg);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.wuc-search {
+  max-width: 280px;
+}
+
+.wuc-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.wuc-stats {
+  display: flex;
+  gap: var(--spacing-lg);
+  margin-left: auto;
+  color: var(--text-secondary);
+}
+
+.wuc-stats strong {
+  color: var(--text-primary);
+}
+
+.wuc-table-wrap {
+  border: 0;
+  border-radius: 0;
+}
+
+.wuc-table td {
+  vertical-align: middle;
+}
+
+.wuc-id {
+  width: 48px;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.wuc-category {
+  font-weight: var(--font-weight-semibold);
+}
+
+.wuc-table tr.is-inactive td:not(.wuc-actions) {
+  color: var(--text-tertiary);
+}
+
+.wuc-table tr.is-inactive .wuc-category {
+  text-decoration: line-through;
+}
+
+.wuc-inline-input {
+  min-width: 120px;
+}
+
+.wuc-num {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.wuc-muted {
+  color: var(--text-tertiary);
+  font-weight: var(--font-weight-normal);
+}
+
+.wuc-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.wuc-actions .btn + .btn {
+  margin-left: 4px;
+}
+
+.wuc-delete:hover:not(:disabled) {
+  color: var(--danger-600);
+}
+
+.wuc-confirm-text {
+  margin-right: 8px;
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.wuc-empty {
+  padding: 40px var(--spacing-lg);
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.wuc-empty p {
+  margin: 6px 0 0;
+}
+
+.wuc-nomatch {
+  text-align: center;
+  padding: 24px;
+}
+
+.wuc-note {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: var(--font-size-sm);
+}

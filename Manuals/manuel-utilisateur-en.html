@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlitQS · Illustrated user manual</title>
+<style>
+  :root {
+    --accent: #0f6cbd;
+    --accent-soft: #e8f1fa;
+    --text: #1f1f1f;
+    --text-2: #505050;
+    --text-3: #707070;
+    --border: #d6d6d6;
+    --bg: #ffffff;
+    --bg-2: #f5f5f5;
+    --blue: #0f6cbd;
+    --green: #107c10;
+    --amber: #ca5010;
+    --gray: #6e6e6e;
+    --radius: 6px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+  body {
+    margin: 0;
+    font: 15px/1.6 "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+  }
+  .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+
+  /* Sommaire */
+  nav.toc {
+    position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+    padding: 24px 16px 24px 20px; background: var(--bg-2); border-right: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .brand strong { font-size: 17px; }
+  .brand span { display: block; font-size: 12px; color: var(--text-3); }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; }
+  nav.toc li a {
+    display: block; padding: 5px 10px; border-radius: var(--radius);
+    color: var(--text-2); text-decoration: none; font-size: 14px;
+  }
+  nav.toc li a:hover { background: #e6e6e6; color: var(--text); }
+  nav.toc li a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  nav.toc .sep { margin: 10px 10px; border-top: 1px solid var(--border); }
+
+  main { max-width: 860px; padding: 40px 48px 80px; }
+  header.hero { padding-bottom: 24px; margin-bottom: 8px; border-bottom: 1px solid var(--border); }
+  header.hero h1 { margin: 12px 0 4px; font-size: 34px; color: var(--accent); }
+  header.hero p { margin: 4px 0; color: var(--text-2); }
+  header.hero .meta { font-size: 13px; color: var(--text-3); margin-top: 10px; }
+
+  h2 { margin: 48px 0 12px; font-size: 24px; color: var(--accent); }
+  h3 { margin: 28px 0 8px; font-size: 18px; }
+  p, li { max-width: 72ch; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 4px 0; }
+  b.ui { font-weight: 600; }
+  code, kbd {
+    font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px;
+    background: var(--bg-2); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px;
+  }
+  kbd { border-bottom-width: 2px; white-space: nowrap; }
+
+  /* Encadrés */
+  .note {
+    margin: 16px 0; padding: 12px 16px; border-left: 4px solid var(--accent);
+    background: var(--accent-soft); border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .note.warn { border-color: var(--amber); background: #fdf0e9; }
+  .note > strong:first-child { display: block; margin-bottom: 2px; }
+
+  /* Tableaux */
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 12px; border: 1px solid var(--border); }
+  th { background: var(--accent-soft); font-weight: 600; }
+  td.center { text-align: center; vertical-align: middle; }
+
+  /* Icônes de l'application */
+  .badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 50%;
+    color: #fff; font-weight: 700; font-size: 17px; line-height: 1;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .badge.sm { width: 18px; height: 18px; font-size: 11px; vertical-align: -3px; }
+  .badge.lg { width: 48px; height: 48px; font-size: 26px; }
+  .b-blue { background: var(--blue); }
+  .b-green { background: var(--green); }
+  .b-amber { background: var(--amber); }
+  .b-gray { background: var(--gray); }
+
+  /* Maquettes */
+  .figure { margin: 16px 0 24px; }
+  .figure figcaption { font-size: 13px; color: var(--text-3); margin-top: 6px; }
+  .mock-menu {
+    width: 340px; padding: 4px 0; font-size: 13px; background: #f9f9f9;
+    border: 1px solid #ccc; box-shadow: 2px 3px 8px rgba(0,0,0,.15);
+  }
+  .mock-menu .it { display: flex; justify-content: space-between; padding: 4px 16px 4px 28px; }
+  .mock-menu .it.dis { color: #a0a0a0; }
+  .mock-menu .it.b { font-weight: 700; }
+  .mock-menu .it.hd { font-weight: 700; color: #6d6d6d; }
+  .mock-menu .it.info { color: #6d6d6d; }
+  .mock-menu .it .k { color: #8a8a8a; font-weight: 400; }
+  .mock-menu .it .arrow { color: #555; }
+  .mock-menu hr { border: 0; border-top: 1px solid #ddd; margin: 4px 2px; }
+
+  .mock-login {
+    width: 380px; font-size: 13px; background: #fff; border: 1px solid #aaa; box-shadow: 2px 3px 10px rgba(0,0,0,.18);
+  }
+  .mock-login .title { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid #e3e3e3; }
+  .mock-login .body { padding: 16px; display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: center; }
+  .mock-login .field { border: 1px solid #7a7a7a; height: 24px; padding: 2px 6px; color: #333; }
+  .mock-login .btns { grid-column: 1 / 3; display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+  .mock-login .btn { border: 1px solid #adadad; background: #e1e1e1; padding: 3px 14px; }
+  .mock-login .btn.def { border-color: var(--accent); }
+
+  .mock-toast {
+    width: 360px; padding: 12px 14px; font-size: 13px; color: #fff; background: #1f1f1f;
+    display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: start;
+  }
+  .mock-toast .t { font-weight: 600; }
+  .mock-toast .s { color: #c8c8c8; grid-column: 2; }
+
+  .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0 24px; counter-reset: s; }
+  .flow > div {
+    border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; background: #fff; font-size: 14px;
+  }
+  .flow > div::before {
+    counter-increment: s; content: counter(s);
+    display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center;
+    border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; margin-bottom: 6px;
+  }
+  .flow strong { display: block; }
+  .flow .kk { display: block; margin-top: 6px; }
+
+  .back { font-size: 13px; }
+  footer.end { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-3); }
+
+  @media (max-width: 900px) {
+    .layout { display: block; }
+    nav.toc { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+    main { padding: 24px 20px 60px; }
+    .mock-menu, .mock-login, .mock-toast { width: 100%; max-width: 380px; }
+  }
+  @media print {
+    nav.toc, .back { display: none; }
+    .layout { display: block; }
+    main { max-width: none; padding: 0; }
+    h2 { break-before: page; margin-top: 0; }
+    h2.first { break-before: auto; }
+    table, .figure, .note, .flow { break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+
+<style>
+  nav.toc li.grp { margin: 14px 10px 4px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+  nav.toc li.grp:first-child { margin-top: 0; }
+  .search { margin-bottom: 14px; }
+  .search input { width: 100%; height: 32px; padding: 0 10px; border: 1px solid var(--border); border-radius: var(--radius); font: inherit; font-size: 14px; background: #fff; }
+  .search input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .no-result { display: none; padding: 24px; color: var(--text-3); }
+  .chain { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 20px 0 28px; }
+  .chain > div { position: relative; padding: 14px 18px 14px 16px; background: var(--accent-soft); font-size: 14px; border-right: 3px solid #fff; }
+  .chain > div:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+  .chain > div:last-child { border-radius: 0 var(--radius) var(--radius) 0; border-right: 0; }
+  .chain strong { display: block; color: var(--accent); margin-bottom: 2px; }
+  .cols { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: start; }
+  dl { margin: 8px 0 20px; }
+  dt { font-weight: 600; margin-top: 10px; }
+  dd { margin: 2px 0 0 0; color: var(--text-2); }
+  mark { background: #fff1a8; padding: 0 1px; }
+  @media (max-width: 900px) { .chain { grid-template-columns: 1fr 1fr; } .chain > div { border: 0; border-radius: 0 !important; margin: 0 2px 2px 0; } .cols { grid-template-columns: 1fr; } }
+  @media print { .search { display: none; } section { break-before: page; } section:first-of-type { break-before: auto; } h2 { break-before: auto; } }
+</style>
+<style>
+  main { max-width: 1000px; }
+  .brand .badge { display: inline-flex; color: #fff; font-size: 17px; }
+  p, li { max-width: 80ch; }
+  section { scroll-margin-top: 16px; }
+  /* Captures d'écran */
+  figure.shot { margin: 16px 0 24px; }
+  figure.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 2px 8px rgba(0,0,0,.08); cursor: zoom-in; background: #fafafa; }
+  figure.shot.small { max-width: 560px; }
+  figure.shot figcaption, figure.diagram figcaption, .cap { font-size: 13px; color: var(--text-3); margin-top: 6px; }
+  .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+  .cols2 figure.shot, .cols3 figure.shot { margin: 8px 0; }
+  /* Schémas */
+  figure.diagram { margin: 20px 0 28px; padding: 16px; border: 1px solid var(--border); border-radius: 10px; background: #fbfbfb; }
+  figure.diagram svg { display: block; width: 100%; height: auto; font-family: "Segoe UI", Arial, sans-serif; overflow: visible; }
+  .d-box { fill: #fff; stroke: #a0a0a0; stroke-width: 1.5; }
+  .d-title { font-size: 18px; font-weight: 700; fill: #1f1f1f; }
+  .d-text { font-size: 15px; fill: #1f1f1f; }
+  .d-small { font-size: 13px; fill: #505050; }
+  .d-step { font-size: 13px; font-weight: 700; fill: #0f6cbd; }
+  .d-arrow { stroke: #505050; stroke-width: 2; fill: none; }
+  .d-arrow.r1 { stroke: #0f6cbd; } .d-arrow.r2 { stroke: #5b2bb5; } .d-arrow.r3 { stroke: #ca5010; }
+  /* Chronologie */
+  .lanes { margin: 16px 0 24px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .lane { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; padding: 8px 8px 8px 96px; min-height: 52px; border-top: 1px solid var(--border); background: #fff; }
+  .lane:first-child { border-top: 0; }
+  .lane:nth-child(even) { background: #fafafa; }
+  .lane .who { position: absolute; left: 0; top: 0; bottom: 0; width: 88px; display: flex; align-items: center; padding-left: 12px; font-weight: 700; font-size: 13px; color: var(--text-2); border-right: 1px solid var(--border); }
+  .lane .ev { grid-row: 1; font-size: 12.5px; line-height: 1.35; padding: 6px 8px; border-radius: 6px; background: #eef0f3; border-left: 3px solid #8a8a8a; }
+  .lane .ev.k { background: #fdf0e9; border-color: var(--amber); }
+  .lane .ev.s { background: var(--accent-soft); border-color: var(--accent); }
+  .lane .ev.a { background: #e7f4e7; border-color: var(--green); }
+  .lane .ev.e { background: #f1ecfa; border-color: #5b2bb5; }
+  /* Matrice services / agents */
+  table.matrix td, table.matrix th { text-align: center; vertical-align: middle; }
+  table.matrix td:first-child, table.matrix th:first-child { text-align: left; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+  .tag.r { background: var(--accent-soft); color: var(--accent); }
+  .tag.p { background: #fdf0e9; color: var(--amber); }
+  /* Formule de l'annonce */
+  .formula { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 16px 0; padding: 16px 20px; border-radius: 10px; background: #1b2540; color: #fff; font-size: 18px; }
+  .f-tpl { font-family: Consolas, monospace; background: rgba(255,255,255,.08); padding: 6px 12px; border-radius: 6px; }
+  .f-var { font-weight: 700; padding: 0 3px; border-radius: 4px; }
+  .f-var.t, .f-out .t { color: #7cc4ff; } .f-var.c, .f-out .c { color: #ffcf6b; }
+  .f-arrow { font-size: 24px; color: #94a3b8; }
+  /* Widgets */
+  .widget { display: grid; grid-template-columns: 300px 1fr; gap: 20px; align-items: start; margin: 20px 0; padding: 16px; border: 1px solid var(--border); border-radius: 10px; scroll-margin-top: 16px; }
+  .widget img { width: 100%; height: auto; border-radius: 8px; background: #121a2b; cursor: zoom-in; }
+  .widget h3 { margin-top: 0; }
+  /* Agrandissement */
+  .lightbox { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; background: rgba(0,0,0,.82); cursor: zoom-out; }
+  .lightbox[hidden] { display: none; }
+  .lightbox img { max-width: 100%; max-height: calc(100vh - 90px); border-radius: 6px; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+  .lightbox p { color: #eee; font-size: 14px; max-width: 900px; text-align: center; margin: 0; }
+  @media (max-width: 900px) {
+    .cols2, .cols3, .widget { grid-template-columns: 1fr; }
+    .widget img { max-width: 420px; }
+    table { display: block; overflow-x: auto; }
+    .lane { display: block; padding: 34px 8px 8px; }
+    .lane .who { position: absolute; bottom: auto; height: 28px; width: auto; border: 0; }
+    .lane .ev { display: block; margin-bottom: 4px; }
+  }
+  @media print {
+    figure.shot, figure.diagram, .widget, .lanes, .formula { break-inside: avoid; }
+    .lightbox { display: none !important; }
+    figure.shot img { box-shadow: none; }
+    .formula, .lane .ev, .tag, figure.diagram { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<!-- Language switch (FR / EN): remembers the choice in this browser -->
+<nav class="lang-switch" aria-label="Language / Langue / Fiteny">
+  <a href="manuel-utilisateur.html" hreflang="fr" lang="fr" title="Français">FR</a>
+  <a href="manuel-utilisateur-en.html" hreflang="en" lang="en" title="English" aria-current="page">EN</a>
+</nav>
+<style>
+  .lang-switch { position: fixed; top: 12px; right: 16px; z-index: 60; display: flex; gap: 2px; padding: 3px; background: #fff; border: 1px solid #dde1e6; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.10); font: 600 13px/1 "Segoe UI", system-ui, sans-serif; }
+  .lang-switch a { padding: 6px 10px; border-radius: 5px; color: #4a4f57; text-decoration: none; }
+  .lang-switch a:hover { background: #e8f1fa; color: #0f6cbd; }
+  .lang-switch a[aria-current] { background: #0f6cbd; color: #fff; }
+  @media print { .lang-switch { display: none; } }
+</style>
+<script>
+(function () {
+  var KEY = 'blitqsDocLang', here = document.documentElement.lang;
+  var links = document.querySelectorAll('.lang-switch a');
+  // Keep the chapter (#anchor) when switching, and remember the choice
+  Array.prototype.forEach.call(links, function (a) {
+    a.addEventListener('click', function () {
+      try { localStorage.setItem(KEY, a.getAttribute('hreflang')); } catch (e) {}
+      a.href = a.getAttribute('href').split('#')[0] + location.hash;
+    });
+  });
+  // Opened in another language than the one chosen before (admin menu, shortcut): go to the chosen one
+  var want = null;
+  try { want = localStorage.getItem(KEY); } catch (e) {}
+  if (want && want !== here) {
+    var t = document.querySelector('.lang-switch a[hreflang="' + want + '"]');
+    if (t) location.replace(t.getAttribute('href') + location.hash);
+  }
+})();
+</script>
+<div class="layout">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">
+    <span class="badge b-blue" aria-hidden="true">Q</span>
+    <div><strong>BlitQS</strong><span>User manual</span></div>
+  </div>
+  <div class="search"><input type="search" id="q" placeholder="Search…" aria-label="Search the manual"></div>
+  <ol>
+    <li class="grp">Getting started</li>
+    <li><a href="#presentation">1. The system at a glance</a></li>
+    <li><a href="#connexion">2. Starting and signing in</a></li>
+    <li class="grp">Understanding</li>
+    <li><a href="#cycle">3. The life of a ticket</a></li>
+    <li><a href="#attribution">4. Services and agents</a></li>
+    <li><a href="#routage">5. Counters and screens</a></li>
+    <li class="grp">Customers</li>
+    <li><a href="#borne">6. The ticket kiosk</a></li>
+    <li class="grp">Agents</li>
+    <li><a href="#agent-caller">7. Agent Caller</a></li>
+    <li><a href="#tray">8. BlitQS Agent (taskbar)</a></li>
+    <li><a href="#messages">9. Messages</a></li>
+    <li class="grp">Calling screens</li>
+    <li><a href="#ecran">10. The calling screen and the announcement</a></li>
+    <li><a href="#editeur">11. Customising the calling screen</a></li>
+    <li><a href="#widgets">12. The widgets one by one</a></li>
+    <li class="grp">Customising the kiosk</li>
+    <li><a href="#perso-borne">13. Kiosk appearance and ticket</a></li>
+    <li class="grp">Administration</li>
+    <li><a href="#suivi">14. Activity tracking and reports</a></li>
+    <li><a href="#assistant">15. Setup wizard</a></li>
+    <li><a href="#diffusion">16. Media, news, alerts</a></li>
+    <li><a href="#preferences">17. Preferences</a></li>
+    <li><a href="#systeme">18. System, backups and tests</a></li>
+    <li class="grp">Operations</li>
+    <li><a href="#serveur">19. The server and the workstations</a></li>
+    <li><a href="#problemes">20. Troubleshooting</a></li>
+    <li><a href="#annexes">Appendices</a></li>
+  </ol>
+</nav>
+
+<main>
+  <header class="hero">
+    <span class="badge b-blue lg" aria-hidden="true">Q</span>
+    <h1>BlitQS · Queue management</h1>
+    <p><strong>Illustrated user manual.</strong> Ticket kiosk, calling customers, display screens, customisation and administration.</p>
+    <p>For agents, administrators and the person who runs the server. Click a picture to enlarge it.</p>
+    <p>This manual also opens from the administration: menu <b class="ui">About</b> → <b class="ui">User manual</b>.</p>
+    <p><strong>Version and build number:</strong> every BlitQS program shows the same name, version and build number, for example “BlitQS 2.0.0 · build 28”: the administration status bar, the sign-in page, the kiosk ⋮ menu, the BlitQS Tray and agent tooltips, the Android app settings. The administration page <b class="ui">About</b> → <b class="ui">About BlitQS</b> gives the administration and server versions, and the list of changes in each build. Give this number when you report a problem.</p>
+    <p class="meta">Version 5 · December 2026 · The examples use a fictitious branch, “Agence Analakely”.</p>
+  </header>
+
+  <!-- ============================================================ 1 -->
+  <section>
+  <h2 id="presentation" class="first">1. The system at a glance</h2>
+  <p>BlitQS organises customer reception in a branch: the customer takes a ticket at the kiosk, waits seated, and a screen calls them to the right counter with a voice announcement. Agents always know who is next; the administration sets everything up and follows activity live.</p>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 900 400" role="img" aria-label="System diagram: kiosk, server, agents, calling screens, administration">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#505050"/></marker>
+      </defs>
+      <!-- BlitQS Tray frame -->
+      <rect x="300" y="20" width="300" height="250" rx="14" fill="none" stroke="#a0a0a0" stroke-dasharray="6 5"/>
+      <text x="450" y="42" text-anchor="middle" class="d-small">BlitQS Tray starts and watches the services</text>
+      <!-- server -->
+      <rect x="330" y="60" width="240" height="190" rx="12" fill="#0f6cbd"/>
+      <text x="450" y="98" text-anchor="middle" class="d-title" style="fill:#fff">BlitQS server</text>
+      <text x="450" y="120" text-anchor="middle" class="d-small" style="fill:#dbe9fa">port 3000</text>
+      <rect x="370" y="140" width="160" height="40" rx="8" fill="#ffffff" opacity=".16"/>
+      <text x="450" y="165" text-anchor="middle" class="d-text" style="fill:#fff">Queue</text>
+      <rect x="370" y="190" width="160" height="40" rx="8" fill="#ffffff" opacity=".16"/>
+      <text x="450" y="215" text-anchor="middle" class="d-text" style="fill:#fff">MySQL database</text>
+      <!-- kiosk -->
+      <rect x="20" y="60" width="210" height="100" rx="12" class="d-box"/>
+      <text x="125" y="92" text-anchor="middle" class="d-title">Kiosk</text>
+      <text x="125" y="114" text-anchor="middle" class="d-small">touchscreen · port 3003</text>
+      <text x="125" y="136" text-anchor="middle" class="d-small">+ printer (port 3101)</text>
+      <text x="125" y="40" text-anchor="middle" class="d-text">👤 Customer</text>
+      <line x1="125" y1="47" x2="125" y2="58" stroke="#505050" stroke-width="2" marker-end="url(#ar)"/>
+      <!-- agents -->
+      <rect x="20" y="210" width="210" height="110" rx="12" class="d-box"/>
+      <text x="125" y="242" text-anchor="middle" class="d-title">Agents</text>
+      <text x="125" y="266" text-anchor="middle" class="d-small">Agent Caller (browser)</text>
+      <text x="125" y="288" text-anchor="middle" class="d-small">or BlitQS Agent (Windows)</text>
+      <!-- screens -->
+      <rect x="670" y="60" width="210" height="72" rx="12" class="d-box"/>
+      <text x="775" y="90" text-anchor="middle" class="d-title">Screen 1</text>
+      <text x="775" y="112" text-anchor="middle" class="d-small">Main hall · ?screen=1</text>
+      <rect x="670" y="146" width="210" height="72" rx="12" class="d-box"/>
+      <text x="775" y="176" text-anchor="middle" class="d-title">Screen 2</text>
+      <text x="775" y="198" text-anchor="middle" class="d-small">Cash desks · ?screen=2</text>
+      <text x="775" y="240" text-anchor="middle" class="d-small">port 3004 · Windows voices</text>
+      <!-- admin -->
+      <rect x="330" y="300" width="240" height="80" rx="12" class="d-box"/>
+      <text x="450" y="332" text-anchor="middle" class="d-title">Administration</text>
+      <text x="450" y="356" text-anchor="middle" class="d-small">browser · port 3001</text>
+      <!-- arrows -->
+      <line x1="232" y1="110" x2="326" y2="110" class="d-arrow" marker-end="url(#ar)"/>
+      <text x="279" y="100" text-anchor="middle" class="d-step">① ticket</text>
+      <line x1="232" y1="262" x2="326" y2="222" class="d-arrow" marker-start="url(#ar)" marker-end="url(#ar)"/>
+      <text x="270" y="228" text-anchor="middle" class="d-step">② call</text>
+      <line x1="572" y1="110" x2="666" y2="96" class="d-arrow" marker-end="url(#ar)"/>
+      <line x1="572" y1="150" x2="666" y2="182" class="d-arrow" marker-end="url(#ar)"/>
+      <text x="600" y="78" text-anchor="middle" class="d-step">③ display</text>
+      <line x1="450" y1="252" x2="450" y2="296" class="d-arrow" marker-start="url(#ar)" marker-end="url(#ar)"/>
+      <text x="520" y="280" text-anchor="middle" class="d-small">settings, tracking</text>
+    </svg>
+    <figcaption>① The customer takes a ticket at the kiosk. ② The agent calls the next one. ③ The counter’s screens show and announce the call.</figcaption>
+  </figure>
+
+  <h3>1.1 The applications</h3>
+  <p>All applications open in a browser, except BlitQS Agent and BlitQS Tray, which are Windows applications, and the BlitQS Windows and BlitQS Android apps, which show the kiosk or the calling screen full screen on a PC, a tablet or a TV box. Replace <code>server</code> with the address of the BlitQS server on the network (for example <code>192.168.1.10</code>).</p>
+  <table>
+    <thead><tr><th style="width:24%">Application</th><th style="width:20%">For</th><th style="width:30%">Address</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Administration</strong></td><td>Administrators, agents</td><td><code>http://server:3001</code></td><td>Settings, tracking, and the agents’ <b class="ui">Agent Caller</b> page</td></tr>
+      <tr><td><strong>Kiosk</strong></td><td>Customers</td><td><code>http://server:3003</code></td><td>Taking a ticket on a touchscreen</td></tr>
+      <tr><td><strong>Calling screen</strong></td><td>Waiting room</td><td><code>http://server:3004/?screen=1</code></td><td>Shows and announces calls</td></tr>
+      <tr><td><strong>BlitQS Agent</strong> (Pro)</td><td>Agents</td><td>Windows application</td><td>Call and close from the taskbar</td></tr>
+      <tr><td><strong>BlitQS Tray</strong></td><td>Server manager</td><td>Windows application</td><td>Starts and watches all the services</td></tr>
+      <tr><td><strong>BlitQS Windows</strong> (Pro)</td><td>Customers, waiting room</td><td>Windows application (<code>http://server:3004/blitqs-windows.exe</code>)</td><td>Full-screen kiosk or calling screen on a Windows PC (<a href="#windows">19.3</a>)</td></tr>
+      <tr><td><strong>BlitQS Android</strong> (Pro)</td><td>Customers, waiting room</td><td>Android application (<code>http://server:3004/blitqs-android.apk</code>)</td><td>Kiosk or calling screen on an Android tablet / TV box (<a href="#android">19.4</a>)</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Editions</strong>BlitQS comes in two editions. The <strong>Community</strong> edition is free and open source (AGPL-3.0 licence): it includes everything except the features marked <b class="ui">(Pro)</b> in this manual. The <strong>Pro</strong> edition, under licence, adds SMS notification, agent presence, reports and Excel exports, advanced numbering (pre-printed tokens and prefixes), the BlitQS Windows and Android apps and BlitQS Agent. A Pro feature stays hidden without a valid licence, and its settings are kept.</div>
+
+  <h3>1.2 Roles</h3>
+  <ul>
+    <li><strong>Administrator</strong>: access to everything, including the <b class="ui">Administration</b> menu.</li>
+    <li><strong>Agent</strong>: access to tracking (<b class="ui">Dashboard</b>, <b class="ui">Tickets</b>, <b class="ui">SLA Analytics</b>, <b class="ui">Counter Forecast</b>), the <b class="ui">Agent Caller</b> and <b class="ui">Messages</b>.</li>
+    <li><strong>Customer</strong>: has no account; only uses the kiosk.</li>
+  </ul>
+  <div class="note"><strong>Languages</strong>The kiosk and the calling screen speak French, Malagasy and English. The administration is in English: this manual shows its labels exactly as they appear, <b class="ui">in bold</b>. The BlitQS Windows and BlitQS Android apps are in French: their labels are quoted in French, with a translation where useful.</div>
+  </section>
+
+  <!-- ============================================================ 2 -->
+  <section>
+  <h2 id="connexion">2. Starting and signing in</h2>
+  <div class="cols2">
+    <figure class="shot"><img src="img/launcher.jpg" alt="Start page: Administration, Agent, Kiosk, Calling screen" loading="lazy"><figcaption>The start page <code>http://server:3001/welcome</code>.</figcaption></figure>
+    <figure class="shot"><img src="img/login.jpg" alt="Sign-in page" loading="lazy"><figcaption>Signing in (<b class="ui">Sign in</b>).</figcaption></figure>
+  </div>
+  <p>The start page asks <b class="ui">What should this screen show?</b>: <b class="ui">Administration</b>, <b class="ui">Agent</b>, <b class="ui">Kiosk</b> or <b class="ui">Calling screen</b>. Tick <b class="ui">Open my choice automatically on this device</b> so the workstation always opens the same application: handy for the kiosk and the screens. Below the tiles, two links download the apps for a kiosk or a calling screen: <b class="ui">BlitQS for Windows PC</b> (<a href="#windows">19.3</a>) and <b class="ui">BlitQS for Android tablet or TV box</b> (<a href="#android">19.4</a>).</p>
+  <p>To sign in: <b class="ui">Username</b>, <b class="ui">Password</b>, then <b class="ui">Sign in</b>. An agent lands in the Agent Caller; an administrator on the dashboard.</p>
+  <div class="note warn"><strong>First installation</strong>The administrator account created at installation is <code>admin</code> / <code>admin</code>. At the first sign-in, the administration shows <b class="ui">Choose a new password</b>: type the new password (at least 6 characters) in <b class="ui">New password</b> and <b class="ui">Confirm</b>, then <b class="ui">Save and continue</b>. Until it is changed, the account cannot do anything else, and the kiosk, the screen and BlitQS Agent refuse it.</div>
+
+  <h3 id="demo">2.1 Demo mode</h3>
+  <figure class="shot"><img src="img/launcher-demo.jpg" alt="Start page in demo mode: DEMO MODE banner with the demo accounts" loading="lazy"><figcaption>The start page in demo mode.</figcaption></figure>
+  <p>To present BlitQS to a client without touching real data, the start page has a <b class="ui">Demo</b> panel below the four tiles. The server then switches to a <strong>separate demo database</strong>: the real database is neither read nor changed.</p>
+  <ol>
+    <li>Click <b class="ui">Start the demo</b>, then sign in with a regular <strong>administrator</strong> account.</li>
+    <li>The server restarts on the demo database. The first time (or after a reset), it creates the data: allow about one minute.</li>
+    <li>The page comes back with the orange <b class="ui">DEMO MODE</b> banner, which lists the accounts to use.</li>
+  </ol>
+  <p>The demo contains a fictitious branch, “Banque Démo · Agence Analakely”:</p>
+  <ul>
+    <li>8 services, 10 counters (“Guichet 1” to “Guichet 10”) and 2 screens (“Hall principal”, “Espace entreprises”);</li>
+    <li>12 agents, wrap-up codes and news items;</li>
+    <li><strong>6 months of history</strong> (about 35,000 tickets) for well-filled dashboards and statistics;</li>
+    <li><strong>live activity</strong>: a customer takes a ticket about every 18 seconds, and the demo agents call, serve and close tickets. The calling screen and the queues move by themselves.</li>
+  </ul>
+  <table>
+    <thead><tr><th style="width:34%">Account</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>admin</code> / <code>demo</code></td><td>Administration: dashboard, statistics, settings.</td></tr>
+      <tr><td><code>demo</code> / <code>demo</code></td><td>Agent Caller at <b class="ui">Guichet 10</b>, left free for the presenter: call customers yourself.</td></tr>
+      <tr><td><code>Rasoa</code>, <code>Hery</code>, <code>Fara</code>… / <code>demo</code></td><td>The demo agents (already busy with the live activity).</td></tr>
+    </tbody>
+  </table>
+  <p>In the administration, a <b class="ui">DEMO</b> badge in the top bar reminds you that the demo is active. The start page banner offers:</p>
+  <ul>
+    <li><b class="ui">Reset demo data</b>: erases the demo database and creates it again (about one minute). Real data is not touched.</li>
+    <li><b class="ui">Leave the demo</b>: sign in with <code>admin</code> / <code>demo</code>; the server restarts on the real database.</li>
+  </ul>
+  <div class="note warn"><strong>Everyone is signed out</strong>Entering or leaving the demo restarts the server and signs out every user, on every workstation: a session is only valid in the mode it was opened in. Workstations return to the start page. Do not start the demo on a live server during opening hours.</div>
+  </section>
+
+  <!-- ============================================================ 3 -->
+  <section>
+  <h2 id="cycle">3. The life of a ticket</h2>
+  <h3>3.1 From start to finish</h3>
+  <div class="lanes" role="img" aria-label="Timeline of a ticket: customer, kiosk, server, agent, screen">
+    <div class="lane"><span class="who">Customer</span><span class="ev" style="grid-column:1">Touches “Recharge mobile”</span><span class="ev" style="grid-column:5">Sees and hears their number, goes to the counter</span></div>
+    <div class="lane"><span class="who">Kiosk</span><span class="ev k" style="grid-column:2">Creates ticket no. 18, prints it</span></div>
+    <div class="lane"><span class="who">Server</span><span class="ev s" style="grid-column:3">Ticket <b>waiting</b> in the queue</span><span class="ev s" style="grid-column:4">Ticket <b>being served</b>: agent, counter and counter’s screens recorded</span></div>
+    <div class="lane"><span class="who">Agent</span><span class="ev a" style="grid-column:4">Rakoto clicks <b>Get Next Ticket</b> (or Ctrl+Alt+N)</span><span class="ev a" style="grid-column:6">Serves the customer then <b>Close Ticket</b></span></div>
+    <div class="lane"><span class="who">Screen</span><span class="ev e" style="grid-column:5">“18 → Guichet 1”, chime, voice</span></div>
+  </div>
+
+  <h3>3.2 Ticket states</h3>
+  <figure class="diagram">
+    <svg viewBox="0 0 900 360" role="img" aria-label="Ticket states: waiting, being served, closed, on hold, transferred, cancelled">
+      <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#505050"/></marker></defs>
+      <!-- states -->
+      <rect x="20" y="40" width="120" height="56" rx="28" fill="#f5f5f5" stroke="#a0a0a0"/>
+      <text x="80" y="74" text-anchor="middle" class="d-text">Kiosk</text>
+      <rect x="200" y="30" width="170" height="76" rx="12" fill="#e8f1fa" stroke="#0f6cbd" stroke-width="2"/>
+      <text x="285" y="62" text-anchor="middle" class="d-title">Waiting</text>
+      <text x="285" y="84" text-anchor="middle" class="d-small">New</text>
+      <rect x="440" y="30" width="190" height="76" rx="12" fill="#e7f4e7" stroke="#107c10" stroke-width="2"/>
+      <text x="535" y="62" text-anchor="middle" class="d-title">Being served</text>
+      <text x="535" y="84" text-anchor="middle" class="d-small">Assigned</text>
+      <rect x="720" y="30" width="160" height="76" rx="12" fill="#f0f0f0" stroke="#505050" stroke-width="2"/>
+      <text x="800" y="62" text-anchor="middle" class="d-title">Closed</text>
+      <text x="800" y="84" text-anchor="middle" class="d-small">Closed</text>
+      <rect x="300" y="250" width="170" height="76" rx="12" fill="#fdf0e9" stroke="#ca5010" stroke-width="2"/>
+      <text x="385" y="282" text-anchor="middle" class="d-title">On hold</text>
+      <text x="385" y="304" text-anchor="middle" class="d-small">Hold</text>
+      <rect x="500" y="250" width="170" height="76" rx="12" fill="#f1ecfa" stroke="#5b2bb5" stroke-width="2"/>
+      <text x="585" y="282" text-anchor="middle" class="d-title">Transferred</text>
+      <text x="585" y="304" text-anchor="middle" class="d-small">Transferred</text>
+      <rect x="720" y="250" width="160" height="76" rx="12" fill="#fbe9e7" stroke="#c42b1c" stroke-width="2"/>
+      <text x="800" y="282" text-anchor="middle" class="d-title">Cancelled</text>
+      <text x="800" y="304" text-anchor="middle" class="d-small">Cancelled</text>
+      <!-- transitions -->
+      <line x1="142" y1="68" x2="196" y2="68" class="d-arrow" marker-end="url(#ar2)"/>
+      <text x="168" y="58" text-anchor="middle" class="d-step">created</text>
+      <line x1="372" y1="58" x2="436" y2="58" class="d-arrow" marker-end="url(#ar2)"/>
+      <text x="404" y="48" text-anchor="middle" class="d-step">Get Next</text>
+      <path d="M436,86 L372,86" class="d-arrow" marker-end="url(#ar2)"/>
+      <text x="404" y="104" text-anchor="middle" class="d-step">Requeue</text>
+      <line x1="632" y1="68" x2="716" y2="68" class="d-arrow" marker-end="url(#ar2)"/>
+      <text x="674" y="58" text-anchor="middle" class="d-step">Close</text>
+      <path d="M500,108 C470,170 420,190 400,246" class="d-arrow" marker-end="url(#ar2)"/>
+      <text x="446" y="150" text-anchor="end" class="d-step">Put on Hold</text>
+      <path d="M375,246 C380,190 440,160 480,108" class="d-arrow" marker-end="url(#ar2)" stroke-dasharray="5 4"/>
+      <text x="368" y="205" text-anchor="end" class="d-step">Resume</text>
+      <path d="M560,108 C575,170 585,200 585,246" class="d-arrow" marker-end="url(#ar2)"/>
+      <text x="625" y="170" text-anchor="middle" class="d-step">Transfer</text>
+      <path d="M545,246 C535,200 530,160 530,108" class="d-arrow" marker-end="url(#ar2)" stroke-dasharray="5 4"/>
+      <text x="527" y="228" text-anchor="end" class="d-step">Accept &amp; Work</text>
+      <path d="M615,108 C690,150 760,190 790,246" class="d-arrow" marker-end="url(#ar2)"/>
+      <text x="735" y="170" text-anchor="middle" class="d-step">Revoke</text>
+      <!-- call loop -->
+      <path d="M500,28 C500,-2 570,-2 570,28" class="d-arrow" marker-end="url(#ar2)"/>
+      <text x="578" y="14" class="d-step">Call / Recall → screen</text>
+    </svg>
+    <figcaption>Ticket states and the buttons that change them. Dotted lines: back to “Being served”.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th style="width:22%">State</th><th>What happens</th></tr></thead>
+    <tbody>
+      <tr><td><b class="ui">New</b> · waiting</td><td>The customer is waiting. The ticket is in the queue of the agents who handle its service.</td></tr>
+      <tr><td><b class="ui">Assigned</b> · being served</td><td>An agent has taken it. Each <b class="ui">Call</b> / <b class="ui">Recall</b> shows and announces it on its counter’s screens; after the highlight duration (<a href="#preferences">Preferences</a>), the call is marked “displayed”.</td></tr>
+      <tr><td><b class="ui">Hold</b> · on hold</td><td>The customer will come back later; the agent picks it up again with <b class="ui">Resume</b>.</td></tr>
+      <tr><td><b class="ui">Transferred</b></td><td>Passed to a specific colleague, who takes it with <b class="ui">Accept &amp; Work</b>.</td></tr>
+      <tr><td><b class="ui">New</b> (after <b class="ui">Requeue</b>)</td><td>Put back in the queue, possibly with another service; it keeps its arrival time, and therefore its place.</td></tr>
+      <tr><td><b class="ui">Closed</b> / <b class="ui">Cancelled</b></td><td>The end: customer served, or ticket cancelled.</td></tr>
+    </tbody>
+  </table>
+  <p>Ticket numbers restart at 1 every day at midnight. Depending on the <a href="#numerotation">numbering</a> chosen, they can carry the service letter, for example <b class="ui">A12</b>.</p>
+  </section>
+
+  <!-- ============================================================ 4 -->
+  <section>
+  <h2 id="attribution">4. Services and agents: who calls whom?</h2>
+  <p>Each ticket has a <strong>service</strong> (the one chosen at the kiosk). An agent only calls tickets of the services assigned to them, either as <strong>regular</strong> (<b class="ui">Regular</b>) or as <strong>priority</strong> (<b class="ui">Priority</b>).</p>
+
+  <h3>4.1 Example of assignment</h3>
+  <table class="matrix">
+    <thead><tr><th>Agent</th><th>Recharge mobile</th><th>Forfaits internet</th><th>Activation SIM</th><th>Mobile money</th><th>Service client</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Rakoto</strong> · Guichet 1</td><td><span class="tag r">Regular</span></td><td><span class="tag r">Regular</span></td><td><span class="tag r">Regular</span></td><td></td><td><span class="tag p">Priority</span></td></tr>
+      <tr><td><strong>Rasoa</strong> · Guichet 2</td><td></td><td></td><td><span class="tag r">Regular</span></td><td></td><td><span class="tag r">Regular</span></td></tr>
+      <tr><td><strong>Hery</strong> · Caisse 1</td><td></td><td></td><td></td><td><span class="tag r">Regular</span></td><td></td></tr>
+      <tr><td><strong>Fara</strong> · stand-in</td><td><span class="tag r">Regular</span></td><td><span class="tag r">Regular</span></td><td><span class="tag r">Regular</span></td><td><span class="tag r">Regular</span></td><td><span class="tag r">Regular</span></td></tr>
+    </tbody>
+  </table>
+  <p>Here, a “Service client” customer is called first by Rakoto. A “Mobile money” customer can only be called by Hery or Fara.</p>
+
+  <h3>4.2 How the next customer is chosen</h3>
+  <div class="flow">
+    <div><strong>The agent asks for the next one</strong><b class="ui">Get Next Ticket</b>, or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd> in BlitQS Agent.</div>
+    <div><strong>Do they have a counter?</strong>If not, they must choose one first.</div>
+    <div><strong>Their services</strong>Only waiting tickets of their services count.</div>
+    <div><strong>Priority first</strong>Except in <b class="ui">All as Regular</b> mode or with <b class="ui">Treat priority tickets as regular</b>.</div>
+    <div><strong>The oldest</strong>When equal, the customer who arrived first.</div>
+  </div>
+  <p>If a ticket has gone past its target time (SLA), the Agent Caller flags it so the agent can take it first.</p>
+
+  <h3>4.3 Where to set it</h3>
+  <p>Two ways, whichever you prefer: by <strong>service</strong> (which agents handle it) or by <strong>agent</strong> (which services they handle). It is the same information.</p>
+  <div class="cols2">
+    <figure class="shot"><img src="img/services-agents.jpg" alt="Services page: agents handling the service" loading="lazy"><figcaption><b class="ui">Services</b> → a service → <b class="ui">Agents who can call this ticket</b>: <b class="ui">Add an agent…</b>, <b class="ui">Regular</b> / <b class="ui">Priority</b>, <b class="ui">Remove</b>. Takes effect immediately.</figcaption></figure>
+    <figure class="shot"><img src="img/agent-edit.jpg" alt="Editing an agent: services and allowed counters" loading="lazy"><figcaption><b class="ui">Agents</b> → <b class="ui">Edit</b>: <b class="ui">Assignable Services</b> (regular), <b class="ui">Priority Services</b>, and <b class="ui">Allowed counters</b>.</figcaption></figure>
+  </div>
+  <table>
+    <thead><tr><th style="width:30%">Agent field</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td><b class="ui">Agent Name</b>, <b class="ui">Password</b></td><td>Credentials. When editing, leave the password empty to keep it.</td></tr>
+      <tr><td><b class="ui">Role</b></td><td><b class="ui">Admin</b> or <b class="ui">Agent</b>.</td></tr>
+      <tr><td><b class="ui">Counter</b></td><td>Current counter. <b class="ui">None</b>: the agent chooses it.</td></tr>
+      <tr><td><b class="ui">Allowed counters</b></td><td><b class="ui">All counters</b> or <b class="ui">Only some counters</b>. With a single allowed counter, the agent is placed there automatically.</td></tr>
+      <tr><td><b class="ui">Treat priority tickets as regular</b></td><td>No priority for this agent: everything in order of arrival.</td></tr>
+      <tr><td><b class="ui">Assignable Services</b> / <b class="ui">Priority Services</b></td><td>Services handled. Ticking a folder ticks all its sub-services.</td></tr>
+    </tbody>
+  </table>
+  <div class="note warn"><strong>Orphan service</strong>A service with no agent at all shows <b class="ui">No agent can call tickets for this service</b>, and the dashboard flags it (<b class="ui">Orphan Services</b>). Its customers would wait forever.</div>
+
+  <h3 id="creer-services">4.4 Creating and organising services</h3>
+  <figure class="shot"><img src="img/services.jpg" alt="Services page: service tree and service details" loading="lazy"><figcaption><b class="ui">Services</b>: the tree on the left, the details on the right with a preview of the kiosk tile.</figcaption></figure>
+  <ul>
+    <li><b class="ui">+ New service</b> creates a service; <b class="ui">+ Sub-service</b> creates one inside it. A service that contains others is a <strong>folder</strong>: at the kiosk, the customer opens the folder and then chooses; no ticket is created for the folder itself.</li>
+    <li><b class="ui">Picture on the kiosk</b>: <b class="ui">Automatic</b> (icon guessed from the title), <b class="ui">Icon</b> or <b class="ui">Image</b>; <b class="ui">Color</b>: <b class="ui">Auto</b> or a colour.</li>
+    <li><b class="ui">Text shown to customers</b>: title and description in <b class="ui">Français</b>, <b class="ui">Malagasy</b>, <b class="ui">English</b>. A missing language is replaced by French, then English.</li>
+    <li><b class="ui">Ticket prefix</b> (optional): 1 to 3 letters (A to Z) placed before the ticket number, for example <b class="ui">A</b> for tickets A1, A2… Empty by default. A service with no prefix takes the prefix of the folder that contains it. The prefix is only used if the chosen <a href="#numerotation">numbering</a> uses one; the service tree shows it in a small badge.</li>
+    <li><b class="ui">Inside</b>: the parent folder, or <b class="ui">Home screen (top level)</b>. <b class="ui">Service level (SLA)</b>: target times (wait and handling).</li>
+  </ul>
+
+  <h3 id="import-csv">4.5 Importing and exporting CSV</h3>
+  <p>The <b class="ui">Services</b>, <b class="ui">Agents</b> and <b class="ui">Wrap-up Codes</b> pages have three buttons at the top right, to create or change many items at once in Excel:</p>
+  <ul>
+    <li><b class="ui">Template</b>: an empty CSV file with the right columns and a few examples.</li>
+    <li><b class="ui">Export</b>: the current list, in the same format. This is the best starting point for bulk changes.</li>
+    <li><b class="ui">Import CSV…</b>: the window describes each column. <b class="ui">Choose a CSV file…</b>, then the window shows what each line will do: <b class="ui">New</b> (creation), <b class="ui">Update</b> (change) or <b class="ui">Error</b> with the reason. <strong>Nothing is saved until</strong> <b class="ui">Import N lines</b>. Lines with errors are skipped; fix them in the file and import it again.</li>
+  </ul>
+  <p>In Excel, save as <em>CSV UTF-8</em> or <em>CSV (semicolon delimited)</em>; both are accepted, accents included. Inside a cell, separate a list with commas (<code>2, 3, 4</code>).</p>
+  <table>
+    <thead><tr><th style="width:18%">Page</th><th style="width:30%">An existing line is recognised by…</th><th>Good to know</th></tr></thead>
+    <tbody>
+      <tr><td><b class="ui">Services</b></td><td>its <code>code</code>.</td><td>Empty <code>code</code> = new service. A new code (for example 100) creates the service with that code, so other lines can refer to it in <code>parent_code</code>. <code>sla</code> = SLA name; <code>picture</code> = empty (automatic), <code>icon:bank</code>, <code>/gallery/…</code> or a web address; <code>prefix</code> = 1 to 3 letters or empty (without this column, existing prefixes do not change).</td></tr>
+      <tr><td><b class="ui">Agents</b></td><td>its <code>name</code> (case ignored).</td><td><code>password</code> required for a new agent (at least 4 characters); empty = unchanged for an existing agent, and the export leaves it empty. <code>services</code> and <code>priority_services</code> = service codes; <code>allowed_counters</code> = counter names, empty or <code>all</code> = all. You cannot remove your own <code>admin</code> role.</td></tr>
+      <tr><td><b class="ui">Wrap-up Codes</b></td><td>its <code>id</code>, otherwise the three levels being identical.</td><td><code>category</code> required; <code>detail</code> requires a <code>subcategory</code>; <code>active</code> = yes / no.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>A line describes the whole item</strong>An empty cell means “empty” or “default value”, not “leave unchanged” (except an existing agent’s password). So start from an <b class="ui">Export</b> to make changes. Items missing from the file are neither changed nor deleted.</div>
+  </section>
+
+  <!-- ============================================================ 5 -->
+  <section>
+  <h2 id="routage">5. Counters and screens: where is a call shown?</h2>
+  <p>Each calling screen has a <strong>number</strong>. Each counter sends its calls to <strong>one or more screens, or to all of them</strong>. When an agent calls, the ticket is shown on the screens of <em>their counter</em>; the agent has nothing to choose.</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 900 330" role="img" aria-label="Routing: Guichet 1 and 2 to screen 1, Caisse 1 to screens 1 and 2, Accueil to all screens">
+      <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#505050"/></marker></defs>
+      <text x="130" y="24" text-anchor="middle" class="d-small">COUNTERS</text>
+      <text x="740" y="24" text-anchor="middle" class="d-small">CALLING SCREENS</text>
+      <rect x="40" y="40" width="180" height="50" rx="10" class="d-box"/><text x="130" y="71" text-anchor="middle" class="d-title">Guichet 1</text>
+      <rect x="40" y="110" width="180" height="50" rx="10" class="d-box"/><text x="130" y="141" text-anchor="middle" class="d-title">Guichet 2</text>
+      <rect x="40" y="180" width="180" height="50" rx="10" class="d-box"/><text x="130" y="211" text-anchor="middle" class="d-title">Caisse 1</text>
+      <rect x="40" y="250" width="180" height="50" rx="10" class="d-box"/><text x="130" y="281" text-anchor="middle" class="d-title">Accueil</text>
+      <rect x="640" y="60" width="210" height="80" rx="12" fill="#0f6cbd"/><text x="745" y="96" text-anchor="middle" class="d-title" style="fill:#fff">Screen 1</text><text x="745" y="120" text-anchor="middle" class="d-small" style="fill:#dbe9fa">Hall principal</text>
+      <rect x="640" y="190" width="210" height="80" rx="12" fill="#5b2bb5"/><text x="745" y="226" text-anchor="middle" class="d-title" style="fill:#fff">Screen 2</text><text x="745" y="250" text-anchor="middle" class="d-small" style="fill:#e6dcf7">Espace caisses</text>
+      <path d="M222,65 C420,65 450,90 636,92" class="d-arrow r1" marker-end="url(#ar3)"/>
+      <path d="M222,135 C420,135 450,105 636,104" class="d-arrow r1" marker-end="url(#ar3)"/>
+      <path d="M222,205 C420,205 450,120 636,116" class="d-arrow r2" marker-end="url(#ar3)"/>
+      <path d="M222,205 C420,205 450,225 636,226" class="d-arrow r2" marker-end="url(#ar3)"/>
+      <path d="M222,275 C420,275 450,135 636,128" class="d-arrow r3" marker-end="url(#ar3)"/>
+      <path d="M222,275 C420,275 450,250 636,246" class="d-arrow r3" marker-end="url(#ar3)"/>
+      <text x="232" y="57" class="d-step">screen 1</text><text x="232" y="127" class="d-step">screen 1</text>
+      <text x="232" y="197" class="d-step">screens 1 and 2</text>
+      <text x="232" y="296" class="d-step">all screens</text>
+    </svg>
+    <figcaption>Example: a call from Caisse 1 is shown in the main hall and in the cash-desk area; a call from Accueil (reception) is shown everywhere.</figcaption>
+  </figure>
+
+  <h3>5.1 Setting a counter’s screens</h3>
+  <figure class="shot"><img src="img/counters.jpg" alt="Counters page: screens of each counter" loading="lazy"><figcaption><b class="ui">Counters</b>: the <b class="ui">Display screens</b> column shows each counter’s screens, <b class="ui">Agents working here</b> who works there.</figcaption></figure>
+  <ol>
+    <li><b class="ui">Administration</b> → <b class="ui">Counters</b>.</li>
+    <li>New counter: type its name (<b class="ui">New counter</b>), choose its screens, then <b class="ui">Add counter</b>. Existing counter: <b class="ui">Edit</b>.</li>
+    <li>In <b class="ui">Display screens</b>, click <b class="ui">All screens</b>, or one or more screens (“1 Hall principal”, “2 Espace caisses”). A number that is not listed can be typed in <b class="ui">+ No.</b>.</li>
+    <li><b class="ui">Save</b>. The next call or recall from this counter follows the new setting.</li>
+  </ol>
+  <p>The <b class="ui">Active</b> switch disables a counter (it is no longer offered to agents). <b class="ui">Delete</b> removes it and takes it out of the agents’ allowed counters.</p>
+
+  <h3>5.2 Naming and numbering the screens</h3>
+  <figure class="shot"><img src="img/setup-screens.jpg" alt="Wizard: Display screens step" loading="lazy"><figcaption><b class="ui">Setup Wizard</b> → <b class="ui">Display screens</b>: number, name, linked counters, theme shown, <b class="ui">Open</b> link.</figcaption></figure>
+  <ul>
+    <li>Names (“Hall principal”) are given in the setup wizard, step 2.</li>
+    <li>On the screen’s PC, open <code>http://server:3004/?screen=1</code> (the wizard’s <b class="ui">Open</b> link does it for you). The number can also be chosen in the screen’s theme window (<a href="#editeur">chapter 11</a>).</li>
+    <li>A screen <strong>with no number</strong> shows all calls.</li>
+  </ul>
+  </section>
+
+  <!-- ============================================================ 6 -->
+  <section>
+  <h2 id="borne">6. The ticket kiosk</h2>
+  <div class="cols3">
+    <figure class="shot"><img src="img/kiosk.jpg" alt="Kiosk: home screen with the services" loading="lazy"><figcaption>① The customer chooses a language then touches a service.</figcaption></figure>
+    <figure class="shot"><img src="img/kiosk-confirm.jpg" alt="Kiosk: confirming the choice" loading="lazy"><figcaption>② They confirm with <b class="ui">Get my ticket</b> (<b class="ui">Prendre mon ticket</b> in French).</figcaption></figure>
+    <figure class="shot"><img src="img/kiosk-ticket.jpg" alt="Kiosk: ticket number 18" loading="lazy"><figcaption>③ The ticket is printed and its number is shown.</figcaption></figure>
+  </div>
+  <ol>
+    <li>Language at the top of the screen: <b class="ui">Français</b>, <b class="ui">Malagasy</b> or <b class="ui">English</b>.</li>
+    <li>The customer touches the service. If it is a folder, the kiosk shows “Choose an option” and its sub-services.</li>
+    <li>“Confirm your choice”: <b class="ui">Get my ticket</b> or <b class="ui">Cancel</b>.</li>
+    <li>“Your ticket”: number, service, date. “Please take your ticket below”. If printing fails, the kiosk asks the customer to remember the number and keeps it on screen longer.</li>
+    <li><b class="ui">Done</b>, or automatic return to the home screen.</li>
+  </ol>
+  <p>Too many services for one screen? The kiosk shows pages (“Page 1 of 2”) with large arrows; customers can also swipe. After 45 seconds without action, it returns to the home screen. To change its appearance, see <a href="#perso-borne">chapter 13</a>.</p>
+
+  <h3 id="numerotation">6.1 Ticket numbering</h3>
+  <p>In <b class="ui">Administration</b> → <b class="ui">Numbering &amp; tokens</b>, <b class="ui">Numbering</b> section, the administrator chooses how customers get their number, then clicks <b class="ui">Switch</b> and confirms. Four choices:</p>
+  <table>
+    <thead><tr><th>Choice</th><th>Example</th><th>How it works</th></tr></thead>
+    <tbody>
+      <tr><td><b class="ui">Pre-printed tokens</b></td><td>7, 15, 3</td><td>Numbered tokens already printed, nothing is printed (<a href="#jetons">6.2</a>).</td></tr>
+      <tr><td><b class="ui">Printed tickets, no prefix</b> (default)</td><td>1, 2, 3, 4</td><td>A single number sequence for the whole branch. Prefixes are ignored.</td></tr>
+      <tr><td><b class="ui">Printed tickets, one sequence with prefix</b></td><td>A1, B2, A3, C4</td><td>A single sequence for the whole branch; the service letter is placed in front.</td></tr>
+      <tr><td><b class="ui">Printed tickets, one sequence per prefix</b></td><td>A1, B1, A2, C1</td><td>Each prefix has its own sequence. Services without a prefix share a sequence without a letter.</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>Prefixes are set on each service (<a href="#creer-services">4.4</a>, <b class="ui">Ticket prefix</b> field), or through the <b class="ui">prefix</b> column of the <a href="#import-csv">CSV import</a>.</li>
+    <li>Change the numbering <strong>at the start of the day</strong>. A change during the day continues after the day’s highest number; tickets already taken keep their number.</li>
+    <li>A ticket keeps the prefix it received when it was created, even if the service’s prefix changes later.</li>
+    <li>The calling screen shows “A12” and announces “A 12”: the letter, then the number. The printed ticket reduces the size of the number if it is long.</li>
+  </ul>
+
+  <h3 id="jetons">6.2 Pre-printed token mode</h3>
+  <p>Instead of printing tickets, the branch can hand out <strong>numbered tokens that are already printed</strong> (for example 100 tokens), which customers give back when they leave. A reception agent stands at the kiosk: they choose the service, type the number of the token handed to the customer, and nothing is printed.</p>
+  <div class="cols3">
+    <figure class="shot"><img src="img/tokens.jpg" alt="Administration: Numbering &amp; tokens page, numbering and token list" loading="lazy"><figcaption>① <b class="ui">Numbering &amp; tokens</b>: the numbering and the token list.</figcaption></figure>
+    <figure class="shot"><img src="img/kiosk-token.jpg" alt="Kiosk: keypad, token 57" loading="lazy"><figcaption>② At the kiosk, the agent types the token number.</figcaption></figure>
+    <figure class="shot"><img src="img/kiosk-token-done.jpg" alt="Kiosk: token 57 registered" loading="lazy"><figcaption>③ “Token registered. Hand it to the customer.”</figcaption></figure>
+  </div>
+  <p><strong>Preparing (administrator)</strong>, in <b class="ui">Administration</b> → <b class="ui">Numbering &amp; tokens</b>:</p>
+  <ol>
+    <li><b class="ui">Add a series</b>: enter the numbers printed on your tokens, for example <b class="ui">From</b> 1 <b class="ui">To</b> 100, then <b class="ui">Add series</b>. Numbers that already exist are skipped. <b class="ui">Add one token</b> adds a single token, with a note if needed.</li>
+    <li><b class="ui">Numbering</b>: choose <b class="ui">Pre-printed tokens</b>, then <b class="ui">Switch</b>. Do it <strong>at the start of the day</strong>, before the first customer. Choosing one of the <b class="ui">Printed tickets…</b> options goes back to normal operation with printing (<a href="#numerotation">6.1</a>).</li>
+  </ol>
+  <p><strong>At the kiosk (reception agent)</strong>:</p>
+  <ol>
+    <li>Touch the service the customer asked for.</li>
+    <li>Type the token number on the keypad (<b class="ui">C</b> clears everything, <b class="ui">←</b> deletes the last digit). A USB keyboard or numeric keypad also works, with <kbd>Enter</kbd> to confirm.</li>
+    <li><b class="ui">Confirm token</b>. The kiosk confirms the number and returns to the home screen after 4 seconds.</li>
+  </ol>
+  <p>The customer is called with their token number, without a service letter: the screen shows and announces “57”. Customers are always served <strong>in order of arrival</strong>, not in number order.</p>
+  <table>
+    <thead><tr><th>Kiosk message</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>“Token 57 does not exist.”</td><td>Check the number. If it is right, add this token in <b class="ui">Numbering &amp; tokens</b>.</td></tr>
+      <tr><td>“Token 57 is disabled (lost or damaged).”</td><td>Give the customer another token.</td></tr>
+      <tr><td>“Token 57 is already in use (Forfaits internet).”</td><td>This token is already assigned to a customer who has not finished. Give another token.</td></tr>
+      <tr><td>“The queue mode has changed. Please start again.”</td><td>The mode was changed in the administration: start the procedure again.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Tracking tokens.</strong> The list on the <b class="ui">Numbering &amp; tokens</b> page updates by itself. The <b class="ui">Free</b>, <b class="ui">In use</b> and <b class="ui">Disabled</b> filters sort the tokens. For an <b class="ui">In use</b> token, the <b class="ui">Current ticket</b> column shows the service, the ticket state and the arrival time; a click opens the ticket.</p>
+  <ul>
+    <li>A token becomes <b class="ui">Free</b> again by itself as soon as its ticket is closed or cancelled. There is nothing to do when the token comes back.</li>
+    <li><strong>Lost or damaged token</strong>: disable it with the <b class="ui">Active</b> switch (do not delete it), so the kiosk refuses it if it turns up again. Add a replacement token with a note.</li>
+    <li>A token in use can be neither deleted nor renumbered until its ticket is finished.</li>
+  </ul>
+  <div class="note"><strong>Good to know</strong>In token mode, the printing settings in <a href="#preferences">Preferences</a> are not used. Tokens are shared by all services.</div>
+  </section>
+
+  <!-- ============================================================ 7 -->
+  <section>
+  <h2 id="agent-caller">7. Agent Caller</h2>
+  <figure class="shot"><img src="img/caller.jpg" alt="Agent Caller while serving ticket 6" loading="lazy"><figcaption>Rakoto’s Agent Caller, serving ticket 6 at Guichet 1.</figcaption></figure>
+  <h3>7.1 The top bar</h3>
+  <ul>
+    <li><b class="ui">Counter</b>: your counter; click to change it (only your allowed counters are offered) or <b class="ui">Leave my counter</b>. At sign-in, the <b class="ui">Where are you working?</b> window asks for it.</li>
+    <li><b class="ui">Ticket Mode</b>: <b class="ui">Priority First</b> (priority services first) or <b class="ui">All as Regular</b>.</li>
+    <li><b class="ui">Shown on</b>: the screens where your calls are shown (set by the administrator, per counter).</li>
+    <li><b class="ui">Auto-call on assign</b>: announce the ticket as soon as you take it.</li>
+  </ul>
+  <h3>7.2 Serving a customer</h3>
+  <ol>
+    <li><b class="ui">Get Next Ticket</b>: the ticket is shown (service, time, counter).</li>
+    <li><b class="ui">Call on Display</b> announces it on the screen (automatic with <b class="ui">Auto-call on assign</b>). Click again to recall.</li>
+    <li><b class="ui">Work on Ticket</b>: wrap-up codes (<b class="ui">Wrap-Up Codes</b>) and a note (<b class="ui">Notes</b>) if needed.</li>
+    <li>Finish:</li>
+  </ol>
+  <table>
+    <thead><tr><th style="width:24%">Button</th><th>When to use it</th></tr></thead>
+    <tbody>
+      <tr><td><b class="ui">Close Ticket</b></td><td>The customer has been served.</td></tr>
+      <tr><td><b class="ui">Put on Hold</b></td><td>The customer will come back later (missing document…).</td></tr>
+      <tr><td><b class="ui">Transfer</b></td><td>A colleague must take it: choose the agent, then <b class="ui">Transfer Ticket</b>.</td></tr>
+      <tr><td><b class="ui">Requeue</b></td><td>Put back in the queue; if the customer chose the wrong service, select the right one before confirming.</td></tr>
+      <tr><td><b class="ui">Revoke</b></td><td>Cancel (customer left, mistake).</td></tr>
+    </tbody>
+  </table>
+  <h3>7.3 The lists</h3>
+  <figure class="shot"><img src="img/caller-queue.jpg" alt="Queue list with type and possible agents" loading="lazy"><figcaption><b class="ui">Queue</b>: each waiting ticket, its type for you (<b class="ui">Priority</b>, <b class="ui">Regular</b>, <b class="ui">Not Eligible</b>) and the agents who can take it.</figcaption></figure>
+  <ul>
+    <li><b class="ui">Hold</b>: your tickets on hold → <b class="ui">Resume</b>.</li>
+    <li><b class="ui">Transferred</b>: tickets a colleague passed to you → <b class="ui">Accept &amp; Work</b>.</li>
+    <li><b class="ui">Queue Statistics</b> (on the right): open tickets, priority and regular queues, on hold, cancelled, closed today.</li>
+  </ul>
+  </section>
+
+  <!-- ============================================================ 8 -->
+  <section>
+  <h2 id="tray">8. BlitQS Agent (taskbar)</h2>
+  <p><strong>BlitQS Agent</strong> is a small Windows application next to the clock. It does the essentials of the Agent Caller without keeping the page open, and works from the keyboard even inside another program.</p>
+  <h3>8.1 Signing in</h3>
+  <p>On first launch, the <b class="ui">BlitQS Agent · Sign in</b> window asks for the server address (<b class="ui">Server</b>, for example <code>http://192.168.1.10:3000</code>), the agent name and the password. The sign-in is remembered until <b class="ui">Sign out</b>.</p>
+  <h3>8.2 The icon</h3>
+  <table>
+    <thead><tr><th style="width:70px">Icon</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td class="center"><span class="badge b-blue" role="img" aria-label="Blue icon">3</span></td><td><strong>Blue</strong>: you are free; the number = customers waiting for your services.</td></tr>
+      <tr><td class="center"><span class="badge b-green" role="img" aria-label="Green icon">2</span></td><td><strong>Green</strong>: you are serving a customer.</td></tr>
+      <tr><td class="center"><span class="badge b-amber" role="img" aria-label="Orange icon">Q</span></td><td><strong>Orange</strong>: no counter chosen.</td></tr>
+      <tr><td class="center"><span class="badge b-gray" role="img" aria-label="Grey icon">Q</span></td><td><strong>Grey</strong>: signed out, or server unreachable (the application retries by itself).</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Can’t see the icon?</strong>Windows sometimes hides it under the <kbd>^</kbd> arrow near the clock. Drag it onto the taskbar.</div>
+  <h3>8.3 The menu and the shortcuts</h3>
+  <div class="cols">
+    <figure class="figure">
+      <div class="mock-menu" role="img" aria-label="BlitQS Agent menu while serving a customer">
+        <div class="it hd">Rakoto · Guichet 1</div>
+        <div class="it info">7 customers waiting (1 priority)</div>
+        <div class="it info">Serving ticket #6 · Forfaits internet</div>
+        <hr>
+        <div class="it dis">Call next customer <span class="k">Ctrl+Alt+N</span></div>
+        <div class="it">Recall <span class="k">Ctrl+Alt+R</span></div>
+        <div class="it">Close ticket <span class="k">Ctrl+Alt+C</span></div>
+        <div class="it">Put on hold <span class="k">Ctrl+Alt+H</span></div>
+        <hr>
+        <div class="it">Counter <span class="arrow">›</span></div>
+        <div class="it">Open Agent Caller</div>
+        <div class="it">Options <span class="arrow">›</span></div>
+        <hr>
+        <div class="it dis">Sign out</div>
+        <div class="it">Exit</div>
+      </div>
+      <figcaption>Click the icon to open the menu.</figcaption>
+    </figure>
+    <div>
+      <table>
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd></td><td>Call the next customer</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd></td><td>Recall</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd></td><td>Close</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd></td><td>Put on hold</td></tr>
+        </tbody>
+      </table>
+      <p><b class="ui">Counter</b>: choose or leave your counter. <b class="ui">Open Agent Caller</b> (or double-click): resume a ticket on hold, transfer, wrap-up codes.</p>
+      <p><b class="ui">Options</b>: <b class="ui">Announce on screens when calling next</b>, <b class="ui">Notify me when customers are waiting</b>, <b class="ui">Keyboard shortcuts</b>.</p>
+    </div>
+  </div>
+  <div class="mock-toast" role="img" aria-label="Notification: Calling ticket #6, Forfaits internet, at Guichet 1">
+    <span class="badge b-green sm">6</span><span class="t">Calling ticket #6</span>
+    <span class="s">Forfaits internet · at Guichet 1</span>
+  </div>
+  <p class="cap">A notification follows each action; another one warns you when customers arrive while you are free.</p>
+  <div class="note warn"><strong>Shared workstation</strong><b class="ui">Exit</b> closes the application but leaves you signed in. Use <b class="ui">Sign out</b> before handing the workstation to a colleague.</div>
+  </section>
+
+  <!-- ============================================================ 9 -->
+  <section>
+  <h2 id="messages">9. Messages</h2>
+  <figure class="shot small"><img src="img/messages.jpg" alt="Messages page: message to all agents" loading="lazy"><figcaption><b class="ui">Operations</b> → <b class="ui">Messages</b> (<b class="ui">Agent Broadcast</b>).</figcaption></figure>
+  <p>A message sent here appears for all agents, including in the Agent Caller (<b class="ui">Agent Broadcast</b>). <b class="ui">Clear All</b> clears the list.</p>
+  <div class="note warn"><strong>Temporary messages</strong>Messages are erased when the server restarts.</div>
+  </section>
+
+  <!-- ============================================================ 10 -->
+  <section>
+  <h2 id="ecran">10. The calling screen and the announcement</h2>
+  <figure class="shot"><img src="img/screen.jpg" alt="Calling screen: ticket 6 at Guichet 1, list, video, queue, ticker" loading="lazy"><figcaption>Screen 1 “Hall principal” with the default layout: header and clock, media, current call (6 → Guichet 1) and history, people waiting, news ticker.</figcaption></figure>
+  <p>The calling screen is a full-screen browser (<kbd>F11</kbd>) on a TV. It shows the calls of the counters linked to its number (<a href="#routage">chapter 5</a>), <strong>emergency alerts</strong> (<a href="#diffusion">chapter 16</a>) and, depending on its theme, media, clock, weather, news.</p>
+
+  <h3>10.1 The announced sentence</h3>
+  <p>At each call, the screen plays a chime and/or reads a sentence. The sentence follows the template set in the <b class="ui">Now serving</b> widget (<b class="ui">Text spoken</b> field): free text with two markers.</p>
+  <div class="formula">
+    <div class="f-tpl"><span>Ticket number </span><span class="f-var t">&lt;T&gt;</span><span>, </span><span class="f-var c">&lt;C&gt;</span></div>
+    <div class="f-arrow">→</div>
+    <div class="f-out">“Ticket number <b class="t">6</b>, <b class="c">Guichet 1</b>”</div>
+  </div>
+  <table>
+    <thead><tr><th style="width:18%">Marker</th><th>Replaced by</th><th style="width:30%">Example</th></tr></thead>
+    <tbody>
+      <tr><td><code>&lt;T&gt;</code></td><td>the <strong>ticket number</strong></td><td>6</td></tr>
+      <tr><td><code>&lt;C&gt;</code></td><td>the <strong>counter name</strong> (preceded by the <b class="ui">Counter prefix</b> if there is one)</td><td>Guichet 1</td></tr>
+    </tbody>
+  </table>
+  <p>Examples: <code>Ticket numéro &lt;T&gt;, &lt;C&gt;</code> (default, French) · <code>Client &lt;T&gt;, présentez-vous au &lt;C&gt;</code> · <code>Number &lt;T&gt;, please go to &lt;C&gt;</code> (with an English voice). The older forms <code>{number}</code> and <code>{counter}</code> still work.</p>
+  <ul>
+    <li><b class="ui">Announcement</b>: <b class="ui">None (silent)</b>, <b class="ui">Chime only</b>, <b class="ui">Voice only</b>, <b class="ui">Chime, then voice</b>.</li>
+    <li><b class="ui">Chime sound</b>: ding-dong (2 tones), ding-dong-ding (3 tones), rising (4 tones), bell.</li>
+    <li><b class="ui">Voice language</b>, <b class="ui">Voice</b> (voices installed on the PC), <b class="ui">Say it</b> (1 to 3 times), <b class="ui">Volume</b>, and <b class="ui">▶ Test announcement</b> to listen.</li>
+    <li>A recall (<b class="ui">Recall</b>) is announced again. Two calls made close together are announced one after the other, never at the same time.</li>
+  </ul>
+  <div class="note"><strong>Voice and sound</strong>The voice is the Windows voice, on the screen’s PC, with no Internet. Install one voice per language: Windows Settings → Time &amp; language → Speech (Malagasy is read with a French voice). Browsers block sound until someone clicks the page: click the screen once after it starts, or start the browser with the option <code>--autoplay-policy=no-user-gesture-required</code>. The BlitQS Windows app does not need this click (<a href="#windows">19.3</a>).</div>
+  <p>On an <strong>Android tablet or TV box</strong>, Android’s offline voice speaks: with the BlitQS Android app, no touch is needed; in Chrome, touch the screen once after it opens (<a href="#android">19.4</a>).</p>
+  <p>If the server stops responding, the screen keeps its last theme and resumes by itself when the server comes back.</p>
+  </section>
+
+  <!-- ============================================================ 11 -->
+  <section>
+  <h2 id="editeur">11. Customising the calling screen</h2>
+  <p>A screen’s layout is called a <strong>theme</strong>. Themes are stored on the server, for one screen number or for all screens. A screen shows the theme in use for its number, otherwise the one in use for all; a change made from any workstation appears on the screen within 15 seconds.</p>
+
+  <h3>11.1 Opening the editor</h3>
+  <p>Move the mouse over the calling screen: a <b class="ui">✎</b> button appears. Click it.</p>
+  <figure class="shot"><img src="img/screen-editor.jpg" alt="Calling screen editor" loading="lazy"><figcaption>The editor: toolbar at the top, screen preview in the centre, settings on the right.</figcaption></figure>
+  <table>
+    <thead><tr><th style="width:28%">Toolbar</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td><b class="ui">Live</b></td><td>Back to normal display (asks to save if there are unsaved changes).</td></tr>
+      <tr><td><b class="ui">+ Add widget</b></td><td>Add an element (<a href="#widgets">chapter 12</a>).</td></tr>
+      <tr><td>↶ ↷</td><td>Undo / redo (<kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd>).</td></tr>
+      <tr><td><b class="ui">Snap</b></td><td>Align positions and sizes to an 8 px grid.</td></tr>
+      <tr><td>Theme name · screen</td><td>Opens the theme window (11.4). An orange dot = unsaved changes.</td></tr>
+      <tr><td><b class="ui">Save</b></td><td>Save the theme on the server.</td></tr>
+      <tr><td><b class="ui">Default layout</b>, <b class="ui">Export</b>, <b class="ui">Clear</b></td><td>Start again from the default layout, download the theme as a file, clear everything.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>11.2 Adding, moving and setting a widget</h3>
+  <div class="cols2">
+    <figure class="shot"><img src="img/screen-add.jpg" alt="List of widgets to add" loading="lazy"><figcaption><b class="ui">+ Add widget</b>: widgets by category.</figcaption></figure>
+    <figure class="shot"><img src="img/screen-widget.jpg" alt="Now serving widget selected and its settings" loading="lazy"><figcaption>A selected widget: handles to resize it, settings on the right.</figcaption></figure>
+  </div>
+  <ol>
+    <li>Add a widget, then drag it; pull a handle to resize it.</li>
+    <li>Set it in the right-hand panel: <b class="ui">Position &amp; size</b>, then its groups of settings (content, colours, style…).</li>
+    <li>Panel buttons: <b class="ui">Duplicate</b>, <b class="ui">Front</b> / <b class="ui">Back</b> (in front of / behind the others), <b class="ui">Delete</b>.</li>
+    <li>Shortcuts: arrows to move (<kbd>Shift</kbd> = 10 px), <kbd>Del</kbd> deletes, <kbd>Ctrl</kbd>+<kbd>D</kbd> duplicates, <kbd>Esc</kbd> deselects.</li>
+  </ol>
+  <h3>11.3 Screen settings</h3>
+  <p>Click an empty area (no widget selected): <b class="ui">Background color</b>, <b class="ui">Resolution</b> (Full HD landscape, portrait… or width × height, <b class="ui">Match this window</b>), <b class="ui">Scale widgets with the resolution</b>. The real screen always adapts to the size of the TV.</p>
+
+  <h3>11.4 The theme window</h3>
+  <figure class="shot"><img src="img/screen-themes.jpg" alt="Screen themes window" loading="lazy"><figcaption><b class="ui">Screen themes</b>: this screen’s number, themes of this screen and of all screens, creating and uploading a file.</figcaption></figure>
+  <ul>
+    <li><b class="ui">This display</b>: this PC’s number (set by <code>?screen=</code> in the address, or chosen here and remembered on this PC).</li>
+    <li><b class="ui">Themes of screen 1</b> / <b class="ui">Themes for all screens</b>: for each theme, <b class="ui">Edit</b>, use it on this screen or on all, <b class="ui">Stop using</b>, <b class="ui">Rename</b>, duplicate or copy here, <b class="ui">Download</b> (<code>.blt</code> file), <b class="ui">Delete</b>.</li>
+    <li><b class="ui">New theme</b>: from what the editor shows, from the default layout, or empty; <b class="ui">Show it on this screen</b> to use it right away.</li>
+    <li><b class="ui">Upload</b>: send a <code>.blt</code> file (or an exported <code>.json</code>) under a name.</li>
+  </ul>
+  <div class="note"><strong>Administrator account</strong>Saving, uploading, renaming or deleting a theme requires signing in as an administrator in this window (<b class="ui">Sign in</b>).</div>
+  <h3>11.5 Recipe: a theme for the cash-desk area</h3>
+  <ol>
+    <li>Open screen 2 (<code>?screen=2</code>), move the mouse, click <b class="ui">✎</b>.</li>
+    <li>Click the theme name, sign in, then <b class="ui">New theme</b> “Caisses” from the default layout, with <b class="ui">Show it on this screen</b>.</li>
+    <li>Close the window and make changes: for example remove the weather, enlarge <b class="ui">Now serving</b>, change the sentence to <code>Client &lt;T&gt;, &lt;C&gt;</code>.</li>
+    <li><b class="ui">Save</b>, then <b class="ui">Live</b>. Screen 1 keeps its own theme.</li>
+  </ol>
+  </section>
+
+  <!-- ============================================================ 12 -->
+  <section>
+  <h2 id="widgets">12. The widgets one by one</h2>
+  <p>Each widget has a <b class="ui">Style</b> group (rounded corners <b class="ui">Corner radius</b>, text size <b class="ui">Text size</b>) and colours; only the settings specific to each one are described below.</p>
+  <figure class="shot"><img src="img/gallery-a.jpg" alt="Widget gallery" loading="lazy"><figcaption>A sample theme that brings together most of the widgets.</figcaption></figure>
+
+  <div class="widget" id="w-calls">
+    <img src="img/w-calls.jpg" alt="Now serving widget" loading="lazy">
+    <div>
+      <h3>📣 Now serving</h3>
+      <p>The main widget: the latest call in large type, then the history. It plays the announcement (<a href="#ecran">10.1</a>).</p>
+      <ul>
+        <li><b class="ui">Layout</b>: <b class="ui">Latest call large + history</b>, <b class="ui">List</b> or <b class="ui">Cards grid</b> (see below).</li>
+        <li><b class="ui">Title</b>, <b class="ui">Calls shown</b> (number of calls), <b class="ui">Show service name</b> and its language, <b class="ui">Counter prefix</b> (added before the counter name, useful if counters are named “1”, “2”), <b class="ui">Text when no call</b>.</li>
+        <li><b class="ui">Highlight (seconds)</b>: how long a new call is highlighted.</li>
+        <li><b class="ui">Announcement</b>: chime, voice, <code>&lt;T&gt;</code> / <code>&lt;C&gt;</code> sentence, voice, repetitions, volume, test.</li>
+        <li><b class="ui">Screen filter</b>: empty = this screen’s calls; a number = another screen’s calls; <code>all</code> = all calls.</li>
+      </ul>
+    </div>
+  </div>
+  <figure class="shot"><img src="img/gallery-b.jpg" alt="Shapes, static card, classic row, List and Cards layouts" loading="lazy"><figcaption>Bottom: <b class="ui">Now serving</b> in “List” and “Cards” layouts. Top and middle: shape, line, static card, classic row.</figcaption></figure>
+
+  <div class="widget">
+    <img src="img/w-counters.jpg" alt="Counters widget" loading="lazy">
+    <div>
+      <h3>🗂️ Counters</h3>
+      <p>Each counter with the ticket it is serving, the next one it will call, or both (“Prochain : N° 14”).</p>
+      <ul>
+        <li><b class="ui">Show</b>: <b class="ui">Ticket being served</b>, <b class="ui">Next ticket (forecast)</b> or <b class="ui">Both</b>.</li>
+        <li><b class="ui">Display</b>: <b class="ui">Cards</b> or <b class="ui">Table</b>; <b class="ui">Columns</b> (0 = automatic).</li>
+        <li><b class="ui">Title</b> (empty = automatic), <b class="ui">Show explanation line</b>, <b class="ui">Counter prefix</b>, <b class="ui">Text when no ticket is served</b> (“—”).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="widget">
+    <img src="img/w-queue.jpg" alt="Queue size widget" loading="lazy">
+    <div>
+      <h3>👥 Queue size</h3>
+      <p>The number of customers waiting, and optionally the number served today.</p>
+      <ul><li><b class="ui">Label</b>, <b class="ui">Also show served today</b>, <b class="ui">Served label</b>.</li></ul>
+    </div>
+  </div>
+
+  <div class="widget">
+    <img src="img/w-clock.jpg" alt="Clock widget" loading="lazy">
+    <div>
+      <h3>🕒 Clock</h3>
+      <p>Time and date in French, Malagasy or English.</p>
+      <ul><li><b class="ui">Show seconds</b>, <b class="ui">12-hour clock</b>, <b class="ui">Show date</b>, <b class="ui">Date format</b> (“Vendredi 4 décembre 2026”, “Ven. 4 déc.”, “04/12/2026”), <b class="ui">Alignment</b>, time and date colours, background (can be transparent).</li></ul>
+    </div>
+  </div>
+
+  <div class="widget">
+    <img src="img/w-weather.jpg" alt="Weather widget" loading="lazy">
+    <div>
+      <h3>⛅ Weather</h3>
+      <p>Current weather and the next days. <strong>Requires Internet</strong> on the screen’s PC.</p>
+      <ul><li><b class="ui">City</b> (or <b class="ui">Latitude</b> / <b class="ui">Longitude</b> for a precise place), <b class="ui">Name shown</b>, <b class="ui">Unit</b> (°C / °F), <b class="ui">Show min/max, humidity, wind</b>, <b class="ui">Next days</b> (0 to 6), <b class="ui">Refresh (minutes)</b>.</li></ul>
+    </div>
+  </div>
+
+  <div class="widget">
+    <img src="img/w-news.jpg" alt="News ticker widget" loading="lazy">
+    <div>
+      <h3>📰 News ticker</h3>
+      <p>The <b class="ui">Breaking News</b> texts (<a href="#diffusion">chapter 16</a>), scrolling or one at a time.</p>
+      <ul><li><b class="ui">Animation</b>: <b class="ui">Scrolling ticker</b> or <b class="ui">One message at a time</b>; <b class="ui">Scroll speed</b>; <b class="ui">Badge text</b> (“Info”); badge and text colours and sizes.</li></ul>
+    </div>
+  </div>
+
+  <div class="widget">
+    <img src="img/w-media.jpg" alt="Video and image playlist widget" loading="lazy">
+    <div>
+      <h3>🎬 Video &amp; image playlist</h3>
+      <p>Plays in a loop the images and videos uploaded to <b class="ui">Media</b>, or a single file.</p>
+      <ul>
+        <li><b class="ui">Play the whole Media library</b>, or <b class="ui">Single file</b> + <b class="ui">File type</b>.</li>
+        <li><b class="ui">Image duration (ms)</b>, <b class="ui">Loop</b>, <b class="ui">Show video controls</b>.</li>
+        <li>Sound: <b class="ui">Mute videos</b>, <b class="ui">Volume</b>, <b class="ui">Lower during call announcements</b> (the sound goes down during a call announcement, then comes back) and <b class="ui">Volume during announcements</b>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="widget">
+    <img src="img/w-image.jpg" alt="Image / logo widget" loading="lazy">
+    <div>
+      <h3>🖼️ Image / logo</h3>
+      <p>A still image, for example the company logo.</p>
+      <ul><li><b class="ui">Image</b>, <b class="ui">Fit</b> (<b class="ui">Whole image</b> or <b class="ui">Fill (crop)</b>), background, padding, corners, <b class="ui">Opacity</b>.</li></ul>
+    </div>
+  </div>
+
+  <div class="widget">
+    <img src="img/w-text.jpg" alt="Text widget" loading="lazy">
+    <div>
+      <h3>🔤 Text</h3>
+      <p>Free text, with variables replaced automatically:</p>
+      <p><code>[company_name]</code> <code>[company_location]</code> <code>[time]</code> <code>[time_short]</code> <code>[date]</code> <code>[date_long]</code> <code>[day]</code> <code>[month]</code> <code>[year]</code></p>
+      <ul><li>Font, size, weight, italic, capitals, colour; alignment, margin, letter spacing, line height, shadow, vertical orientation; gradient or transparent background, border.</li></ul>
+    </div>
+  </div>
+
+  <div class="widget">
+    <img src="img/w-shape.jpg" alt="Shape / panel widget" loading="lazy">
+    <div>
+      <h3>▭ Shape / panel</h3>
+      <p>A coloured panel or a gradient (up to 3 colours with their opacity, <b class="ui">Gradient angle</b>), with corners and border. Useful for a header or a background behind other widgets (<b class="ui">Back</b>).</p>
+    </div>
+  </div>
+
+  <div class="widget">
+    <img src="img/w-line.jpg" alt="Line widget" loading="lazy">
+    <div>
+      <h3>➖ Line</h3>
+      <p>A separator line: colour, style (solid, dashed, dotted, double), thickness, start and end points.</p>
+    </div>
+  </div>
+
+  <div class="widget">
+    <img src="img/w-row.jpg" alt="Ticket row (classic) widget" loading="lazy">
+    <div>
+      <h3>🎫 Ticket row (classic)</h3>
+      <p>The former presentation of calls as simple cards (counter in a banner, number below).</p>
+      <ul><li><b class="ui">Direction</b>, <b class="ui">Cards</b>, spacing, background; card style; <b class="ui">Screen filter</b> as in <b class="ui">Now serving</b>.</li></ul>
+    </div>
+  </div>
+
+  <div class="widget">
+    <img src="img/w-card.jpg" alt="Static card widget" loading="lazy">
+    <div>
+      <h3>🃏 Static card</h3>
+      <p>A card that does not change (text and number typed by hand), for example to point out a reserved counter. Banner, background and number colours.</p>
+    </div>
+  </div>
+  </section>
+
+  <!-- ============================================================ 13 -->
+  <section>
+  <h2 id="perso-borne">13. Customising the kiosk</h2>
+  <p>Three levels: the <strong>services</strong> (tiles, in the administration), the <strong>settings</strong> (name, logo, printed ticket) and the <strong>appearance</strong> (colours, fonts, themes).</p>
+  <h3>13.1 The kiosk menu</h3>
+  <figure class="shot small"><img src="img/kiosk-menu.jpg" alt="Kiosk menu" loading="lazy"><figcaption>The <b class="ui">⋮</b> button at the top right: <b class="ui">Refresh Menu</b>, <b class="ui">Settings</b>, <b class="ui">Appearance</b>, <b class="ui">About</b>.</figcaption></figure>
+  <p><b class="ui">Settings</b> and <b class="ui">Appearance</b> require an administrator account (<b class="ui">Administrator login</b>).</p>
+  <h3>13.2 Settings</h3>
+  <figure class="shot"><img src="img/kiosk-settings.jpg" alt="Kiosk settings" loading="lazy"><figcaption><b class="ui">Settings</b>: kiosk identity and preview of the printed ticket.</figcaption></figure>
+  <ul>
+    <li><b class="ui">App Identity</b>: <b class="ui">App Display Name</b>, <b class="ui">Logo URL</b>, <b class="ui">Company/Institution</b>, <b class="ui">Location/Site Name</b>, and <b class="ui">Open appearance editor</b>.</li>
+    <li><b class="ui">Ticket Content</b>: <b class="ui">Paper Width</b> (58 or 88 mm), <b class="ui">Auto print immediately</b>, printed lines (<b class="ui">Company</b>, <b class="ui">Site</b>, <b class="ui">Date/Time</b>, <b class="ui">Title</b>, <b class="ui">Number</b>, <b class="ui">Service</b>, <b class="ui">Thanks</b>), <b class="ui">Footer Text</b>. The preview updates live.</li>
+    <li><b class="ui">Save &amp; Apply System</b> saves.</li>
+  </ul>
+  <h3>13.3 Appearance</h3>
+  <figure class="shot"><img src="img/kiosk-appearance.jpg" alt="Kiosk appearance editor" loading="lazy"><figcaption>The appearance editor opens next to the kiosk: every change is visible live.</figcaption></figure>
+  <table>
+    <thead><tr><th style="width:28%">Section</th><th>Settings</th></tr></thead>
+    <tbody>
+      <tr><td><b class="ui">Start from a preset</b></td><td>Six presets: <b class="ui">Clarté</b>, <b class="ui">Nuit</b>, <b class="ui">Marine</b>, <b class="ui">Sable</b>, <b class="ui">Émeraude</b>, <b class="ui">Contraste élevé</b>.</td></tr>
+      <tr><td><b class="ui">Colors</b></td><td>Brand colour (buttons, ticket), page background, cards and header, main text, secondary text.</td></tr>
+      <tr><td><b class="ui">Tiles &amp; background</b></td><td>Tile style (<b class="ui">Soft</b>, <b class="ui">Outline</b>, <b class="ui">Solid color</b>), background (<b class="ui">Plain</b>, <b class="ui">Soft glow</b>, <b class="ui">Brand wash</b>), rounding.</td></tr>
+      <tr><td><b class="ui">Text</b></td><td>Font (Segoe UI, Arial, Verdana, Tahoma, Trebuchet MS, Calibri, Georgia) and size (<b class="ui">Compact</b>, <b class="ui">Normal</b>, <b class="ui">Large</b>, <b class="ui">Extra large</b>).</td></tr>
+      <tr><td><b class="ui">Content</b></td><td><b class="ui">Show welcome headline</b>, <b class="ui">Show clock</b>, <b class="ui">Show service descriptions</b>, welcome texts per language (empty = default text).</td></tr>
+      <tr><td><b class="ui">My saved themes</b></td><td>Your themes: <b class="ui">Load</b>, <b class="ui">Delete</b>.</td></tr>
+      <tr><td><b class="ui">File</b></td><td><b class="ui">Export…</b> / <b class="ui">Import…</b> to reuse a theme on another kiosk; <b class="ui">Reset to default</b>.</td></tr>
+    </tbody>
+  </table>
+  <p><b class="ui">Save &amp; apply</b> saves and applies; <b class="ui">Close</b> closes without saving.</p>
+  <h3>13.4 Service tiles</h3>
+  <p>The icon, image, colour and texts of each tile are set in <b class="ui">Services</b> (<a href="#attribution">4.4</a>). The kiosk reloads the list by itself; <b class="ui">Refresh Menu</b> forces a reload.</p>
+  </section>
+
+  <!-- ============================================================ 14 -->
+  <section>
+  <h2 id="suivi">14. Activity tracking and reports</h2>
+  <figure class="shot"><img src="img/dashboard.jpg" alt="Dashboard" loading="lazy"><figcaption><b class="ui">Dashboard</b>: today’s figures, shortcuts, latest tickets.</figcaption></figure>
+  <p>Today’s figures: <b class="ui">Waiting</b>, <b class="ui">Serving</b>, <b class="ui">On Hold</b>, <b class="ui">Completed</b>, <b class="ui">Cancelled</b>, <b class="ui">Total</b>, <b class="ui">Orphans</b> (services without an agent). Further down: latest tickets, the 5 most requested and slowest services, SLA table.</p>
+  <div class="cols2">
+    <figure class="shot"><img src="img/tickets.jpg" alt="Ticket list" loading="lazy"><figcaption><b class="ui">Tickets</b>: filters (dates, agent, service, status); an open ticket lets you change its status, call it or put it back in the queue.</figcaption></figure>
+    <figure class="shot"><img src="img/forecast.jpg" alt="Forecast per counter" loading="lazy"><figcaption><b class="ui">Counter Forecast</b>: what each counter is serving and its likely next tickets.</figcaption></figure>
+  </div>
+  <figure class="shot"><img src="img/analytics.jpg" alt="Target time analysis (SLA)" loading="lazy"><figcaption><b class="ui">SLA Analytics</b>: targets met, late services, most consistent agents.</figcaption></figure>
+
+  <h3 id="rapports">14.1 Custom reports</h3>
+  <p>Menu <b class="ui">Data Tools</b>, <b class="ui">Reports</b> tab (administrators). You build your report on the left; the result is shown on the right.</p>
+  <ol>
+    <li><b class="ui">Open a report</b>: start from a ready-made report (activity per day, agent performance, demand per service, activity per counter, busy hours, wrap-up codes, ticket list) or from a saved report.</li>
+    <li><b class="ui">Data</b>: what is counted. <b class="ui">Tickets</b> (one line per ticket), <b class="ui">Ticket events</b> (each change of state), <b class="ui">Wrap-up codes used</b>, <b class="ui">Ticket comments</b>, or a configuration list (services, agents, counters, wrap-up codes, SLA, tokens).</li>
+    <li><b class="ui">Filters</b>: the period (<b class="ui">Today</b>, <b class="ui">Last 7 days</b>, <b class="ui">This month</b>… or two dates), then, if needed, services (a folder counts with its sub-services), agents, counters, statuses, priority or not. Nothing ticked = everything.</li>
+    <li><b class="ui">Layout</b>:
+      <ul>
+        <li><b class="ui">One line per item</b>: choose the columns and their order (↑ ↓ arrows, × to remove, <b class="ui">+ Add a column…</b>).</li>
+        <li><b class="ui">Grouped with totals</b>: group by one to three columns (<b class="ui">Group by</b>: day, week, month, weekday, hour, service, agent, counter, status, prefix…) and tick the totals: count, served, cancelled, average / median / maximum wait, service time, time on hold, % within SLA, transfers. A <b class="ui">Total</b> line sums everything up.</li>
+      </ul>
+    </li>
+    <li><b class="ui">Run report</b> shows the result (first 500 lines on screen). <b class="ui">Excel</b> or <b class="ui">CSV</b> downloads the full report.</li>
+    <li><b class="ui">Save report</b> saves it under its name for all administrators; reopen it from <b class="ui">Open a report</b>. A period such as “Last 30 days” follows today’s date.</li>
+  </ol>
+  <div class="note"><strong>How times are counted</strong>Wait: from taking the ticket at the kiosk until an agent takes it. Service: from that moment until closing, without time on hold. These are the same rules as the SLA, in minutes with one decimal. A report reads at most 200,000 tickets: beyond that, choose a shorter period.</div>
+
+  <h3 id="export-donnees">14.2 Exporting data</h3>
+  <p><b class="ui">Export data</b> tab: all the columns of several kinds of data in a single file, to archive or analyse in Excel. Tick the data you want (<b class="ui">Activity</b> for the chosen period, <b class="ui">Configuration lists</b> as they are today), choose the period and the file:</p>
+  <ul>
+    <li><b class="ui">Excel workbook (.xlsx)</b>: one sheet per kind of data, plus a “Report” sheet that says what the file contains. Numbers and dates are ready for calculations.</li>
+    <li><b class="ui">CSV files (.zip)</b>: one CSV file per kind of data (semicolon separator), for other software.</li>
+  </ul>
+  <p>Passwords are never exported.</p>
+  </section>
+
+  <!-- ============================================================ 15 -->
+  <section>
+  <h2 id="assistant">15. Setup wizard</h2>
+  <figure class="shot"><img src="img/setup-counters.jpg" alt="Wizard: Counters step" loading="lazy"><figcaption><b class="ui">Setup Wizard</b>: the steps on the left (green tick = complete), the current step on the right.</figcaption></figure>
+  <table>
+    <thead><tr><th style="width:30%">Step</th><th>Content</th></tr></thead>
+    <tbody>
+      <tr><td>1. <b class="ui">Organisation</b></td><td>Company name, site / branch, logo (<b class="ui">Upload…</b>: PNG, JPEG or SVG).</td></tr>
+      <tr><td>2. <b class="ui">Display screens</b></td><td>Screen numbers and names, theme of each screen, link to open it.</td></tr>
+      <tr><td>3. <b class="ui">Counters</b></td><td>Create several counters at once (Guichet / Caisse / Bureau / Box…, numbered), rename, choose their screens, disable, delete.</td></tr>
+      <tr><td>4. <b class="ui">Services</b></td><td>Overview and services without an agent.</td></tr>
+      <tr><td>5. <b class="ui">Agents</b></td><td>Add (allowed counters, services), edit, delete.</td></tr>
+      <tr><td>6. <b class="ui">Appearance</b></td><td>Theme of all screens, highlight duration, kiosk theme and colour.</td></tr>
+      <tr><td>7. <b class="ui">Tickets &amp; printing</b></td><td>Printing, printer, paper, display duration, ticket footer message.</td></tr>
+      <tr><td>8. <b class="ui">Review &amp; finish</b></td><td>What is left to do; <b class="ui">Finish</b>.</td></tr>
+    </tbody>
+  </table>
+  <p>List steps (counters, agents) save each change immediately; forms save when you move to the next step.</p>
+  </section>
+
+  <!-- ============================================================ 16 -->
+  <section>
+  <h2 id="diffusion">16. Media, news, alerts</h2>
+  <h3>16.1 Media</h3>
+  <figure class="shot"><img src="img/media.jpg" alt="Media library" loading="lazy"><figcaption><b class="ui">Media</b>: images (JPG, PNG, WebP) and videos (MP4) played by the <b class="ui">Video &amp; image playlist</b> widget.</figcaption></figure>
+  <p><b class="ui">Upload New Asset</b> or drag and drop to upload; <b class="ui">Copy Link</b> copies a file’s address for an <b class="ui">Image / logo</b> widget.</p>
+  <h3>16.2 Breaking News</h3>
+  <figure class="shot"><img src="img/news.jpg" alt="News" loading="lazy"><figcaption><b class="ui">Breaking News</b>: the texts of the news ticker.</figcaption></figure>
+  <p><b class="ui">Add New Item</b>: title, content, language, display duration, order, enabled. Screens update immediately.</p>
+  <h3>16.3 Emergency Alerts</h3>
+  <figure class="shot"><img src="img/emergency.jpg" alt="Emergency alerts" loading="lazy"><figcaption><b class="ui">Emergency Alerts</b>: alerts shown in large type on every screen.</figcaption></figure>
+  <ol>
+    <li><b class="ui">Create New Alert</b>: title, messages in English, French, Malagasy, colour, priority, blinking.</li>
+    <li><b class="ui">Broadcast</b> triggers it immediately on all connected screens.</li>
+    <li><b class="ui">Dismiss All Alerts</b> removes it.</li>
+  </ol>
+  <div class="note warn"><strong>Caution</strong>An alert appears immediately in front of customers. For a test during opening hours, warn the branch.</div>
+  </section>
+
+  <!-- ============================================================ 17 -->
+  <section>
+  <h2 id="preferences">17. Preferences</h2>
+  <figure class="shot"><img src="img/preferences.jpg" alt="Preferences" loading="lazy"><figcaption><b class="ui">Preferences</b>: settings shared by the kiosk, tickets and screens.</figcaption></figure>
+  <table>
+    <thead><tr><th style="width:24%">Group</th><th>Settings</th></tr></thead>
+    <tbody>
+      <tr><td><b class="ui">Organisation</b></td><td>Company name and site (kiosk, ticket, screens via <code>[company_name]</code> / <code>[company_location]</code>), <b class="ui">Company logo (admin)</b>: <b class="ui">Upload…</b> sends a PNG, JPEG or SVG image (2 MB maximum), or type a web address (not a Windows path). <b class="ui">Use on kiosk too</b> uses this logo on the kiosk as well. Finish with <b class="ui">Save changes</b>.</td></tr>
+      <tr><td><b class="ui">Calling screen</b></td><td><b class="ui">Call highlight duration</b>: after this time, a call is marked “displayed”.</td></tr>
+      <tr><td><b class="ui">Kiosk</b></td><td>Kiosk logo (<b class="ui">Upload…</b> too), application name.</td></tr>
+      <tr><td><b class="ui">Ticket printing</b></td><td><b class="ui">Print automatically</b>, exact name of the Windows printer (empty = default), paper width, ticket display duration.</td></tr>
+      <tr><td><b class="ui">Ticket content</b></td><td>Printed lines, size and line spacing.</td></tr>
+    </tbody>
+  </table>
+  </section>
+
+  <!-- ============================================================ 18 -->
+  <section>
+  <h2 id="systeme">18. System, backups and tests</h2>
+  <div class="cols2">
+    <figure class="shot"><img src="img/system.jpg" alt="System status" loading="lazy"><figcaption><b class="ui">System Status</b>: services and connected screens.</figcaption></figure>
+    <figure class="shot"><img src="img/testcenter.jpg" alt="Test center" loading="lazy"><figcaption><b class="ui">Test Center</b>: check everything without customers or agents.</figcaption></figure>
+  </div>
+  <ul>
+    <li><b class="ui">Health</b>: whether each component can be reached.</li>
+    <li><b class="ui">Customer journey</b>: <b class="ui">Issue ticket</b> → <b class="ui">Call on display</b> (and <b class="ui">Recall</b>) → <b class="ui">Finish</b>. The tickets are marked <b class="ui">[TEST]</b> and cancelled at the end.</li>
+    <li><b class="ui">Voice &amp; sound</b>: listen to the announcement and the chime. <b class="ui">Ticket printer</b>: print a “TEST” ticket. <b class="ui">Display &amp; alerts</b>: test alert (visible on every screen).</li>
+  </ul>
+
+  <h3 id="sauvegardes">18.1 Configuration and backups</h3>
+  <p>Menu <b class="ui">Data Tools</b>, <b class="ui">Configuration &amp; backups</b> tab.</p>
+  <ul>
+    <li><b class="ui">Export the configuration</b> downloads a .zip file with the whole setup: services, SLA, counters, agents, wrap-up codes, preferences, screen themes, news, alerts, tokens. With <b class="ui">Include the files</b>, the logo, the screens’ media and the service images are included (videos over 300 MB excluded). With <b class="ui">Include the ticket history</b>, it is a full copy of the site.</li>
+    <li><b class="ui">Import a configuration</b>: choose a BlitQS .zip file. A table shows, for each kind of data, what there is now and what there will be afterwards. Type <code>IMPORT</code> then <b class="ui">Replace the configuration</b>. The server’s setup is replaced by the file’s; tickets stay, unless you tick <b class="ui">Also replace the tickets</b>. Then reload the page.</li>
+    <li><b class="ui">Backups</b>: a backup (setup and tickets, without media) is made automatically before each reset, import or restore, and when you click <b class="ui">Back up now</b>. Each one can be downloaded (<b class="ui">Download</b>) or put back (<b class="ui">Restore…</b>, type <code>RESTORE</code>).</li>
+  </ul>
+  <div class="note warn"><strong>Sensitive file</strong>The configuration file contains the agents’ passwords (encrypted), so that accounts work after an import. Keep it somewhere safe. Backups accumulate in the folder shown on screen (on an installed server: <code>C:\ProgramData\BlitQS\backups</code>); delete the oldest ones yourself.</div>
+
+  <h3 id="reinitialiser">18.2 Resetting</h3>
+  <p><b class="ui">Reset</b> tab. Each action first shows what will be deleted, asks you to type a word, then makes a backup before acting: you can always go back from <b class="ui">Backups</b>.</p>
+  <table>
+    <tr><th>Action</th><th>Word to type</th><th>Effect</th></tr>
+    <tr><td><b class="ui">Reset today’s queue</b></td><td><code>RESET</code></td><td>Cancels today’s tickets that are still waiting or being served and starts again from number 1. For a morning of tests or a stuck queue.</td></tr>
+    <tr><td><b class="ui">Clear ticket history</b></td><td><code>DELETE</code></td><td>Deletes tickets and their history, all of them or only those taken before a date. The setup stays.</td></tr>
+    <tr><td><b class="ui">Reset preferences</b></td><td><code>RESET</code></td><td>Resets the site preferences and the screen themes to their defaults. Services, agents, tickets, numbering mode, screen names and saved reports stay.</td></tr>
+    <tr><td><b class="ui">Factory reset</b></td><td><code>FACTORY RESET</code></td><td>Erases everything except administrator accounts: the server starts again like a new installation and the setup wizard runs again.</td></tr>
+  </table>
+  <div class="note warn"><strong>Affects everyone</strong>These actions affect every workstation connected to the server. Do not run them during opening hours, except “Reset today’s queue” if the queue is stuck.</div>
+  </section>
+
+  <!-- ============================================================ 19 -->
+  <section>
+  <h2 id="serveur">19. The server and the workstations</h2>
+  <h3>19.0 Installing the server</h3>
+  <p>On the server PC (Windows 10 or 11, 64-bit), run the installer for the edition you want — <code>BlitQS-Community-Setup-&lt;version&gt;-build&lt;n&gt;.exe</code> (free) or <code>BlitQS-Pro-Setup-&lt;version&gt;-build&lt;n&gt;.exe</code> — and accept the administrator prompt. Both install the same way; the Pro edition can also receive a licence key at launch (<code>/LICENCE=&lt;file&gt;</code>) or later in the administration. The installer asks about the database:</p>
+  <ul>
+    <li><strong>Built-in database</strong> (recommended): nothing to prepare. The installer creates the database in <code>C:\ProgramData\BlitQS\mariadb</code> and the Windows service <strong>“BlitQS MariaDB”</strong>. It only accepts connections from the server itself. This database user can also create the demo mode database (<a href="#demo">2.1</a>).</li>
+    <li><strong>Existing MySQL or MariaDB server</strong>: enter the server, port, database, user and password. The database is created if it does not exist. For demo mode, this user must also be able to create the <code>&lt;name&gt;_demo</code> database (for example <code>qmsv2_demo</code>).</li>
+  </ul>
+  <p>The installer then adds what is missing (.NET 9 runtimes), creates the <strong>“BlitQS Server”</strong> service and opens ports 3000, 3001, 3003 and 3004 in the firewall to the local network. At the end, it starts BlitQS Tray and opens the administration. Sign in with <code>admin</code> / <code>admin</code>, choose your password (<a href="#connexion">chapter 2</a>), then follow the setup wizard (<a href="#assistant">chapter 15</a>).</p>
+  <ul>
+    <li><strong>Updating:</strong> run the new installer on the server. It does not ask about the database again: settings, database and site files are kept. An installation made under the old name “QMS” is taken over automatically: its data moves to <code>C:\ProgramData\BlitQS</code> and the old program folder is removed.</li>
+    <li><strong>Uninstalling:</strong> <b class="ui">Settings</b> → <b class="ui">Apps</b> → BlitQS. A question asks whether to delete the data too (database included). Answer <b class="ui">No</b> to keep it.</li>
+    <li><strong>If the installation reports an error:</strong> the log is in <code>C:\ProgramData\BlitQS\logs\setup_&lt;date&gt;.log</code>. Fix the cause, then run the installer again.</li>
+  </ul>
+  <h3>19.1 BlitQS Tray</h3>
+  <p><strong>Installed version</strong> (folder <code>C:\Program Files\BlitQS</code>): the server runs as the <strong>Windows service “BlitQS Server”</strong>. It starts with the PC, even with nobody signed in, and restarts by itself if it stops. BlitQS Tray (<code>tray\BlitQSTray.exe</code>) shows its state and its log, and can stop or restart it; it also starts the printing service.</p>
+  <p>The site’s settings and data are in <code>C:\ProgramData\BlitQS</code>:</p>
+  <ul>
+    <li><code>config\server.env</code>: the database connection. Only administrators can read it; change it with the <b class="ui">Database connection…</b> menu of BlitQS Tray (below).</li>
+    <li><code>mariadb</code>: the built-in database, if used.</li>
+    <li>logos, media, the gallery and logs (<code>logs</code>).</li>
+  </ul>
+  <p>An update replaces the program folder without touching this data.</p>
+  <p>On the server, <strong>BlitQS Tray</strong> (“Q” icon near the clock) starts all the services, restarts those that stop and keeps their logs. Its menu starts, stops or restarts each service, shows the logs and can start at Windows sign-in.</p>
+  <p>The <b class="ui">Mode</b> menu chooses how the applications run:</p>
+  <ul>
+    <li><b class="ui">Production</b> (daily use): a single service, <b class="ui">BlitQS server</b>, provides the administration, the kiosk and the screens from the compiled versions. It starts in a few seconds. After a software update, run <code>build-apps.ps1</code> in the BlitQS folder, without restarting; workstations see the new version the next time the page loads.</li>
+    <li><b class="ui">Development</b>: one development server per application, to change the code.</li>
+  </ul>
+  <p>The application addresses are the same in both modes.</p>
+  <p><strong>Changing the database connection</strong> (new password, another server): BlitQS Tray menu → <b class="ui">Database connection…</b>. For the Windows service, Windows first asks for administrator permission.</p>
+  <ol>
+    <li>The window shows the current configuration: <b class="ui">Server</b>, <b class="ui">Port</b>, <b class="ui">Database</b>, <b class="ui">User</b>, <b class="ui">Password</b> (<b class="ui">Show</b> to see it).</li>
+    <li>Change the values, then <b class="ui">Test connection</b>. The message says whether the connection works or what is wrong: password refused, database does not exist, no server on this port…</li>
+    <li><b class="ui">Save and restart the server</b> saves (the old configuration is kept in <code>server.env.bak</code>) and restarts the server.</li>
+  </ol>
+  <p>MySQL 8 database on <em>another PC</em>: tick <b class="ui">Encrypt the connection (TLS)</b>. If that server has a self-signed certificate (the usual case), untick <b class="ui">Verify the server certificate</b>.</p>
+  <h3>19.2 Display workstations and kiosk</h3>
+  <ul>
+    <li><strong>Windows PC:</strong> use the BlitQS Windows app (<a href="#windows">19.3</a>): full screen, sound without a click, starts with Windows, prints on the PC’s printer.</li>
+    <li><strong>Android tablet or TV box:</strong> use the BlitQS Android app (<a href="#android">19.4</a>).</li>
+    <li><strong>Without an app</strong>, in a browser: open the application, then full screen (<kbd>F11</kbd>); on the start page, tick <b class="ui">Open my choice automatically on this device</b>. Calling screens: number in the address (<code>?screen=1</code>…), Windows voices installed, sound allowed (<a href="#ecran">10.1</a>). A kiosk in a browser prints through the server’s printing service: it must be on the server PC.</li>
+  </ul>
+
+  <h3 id="windows">19.3 Windows PC: the BlitQS Windows app</h3>
+  <p><strong>BlitQS Windows</strong> shows the <strong>kiosk</strong> or the <strong>calling screen</strong> full screen on a Windows 10 or 11 PC (for example a mini-PC plugged into the TV). It is a single file, with no installation. Its windows are in French; the labels are quoted as they appear.</p>
+  <ol>
+    <li><strong>Download:</strong> on the PC, open <code>http://server:3004/blitqs-windows.exe</code>, or the <b class="ui">BlitQS for Windows PC</b> link on the start page. Keep the file in a fixed folder (for example <code>C:\BlitQS</code>), then run it. If the .NET 9 (Desktop) runtime or WebView2 is missing, Windows or the app says so, with the download link.</li>
+    <li><strong>First start:</strong> the <b class="ui">Réglages de ce PC</b> (settings for this PC) window opens. Choose <b class="ui">Un écran d’appel</b> (a calling screen) or <b class="ui">Une borne (kiosk)</b>.</li>
+    <li><strong>Server:</strong> <b class="ui">Rechercher le serveur sur le réseau</b> (search the network for the server), or type its address (for example <code>http://192.168.1.20</code>).</li>
+    <li><strong>Calling screen:</strong> <b class="ui">Numéro d’écran</b> (screen number; empty: screen shared by all counters). <b class="ui">Affichage</b> (display): the PC screen to fill, for example the TV if the PC has two screens.</li>
+    <li><b class="ui">Enregistrer et démarrer</b> (save and start).</li>
+  </ol>
+  <ul>
+    <li><strong>Voice (calling screen):</strong> the offline Windows voices, as in a browser, but <strong>without a click</strong> to allow sound. The <b class="ui">Voix (hors ligne)</b> (offline voices) block lists the French voices found; <b class="ui">Tester la voix</b> (test the voice) says “Ticket numéro 12, guichet 3”; <b class="ui">Ajouter des voix (paramètres Windows)</b> opens the Windows voices page.</li>
+    <li><strong>Printing (kiosk):</strong> the ticket is the same as with the printing service, and it comes out <strong>directly, without a dialog</strong>, on this PC’s printer. <b class="ui">Automatique</b> uses the printer set in the kiosk preferences if it is installed on this PC, otherwise the Windows default printer; you can also choose one. <b class="ui">Tester l’impression</b> (test printing) prints a test ticket.</li>
+    <li><strong>Start-up:</strong> <b class="ui">Ouvrir BlitQS au démarrage de Windows</b> (open BlitQS when Windows starts; at sign-in: set the session to sign in by itself). <b class="ui">Masquer le pointeur de la souris</b> (hide the mouse pointer). The app keeps the screen on.</li>
+    <li><strong>Settings later:</strong> <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>, or <strong>5 touches within 3 seconds in the top-left corner</strong> (kiosk without a keyboard): menu <b class="ui">Recharger</b> (reload), <b class="ui">Réglages…</b> (settings), <b class="ui">Quitter BlitQS</b> (quit).</li>
+    <li><strong>Server unreachable:</strong> the app says so and retries by itself every 10 seconds.</li>
+  </ul>
+
+  <h3 id="android">19.4 Android tablet or TV box</h3>
+  <p>The <strong>BlitQS Android</strong> app turns an Android tablet or TV box (Android 5 or later) into a full-screen <strong>kiosk</strong> or <strong>calling screen</strong>. This is the recommended solution: no Chrome settings, and sound works without touching the screen. Its screens are in French; the labels are quoted as they appear.</p>
+  <ol>
+    <li><strong>Download:</strong> on the device, open <code>http://server:3004/blitqs-android.apk</code>, or the <b class="ui">Download the BlitQS Android app</b> link on the start page. Open the file to install it; the first time, Android asks you to allow installation from the browser (“unknown apps”).</li>
+    <li><strong>Choose the role</strong> at first start: <b class="ui">Un écran d’appel (affiche et annonce les tickets appelés)</b> (a calling screen) or <b class="ui">Une borne (kiosk) : les clients prennent un ticket</b> (a kiosk).</li>
+    <li><strong>Find the server:</strong> <b class="ui">Rechercher le serveur sur le réseau</b> finds it by itself (up to 30 seconds; if there are several, touch the right one). Otherwise, type its address in <b class="ui">Adresse du serveur BlitQS</b>, for example <code>http://192.168.1.20</code>.</li>
+    <li><strong>Calling screen:</strong> enter the <b class="ui">Numéro d’écran</b> (screen number; empty: screen shared by all counters), then <b class="ui">Enregistrer et démarrer</b> (save and start).</li>
+  </ol>
+  <p>Later, the <b class="ui">Back</b> button (or <b class="ui">Back</b> / <b class="ui">Menu</b> on the remote) reopens these settings. They also offer <b class="ui">Recharger</b> (reload) and <b class="ui">Quitter l’application</b> (quit).</p>
+  <ul>
+    <li><strong>Voice (calling screen):</strong> Android’s offline voice. The <b class="ui">Voix (hors ligne)</b> block says whether an offline French voice is installed; if not, <b class="ui">Installer ou choisir les voix (réglages Android)</b>, then download the French voice, once, with Internet. <b class="ui">Tester la voix</b> says “Ticket numéro 12, guichet 3”. Voices that need Internet are never used.</li>
+    <li><strong>Printing (kiosk):</strong> tickets come out on the printer set up in Android (<b class="ui">Réglages d’impression Android (ajouter l’imprimante)</b>; most printers need their manufacturer’s print app). <b class="ui">Tester l’impression</b> prints a test ticket. <strong>Android always shows its print dialog</strong>: the customer touches “Print” for each ticket (the last printer used is already selected). The paper width is the one in the kiosk preferences (<a href="#perso-borne">13.2</a>).</li>
+    <li><strong>Start-up:</strong> <b class="ui">Ouvrir BlitQS quand l’appareil s’allume</b> (open BlitQS when the device turns on; Android 10 and later may block it), or <b class="ui">Utiliser comme écran d’accueil</b> (use as home screen) for a device dedicated to BlitQS: start-up is then guaranteed on every version.</li>
+    <li><strong>Server unreachable:</strong> the app says so and retries by itself every 10 seconds.</li>
+  </ul>
+  <div class="note"><strong>Without the app: calling screen in Chrome</strong>
+    <ol>
+      <li>Voice: Settings → System → Languages → Text-to-speech → Google engine → install voice data → French (once, with Internet).</li>
+      <li>In Chrome, open <code>chrome://flags</code>, search for “Insecure origins treated as secure”, enter <code>http://server:3004</code>, choose <b class="ui">Enabled</b> and restart Chrome.</li>
+      <li>Open <code>http://server:3004/?screen=N</code>, then menu ⋮ → <b class="ui">Install app</b> (or <b class="ui">Add to Home screen</b>). The “BlitQS Screen” icon opens the screen full screen.</li>
+      <li>Touch the screen once after it opens: Android blocks sound until the page has been touched.</li>
+    </ol>
+    Without step 2, Chrome creates a simple shortcut that opens in a tab: the screen goes full screen at the first touch, but leaves it if Chrome restarts.
+  </div>
+
+  <h3>19.5 Installing BlitQS Agent on an agent workstation</h3>
+  <ol>
+    <li>Copy <code>agent\BlitQSAgent.exe</code>, from the installed BlitQS folder, to the workstation, and create a shortcut. The workstation needs the .NET 9 (Desktop) runtime.</li>
+    <li>Automatic start: <kbd>Windows</kbd>+<kbd>R</kbd>, <code>shell:startup</code>, then put a shortcut there.</li>
+  </ol>
+  <p>Its settings: <code>%LOCALAPPDATA%\BlitQSAgent\agent-tray.json</code>.</p>
+  <h3>19.6 Lost administrator password</h3>
+  <p>The password goes back to <code>admin</code>; change it at the next sign-in.</p>
+  <ul>
+    <li><strong>Installed version:</strong> open PowerShell <em>as administrator</em> and run <code>&amp; "C:\Program Files\BlitQS\tools\reset-admin-password.ps1"</code>.</li>
+    <li><strong>Source folder:</strong> in <code>ticketing-system</code>, run <code>node resetAdminPassword.js</code>.</li>
+  </ul>
+  </section>
+
+  <!-- ============================================================ 20 -->
+  <section>
+  <h2 id="problemes">20. Troubleshooting</h2>
+  <table>
+    <thead><tr><th style="width:34%">Problem</th><th>Solution</th></tr></thead>
+    <tbody>
+      <tr><td>A customer is waiting but is never called</td><td>Their service has no agent (<b class="ui">Orphan Services</b>), or no agent of this service is at a counter (<a href="#attribution">chapter 4</a>).</td></tr>
+      <tr><td>The agent cannot call (“no counter”)</td><td>They must choose their counter (<b class="ui">Counter</b>).</td></tr>
+      <tr><td>A counter is not offered to the agent</td><td>It is disabled, or not in their <b class="ui">Allowed counters</b>.</td></tr>
+      <tr><td>The call is not shown on a screen</td><td>Check the counter’s screens (<b class="ui">Counters</b>) and the screen number (<code>?screen=N</code>). A filled-in <b class="ui">Screen filter</b> shows another screen (<a href="#routage">chapter 5</a>).</td></tr>
+      <tr><td>The screen does not announce</td><td>TV sound, a click on the page to allow sound, Windows voice for the language, <b class="ui">Announcement</b> other than <b class="ui">None</b> (<a href="#ecran">10.1</a>). Test: <b class="ui">▶ Test announcement</b>.</td></tr>
+      <tr><td>The sentence says the counter wrongly</td><td>Check <code>&lt;C&gt;</code> and the <b class="ui">Counter prefix</b>: with a counter named “Guichet 1”, no prefix; with a counter named “1”, prefix “Guichet”.</td></tr>
+      <tr><td>The ticket does not print</td><td>Printer, <b class="ui">Preferences</b> → <b class="ui">Ticket printing</b>, test in <b class="ui">Test Center</b>.</td></tr>
+      <tr><td>The weather is not shown</td><td>The screen’s PC has no Internet, or the city is not found: give latitude and longitude.</td></tr>
+      <tr><td>Everyone was signed out at once</td><td>Demo mode was started or stopped (<a href="#demo">2.1</a>). Look at the start page: the <b class="ui">DEMO MODE</b> banner shows that the demo is active. Sign in again.</td></tr>
+      <tr><td>The server no longer starts after the database password was changed</td><td>Enter the new password in BlitQS Tray → <b class="ui">Database connection…</b>, test, then save (<a href="#serveur">19.1</a>).</td></tr>
+      <tr><td>Android tablet: the screen does not announce</td><td>BlitQS Android app: <b class="ui">Back</b> button → <b class="ui">Voix (hors ligne)</b> block; install the offline French voice, then <b class="ui">Tester la voix</b>. In Chrome: touch the screen once after it opens (<a href="#android">19.4</a>).</td></tr>
+      <tr><td>Android kiosk: the customer must touch “Print” for each ticket</td><td>This is normal: Android always shows its print dialog. If nothing comes out, check the printer in the Android print settings, then <b class="ui">Tester l’impression</b>.</td></tr>
+      <tr><td>The Android app cannot find the server</td><td>The device must be on the same network (Wi-Fi) as the server. Otherwise, type the server address, for example <code>http://192.168.1.20</code>.</td></tr>
+      <tr><td>BlitQS Windows: the ticket does not come out</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> (or 5 touches in the top-left corner) → <b class="ui">Réglages…</b> → <b class="ui">Tester l’impression</b>: the message says which printer is used or why printing fails. Choose the printer in the list if needed (<a href="#windows">19.3</a>).</td></tr>
+      <tr><td>BlitQS Windows does not open when the PC starts</td><td>It opens at Windows sign-in: the session must sign in by itself. Also check <b class="ui">Ouvrir BlitQS au démarrage de Windows</b> in the settings, and that the file has not been moved since.</td></tr>
+      <tr><td>Blank page, “server can’t be reached”</td><td>Network, then the state of the services in BlitQS Tray.</td></tr>
+    </tbody>
+  </table>
+  </section>
+
+  <!-- ============================================================ Appendices -->
+  <section>
+  <h2 id="annexes">Appendices</h2>
+  <h3>A. Glossary</h3>
+  <dl>
+    <dt>Android app</dt><dd>BlitQS Android: kiosk or calling screen on an Android tablet or TV box, with Android voice and printing (<a href="#android">19.4</a>).</dd>
+    <dt>Windows app</dt><dd>BlitQS Windows: full-screen kiosk or calling screen on a Windows PC, sound without a click, direct printing on the PC’s printer (<a href="#windows">19.3</a>).</dd>
+    <dt>Counter</dt><dd>Service point where an agent works: counter, cash desk, office.</dd>
+    <dt>Calling screen</dt><dd>TV that shows and announces calls; identified by a number.</dd>
+    <dt>Token</dt><dd>Pre-printed number handed to the customer instead of a printed ticket (<a href="#jetons">token mode</a>).</dd>
+    <dt>Demo mode</dt><dd>Running on a separate database with a fictitious branch and live activity, to present BlitQS without touching real data (<a href="#demo">2.1</a>).</dd>
+    <dt>Report</dt><dd>Table built in <b class="ui">Data Tools</b>: data, filters, groupings and totals, exportable to Excel or CSV (<a href="#rapports">14.1</a>).</dd>
+    <dt>Backup</dt><dd>Copy of the setup and the tickets made before each reset or import, which can be put back (<a href="#sauvegardes">18.1</a>).</dd>
+    <dt>Prefix</dt><dd>1 to 3 letters placed before a service’s ticket number, for example A12 (<a href="#numerotation">numbering</a>).</dd>
+    <dt>Priority service</dt><dd>Service an agent calls before their regular services.</dd>
+    <dt>SLA</dt><dd>Target times for a service (maximum wait, handling time).</dd>
+    <dt>Theme</dt><dd>Layout of a calling screen, or appearance of the kiosk.</dd>
+    <dt>Widget</dt><dd>Element of a screen theme: calls, clock, video, text…</dd>
+    <dt><code>&lt;T&gt;</code>, <code>&lt;C&gt;</code></dt><dd>Markers in the announced sentence: ticket number, counter name.</dd>
+  </dl>
+  <h3>B. Shortcuts</h3>
+  <table>
+    <thead><tr><th style="width:34%">Where</th><th>Shortcuts</th></tr></thead>
+    <tbody>
+      <tr><td>BlitQS Agent</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd> next · <kbd>R</kbd> recall · <kbd>C</kbd> close · <kbd>H</kbd> hold</td></tr>
+      <tr><td>Screen editor</td><td>Arrows (<kbd>Shift</kbd> = 10 px) · <kbd>Del</kbd> · <kbd>Ctrl</kbd>+<kbd>D</kbd> · <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> · <kbd>Esc</kbd></td></tr>
+      <tr><td>Browser</td><td><kbd>F11</kbd> full screen</td></tr>
+    </tbody>
+  </table>
+  <h3>C. Licence</h3>
+  <p>BlitQS is open core, with a licence per edition. The <strong>Community</strong> edition is free and open source under the <strong>GNU Affero General Public License v3.0 (AGPL-3.0)</strong>. The <strong>Pro</strong> edition (the modules under the <code>pro</code> folders) is proprietary and requires a BlitQS Pro licence (the <code>EULA-PRO.md</code> agreement). Copyright 2026 Judie RAKOTONAVALONA. The texts are in <code>LICENSE.txt</code> and <code>NOTICE.txt</code>, in the installation folder (<code>C:\Program Files\BlitQS</code>), and in the Start menu (<b class="ui">Licence BlitQS</b>). The name “BlitQS” and its logo are trademarks, not covered by these licences (see <code>TRADEMARKS.md</code>).</p>
+  <p>BlitQS uses components by other authors, each under its own licence (Node.js, MariaDB, React, Express…): their list and texts are in <code>THIRD-PARTY-NOTICES.txt</code>, in the same place.</p>
+  </section>
+
+  <footer class="end">BlitQS · Illustrated user manual · version 5 · December 2026 · <a href="livre-blanc-en.html">BlitQS white paper</a></footer>
+</main>
+<div class="lightbox" id="lb" hidden><img alt=""><p></p></div>
+
+</div>
+<script>
+(function () {
+  // Contents: highlight the chapter on screen
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.remove('active'); });
+        if (byId[e.target.id]) byId[e.target.id].classList.add('active');
+      });
+    }, { rootMargin: '0px 0px -75% 0px' });
+    document.querySelectorAll('main h2[id]').forEach(function (h) { observer.observe(h); });
+  }
+
+  // Search: keep only the chapters that contain the text
+  var input = document.getElementById('q');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section'));
+  var hero = document.querySelector('header.hero');
+  var none = document.createElement('p');
+  none.className = 'no-result';
+  none.textContent = 'No chapter contains this text.';
+  document.querySelector('main').insertBefore(none, sections[0]);
+  var norm = function (t) { return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+  input.addEventListener('input', function () {
+    var q = norm(input.value.trim());
+    var shown = 0;
+    sections.forEach(function (s) {
+      var hit = !q || norm(s.textContent).indexOf(q) !== -1;
+      s.style.display = hit ? '' : 'none';
+      var id = s.querySelector('h2').id;
+      if (byId[id]) byId[id].parentNode.style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    });
+    hero.style.display = q ? 'none' : '';
+    none.style.display = shown ? 'none' : 'block';
+  });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { input.value = ''; input.dispatchEvent(new Event('input')); }
+  });
+})();
+</script>
+<script>
+(function () {
+  var lb = document.getElementById('lb'), img = lb.querySelector('img'), cap = lb.querySelector('p');
+  document.querySelectorAll('figure.shot img, .widget img').forEach(function (el) {
+    el.addEventListener('click', function () {
+      img.src = el.src; img.alt = el.alt;
+      var fc = el.closest('figure') && el.closest('figure').querySelector('figcaption');
+      cap.textContent = fc ? fc.textContent : el.alt;
+      lb.hidden = false;
+    });
+  });
+  lb.addEventListener('click', function () { lb.hidden = true; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.hidden = true; });
+})();
+</script>
+</body>
+</html>

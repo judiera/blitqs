@@ -1,0 +1,43 @@
+<svg width="192" height="192" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle with gradient -->
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#38ef7d;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#11998e;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <circle cx="96" cy="96" r="92" fill="url(#bgGrad)"/>
+  
+  <!-- Queue icon - three people silhouettes -->
+  <g transform="translate(96, 96)">
+    <!-- Person 1 (front) -->
+    <g transform="translate(-30, 15)">
+      <circle cx="0" cy="-15" r="10" fill="white"/>
+      <path d="M -12 5 Q -12 -5 0 -5 Q 12 -5 12 5 L 10 20 Q 10 25 0 25 Q -10 25 -10 20 Z" fill="white"/>
+    </g>
+    
+    <!-- Person 2 (middle) -->
+    <g transform="translate(0, 0)" opacity="0.85">
+      <circle cx="0" cy="-20" r="12" fill="white"/>
+      <path d="M -14 5 Q -14 -10 0 -10 Q 14 -10 14 5 L 12 25 Q 12 32 0 32 Q -12 32 -12 25 Z" fill="white"/>
+    </g>
+    
+    <!-- Person 3 (back) -->
+    <g transform="translate(30, -15)" opacity="0.7">
+      <circle cx="0" cy="-15" r="10" fill="white"/>
+      <path d="M -12 5 Q -12 -5 0 -5 Q 12 -5 12 5 L 10 20 Q 10 25 0 25 Q -10 25 -10 20 Z" fill="white"/>
+    </g>
+  </g>
+  
+  <!-- Ticket symbol on top -->
+  <g transform="translate(96, 40)">
+    <rect x="-25" y="-15" width="50" height="30" rx="4" fill="url(#accentGrad)"/>
+    <text x="0" y="5" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="white" text-anchor="middle">123</text>
+  </g>
+</svg>

@@ -1,0 +1,171 @@
+/* Preferences page. Scoped under .preferences-page. */
+
+.preferences-page .pref-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 920px;
+}
+
+.preferences-page .pref-dirty {
+  align-self: center;
+  margin-right: 4px;
+  font-size: var(--font-size-sm, 12px);
+  color: var(--warning-400);
+}
+
+.preferences-page .pref-section {
+  padding: 0;
+}
+
+.preferences-page .pref-section-head {
+  padding: 14px 20px 10px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.preferences-page .pref-section-head h2 {
+  margin: 0;
+  font-size: var(--font-size-lg, 15px);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.preferences-page .pref-section-head p {
+  margin: 2px 0 0;
+  font-size: var(--font-size-sm, 12px);
+  color: var(--text-secondary);
+}
+
+/* One setting per row: label + help on the left, control on the right */
+.preferences-page .pref-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
+  gap: 16px;
+  align-items: center;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border-light);
+}
+
+.preferences-page .pref-section-head + .pref-row {
+  border-top: none;
+}
+
+.preferences-page .is-changed {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.preferences-page .pref-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.preferences-page .pref-label label {
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+}
+
+.preferences-page .pref-help {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+.preferences-page .pref-warn {
+  font-size: var(--font-size-xs);
+  color: var(--warning-400);
+}
+
+.preferences-page .pref-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.preferences-page .pref-control > input[type='text'] {
+  flex: 1;
+  min-width: 160px;
+}
+
+/* Logo rows: path, preview, Upload…, Use on kiosk too */
+.preferences-page .pref-control {
+  flex-wrap: wrap;
+}
+
+.preferences-page .pref-logo-preview {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  padding: 2px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+}
+
+.preferences-page .pref-number {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.preferences-page .pref-number input {
+  width: 88px;
+}
+
+.preferences-page .pref-unit {
+  font-size: var(--font-size-sm, 12px);
+  color: var(--text-tertiary);
+}
+
+.preferences-page .pref-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+/* Ticket content: line / printed / font size */
+.preferences-page .pref-content-table {
+  padding: 4px 0 8px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.preferences-page .pref-content-head,
+.preferences-page .pref-content-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 90px 150px;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 20px;
+}
+
+.preferences-page .pref-content-head {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.preferences-page .pref-content-row {
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+}
+
+.preferences-page .pref-content-row:hover {
+  background: var(--bg-hover);
+}
+
+.preferences-page .pref-content-row input[type='number']:disabled {
+  opacity: 0.45;
+}
+
+@media (max-width: 720px) {
+  .preferences-page .pref-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}

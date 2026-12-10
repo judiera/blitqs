@@ -1,0 +1,73 @@
+.emergency-info-management {
+  animation: fadeIn 0.3s ease-in;
+}
+
+.emergency-info-management .title-cell {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.emergency-info-management .languages-cell {
+  display: flex;
+  gap: 6px;
+}
+
+.emergency-info-management .color-preview-glow {
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.1);
+    opacity: 0.7;
+  }
+}
+
+.emergency-info-management .form-textarea {
+  background: var(--bg-secondary);
+  border-color: var(--border-light);
+  font-size: var(--font-size-sm);
+  font-family: var(--font-mono);
+}
+
+.emergency-info-management .form-textarea:focus {
+  border-color: var(--primary-500);
+}
+
+.emergency-info-management .btn-trigger {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--warning-500);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.emergency-info-management .btn-trigger:hover {
+  background: var(--warning-500);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+}
+
+.emergency-info-management .empty-state {
+  padding: 60px;
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: var(--font-size-base);
+}
+
+/* Modal sizing for emergency info */
+.emergency-info-management .modal {
+  max-width: 800px;
+}
+
+@media (max-width: 768px) {
+  .emergency-info-management .page-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+}

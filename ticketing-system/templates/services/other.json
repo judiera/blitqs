@@ -1,0 +1,60 @@
+{
+  "format": "blitqs-service-template",
+  "version": 1,
+  "id": "other",
+  "companyType": "other",
+  "name": "Other (general)",
+  "description": "A simple starting point for any other company: reception, payments, customer service, appointments, documents.",
+  "services": [
+    {
+      "title": {
+        "fr": "Accueil et renseignements",
+        "mg": "Fandraisana sy fanazavana",
+        "en": "Reception and information"
+      },
+      "prefix": "A",
+      "picture": "icon:info",
+      "color": "#2563eb"
+    },
+    {
+      "title": {
+        "fr": "Paiements",
+        "mg": "Fandoavam-bola",
+        "en": "Payments"
+      },
+      "prefix": "B",
+      "picture": "icon:cash",
+      "color": "#16a34a"
+    },
+    {
+      "title": {
+        "fr": "Service client",
+        "mg": "Fikarakarana mpanjifa",
+        "en": "Customer service"
+      },
+      "prefix": "C",
+      "picture": "icon:headset",
+      "color": "#0d9488"
+    },
+    {
+      "title": {
+        "fr": "Rendez-vous",
+        "mg": "Fotoana voatendry",
+        "en": "Appointments"
+      },
+      "prefix": "D",
+      "picture": "icon:calendar",
+      "color": "#7c3aed"
+    },
+    {
+      "title": {
+        "fr": "Dossiers et documents",
+        "mg": "Antontan-taratasy",
+        "en": "Files and documents"
+      },
+      "prefix": "E",
+      "picture": "icon:document",
+      "color": "#ea580c"
+    }
+  ]
+}

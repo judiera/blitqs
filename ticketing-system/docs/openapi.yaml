@@ -1,0 +1,296 @@
+openapi: 3.0.3
+info:
+  title: BlitQS Ticketing System API
+  version: 1.0.0
+  description: API for the Queue Management System (backend used by admin UI and display screens)
+servers:
+  - url: http://localhost:3000
+
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-auth-token
+  schemas:
+    Agent:
+      type: object
+      properties:
+        agentID:
+          type: integer
+        agentName:
+          type: string
+        serviceCodeList:
+          type: array
+          items:
+            type: integer
+        priorityServiceCodeList:
+          type: array
+          items:
+            type: integer
+        agentCounter:
+          type: string
+        screenID:
+          type: integer
+    Ticket:
+      type: object
+      properties:
+        id:
+          type: integer
+        number:
+          type: integer
+        serviceID:
+          type: integer
+        statusID:
+          type: integer
+        agentID:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+    Service:
+      type: object
+      properties:
+        serviceCode:
+          type: integer
+        title_en:
+          type: string
+        description:
+          type: string
+    SitePreferences:
+      type: object
+      additionalProperties:
+        type: string
+
+security:
+  - ApiKeyAuth: []
+
+paths:
+  /auth/register:
+    post:
+      summary: Register a new agent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '201':
+          description: Agent created
+
+  /auth/login:
+    post:
+      summary: Agent login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                agentName:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: JWT token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+
+  /agents:
+    get:
+      summary: List agents
+      responses:
+        '200':
+          description: Array of agents
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Agent'
+    post:
+      summary: Create agent (admin)
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+      responses:
+        '201':
+          description: Agent created
+
+  /agents/{id}:
+    get:
+      summary: Get single agent
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Agent
+    put:
+      summary: Update agent (admin)
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Updated
+
+  /services:
+    get:
+      summary: List services
+      responses:
+        '200':
+          description: Array of services
+    post:
+      summary: Create service (admin)
+      security:
+        - ApiKeyAuth: []
+
+  /tickets:
+    post:
+      summary: Create ticket
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                serviceID:
+                  type: integer
+      responses:
+        '201':
+          description: Ticket created
+
+  /tickets/list:
+    get:
+      summary: List tickets with filters
+      parameters:
+        - name: startDate
+          in: query
+          schema: { type: string }
+        - name: endDate
+          in: query
+          schema: { type: string }
+        - name: page
+          in: query
+          schema: { type: integer }
+        - name: limit
+          in: query
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Paged tickets
+
+  /tickets/ticketForMe:
+    post:
+      summary: Agent requests next ticket (protected)
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Assigned ticket
+
+  /sitepreferences:
+    get:
+      summary: Get all site preferences
+      responses:
+        '200':
+          description: Preferences object
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SitePreferences'
+    put:
+      summary: Upsert a preference (PUT /sitepreferences/{key} used in code)
+
+  /media-api/list:
+    get:
+      summary: List media files
+      responses:
+        '200':
+          description: Array of media objects
+
+  /media-api/upload:
+    post:
+      summary: Upload media (protected)
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '201':
+          description: Uploaded info
+
+  /display-configs:
+    get:
+      summary: List display configurations
+    post:
+      summary: Create display configuration (protected)
+      security:
+        - ApiKeyAuth: []
+
+  /messages/broadcast:
+    post:
+      summary: Broadcast message to all agents (protected)
+      security:
+        - ApiKeyAuth: []
+
+  /voice/announce:
+    get:
+      summary: Generate voice audio stream
+      parameters:
+        - name: text
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: lang
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Audio stream (audio/wav)
+
+  /system/status:
+    get:
+      summary: Get status of services (protected)
+      security:
+        - ApiKeyAuth: []
+
+tags:
+  - name: auth
+  - name: agents
+  - name: services
+  - name: tickets
+  - name: media
+  - name: system

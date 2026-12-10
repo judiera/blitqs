@@ -1,0 +1,134 @@
+/* SLA page (shared tokens from index.css / App.css; same layout as the Counters page) */
+
+.sla-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.sla-create {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+}
+
+.sla-create-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sla-create-name {
+  flex: 1;
+  min-width: 220px;
+}
+
+.sla-minutes {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sla-minutes-input {
+  width: 84px;
+  min-width: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.sla-minutes-input.is-invalid {
+  border-color: var(--danger-500);
+}
+
+.sla-unit,
+.sla-muted {
+  color: var(--text-tertiary);
+}
+
+.sla-table-wrap {
+  border: 0;
+  border-radius: 0;
+}
+
+.sla-table td {
+  vertical-align: middle;
+}
+
+.sla-name {
+  font-weight: var(--font-weight-semibold);
+}
+
+.sla-inline-name {
+  min-width: 160px;
+}
+
+.sla-num {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sla-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.sla-services a.badge {
+  text-decoration: none;
+}
+
+.sla-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sla-actions .btn + .btn {
+  margin-left: 4px;
+}
+
+.sla-delete:hover:not(:disabled) {
+  color: var(--danger-600);
+}
+
+.sla-confirm-text {
+  margin-right: 8px;
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.sla-empty {
+  padding: 40px var(--spacing-lg);
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.sla-empty p {
+  margin: 6px 0 0;
+}
+
+.sla-none {
+  padding: var(--spacing-lg);
+}
+
+.sla-none p {
+  margin: 0 0 var(--spacing-sm);
+}
+
+.sla-section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin: 0 0 var(--spacing-sm);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.sla-count {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  padding: 1px 8px;
+}

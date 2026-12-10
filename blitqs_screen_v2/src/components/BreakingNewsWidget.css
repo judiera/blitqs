@@ -1,0 +1,89 @@
+.breaking-news-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 16px;
+  overflow: hidden;
+  color: #fff;
+  z-index: 200;
+  box-sizing: border-box;
+}
+
+.breaking-news-bar.fixed {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+/* Ticker: title badge on the left, message on the right, one line */
+.breaking-news-content-wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  animation: fadeInDropDown 0.8s ease-out;
+}
+
+.breaking-news-title {
+  flex-shrink: 0;
+  max-width: 30%;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 4px;
+  min-width: 90px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.breaking-news-content {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.95em;
+  line-height: 1.2;
+}
+
+@keyframes fadeInDropDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* Scrolling ticker mode */
+.breaking-news-track {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.breaking-news-scroller {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  white-space: nowrap;
+  line-height: 1.2;
+  transform: translate(100vw, -50%);
+  animation-name: breaking-news-scroll;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+@keyframes breaking-news-scroll {
+  from { left: 100%; transform: translate(0, -50%); }
+  to { left: 0; transform: translate(-100%, -50%); }
+}

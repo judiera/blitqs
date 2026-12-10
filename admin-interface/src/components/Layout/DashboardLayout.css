@@ -1,0 +1,325 @@
+/* ========================================
+   App window shell: title bar / nav pane / content / status bar
+   ======================================== */
+
+.app-window {
+  display: grid;
+  grid-template-rows: var(--titlebar-height) 1fr var(--statusbar-height);
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+/* --- Title bar --- */
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px;
+  background: var(--bg-secondary);
+  user-select: none;
+}
+
+.titlebar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 30px;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.titlebar-btn:hover {
+  background: var(--bg-hover);
+}
+
+.titlebar-btn:active {
+  background: var(--bg-pressed);
+  color: var(--text-secondary);
+}
+
+.titlebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding-left: 6px;
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+}
+
+.titlebar-logo {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.titlebar-app {
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.titlebar-sep {
+  color: var(--text-tertiary);
+}
+
+.titlebar-page {
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.titlebar-spacer {
+  flex: 1;
+}
+
+.titlebar-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.titlebar-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 10px 0 4px;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.titlebar-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-size: 10px;
+  font-weight: var(--font-weight-semibold);
+  color: #ffffff;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+/* --- Body: nav pane + content --- */
+.window-body {
+  display: grid;
+  grid-template-columns: var(--nav-width) 1fr;
+  min-height: 0;
+  transition: grid-template-columns var(--transition-base);
+}
+
+.nav-collapsed .window-body {
+  grid-template-columns: var(--nav-width-collapsed) 1fr;
+}
+
+/* --- Navigation pane --- */
+.navpane {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 4px 8px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--bg-secondary);
+  user-select: none;
+}
+
+.nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-group-label {
+  padding: 14px 12px 4px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.nav-group-divider {
+  height: 1px;
+  margin: 8px 8px;
+  background: var(--border-light);
+}
+
+.nav-group:first-child .nav-group-divider {
+  display: none;
+}
+
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 36px;
+  padding: 0 12px;
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast);
+}
+
+.nav-item:hover {
+  background: var(--bg-hover);
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.nav-item:active {
+  background: var(--bg-pressed);
+}
+
+.nav-item.active {
+  background: var(--bg-selected);
+}
+
+/* Fluent selection indicator */
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 16px;
+  margin-top: -8px;
+  background: var(--accent-text);
+  border-radius: var(--radius-full);
+}
+
+.nav-icon {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+.nav-item.active .nav-icon {
+  color: var(--accent-text);
+}
+
+.nav-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-collapsed .nav-item {
+  justify-content: center;
+  padding: 0;
+}
+
+/* --- Content pane: Windows 11 "content layer" --- */
+.content-pane {
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg-canvas);
+  border-top: 1px solid var(--border-light);
+  border-left: 1px solid var(--border-light);
+  border-top-left-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.content-scroll {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* --- Status bar --- */
+.statusbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 8px;
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-light);
+  user-select: none;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.status-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 100%;
+  padding: 0 8px;
+}
+
+.status-item + .status-item {
+  border-left: 1px solid var(--border-light);
+}
+
+.statusbar-spacer {
+  flex: 1;
+}
+
+.statusbar-spacer + .status-item {
+  border-left: none;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+}
+
+.status-conn.online .status-dot {
+  background: var(--success-400);
+}
+
+.status-conn.offline {
+  color: var(--danger-600);
+}
+
+.status-conn.offline .status-dot {
+  background: var(--danger-400);
+}
+
+/* --- Small windows: auto-collapse labels --- */
+@media (max-width: 760px) {
+  .window-body {
+    grid-template-columns: var(--nav-width-collapsed) 1fr;
+  }
+
+  .nav-group-label,
+  .nav-label,
+  .titlebar-username,
+  .titlebar-page,
+  .titlebar-sep {
+    display: none;
+  }
+
+  .nav-item {
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+/* Demo mode badge (pages/Launcher/DemoPanel.js) */
+.titlebar-demo {
+  margin-left: 12px;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #fff;
+  text-decoration: none;
+  background: var(--warning-400, #f59e0b);
+  border-radius: 999px;
+}
+
+.statusbar a.status-version { color: inherit; text-decoration: none; }
+.statusbar a.status-version:hover { text-decoration: underline; }

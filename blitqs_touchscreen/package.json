@@ -1,0 +1,38 @@
+{
+  "name": "blitqs_touchscreen",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "scripts": {
+    "prestart": "node ../packaging/build-info.js src/buildInfo.json",
+    "start": "cross-env HOST=0.0.0.0 PORT=3003 react-scripts start",
+    "prestart:lan": "node ../packaging/build-info.js src/buildInfo.json",
+    "start:lan": "cross-env HOST=0.0.0.0 PORT=3003 react-scripts start",
+    "prebuild": "node ../packaging/build-info.js src/buildInfo.json",
+    "build": "react-scripts build",
+    "pretest": "node ../packaging/build-info.js src/buildInfo.json",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-scripts": "5.0.1",
+    "axios": "^1.7.7"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+/* Splash: brand-colored intro, fades into the home screen */
+
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(1200px 800px at 20% 10%, color-mix(in srgb, var(--ts-brand, #0f5fbf) 70%, #ffffff 30%) 0%, transparent 60%),
+    linear-gradient(160deg, var(--ts-brand, #0f5fbf) 0%, color-mix(in srgb, var(--ts-brand, #0f5fbf) 55%, #020617 45%) 100%);
+  color: #ffffff;
+  opacity: 1;
+  transition: opacity 0.4s ease-out;
+}
+
+.splash-screen.splash-fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 40px;
+  text-align: center;
+  animation: splash-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.splash-logo {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  padding: 18px;
+  background: #ffffff;
+  border-radius: 32px;
+  box-shadow: 0 20px 50px rgba(2, 6, 23, 0.35);
+}
+
+.splash-title {
+  margin: 8px 0 0;
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.splash-subtitle {
+  margin: 0;
+  font-size: 22px;
+  opacity: 0.85;
+}
+
+.splash-progress {
+  width: 220px;
+  height: 4px;
+  margin-top: 24px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+}
+
+.splash-progress-bar {
+  height: 100%;
+  background: #ffffff;
+  border-radius: inherit;
+  transform-origin: left;
+  animation: splash-fill linear both;
+}
+
+@keyframes splash-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes splash-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}

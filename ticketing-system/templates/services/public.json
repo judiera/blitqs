@@ -1,0 +1,208 @@
+{
+  "format": "blitqs-service-template",
+  "version": 1,
+  "id": "public",
+  "companyType": "public",
+  "name": "Public service",
+  "description": "Town hall or government office: civil status, identity documents, taxes and fees, permits, social services.",
+  "services": [
+    {
+      "title": {
+        "fr": "État civil",
+        "mg": "Sora-piankohonana",
+        "en": "Civil status"
+      },
+      "prefix": "A",
+      "picture": "icon:document",
+      "color": "#2563eb",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Acte de naissance",
+            "mg": "Kopia na sora-pahaterahana",
+            "en": "Birth certificate"
+          },
+          "picture": "icon:document"
+        },
+        {
+          "title": {
+            "fr": "Mariage / décès",
+            "mg": "Fanambadiana / fahafatesana",
+            "en": "Marriage / death"
+          },
+          "picture": "icon:document"
+        },
+        {
+          "title": {
+            "fr": "Certificat de résidence",
+            "mg": "Fanamarinana fonenana",
+            "en": "Certificate of residence"
+          },
+          "picture": "icon:document"
+        },
+        {
+          "title": {
+            "fr": "Légalisation de documents",
+            "mg": "Fanamarinana sonia",
+            "en": "Document certification"
+          },
+          "picture": "icon:document"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Pièces d'identité",
+        "mg": "Taratasy famantarana",
+        "en": "Identity documents"
+      },
+      "prefix": "B",
+      "picture": "icon:idcard",
+      "color": "#7c3aed",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Carte d'identité nationale",
+            "mg": "Kara-panondro nasionaly",
+            "en": "National ID card"
+          },
+          "picture": "icon:idcard"
+        },
+        {
+          "title": {
+            "fr": "Passeport",
+            "mg": "Pasipaoro",
+            "en": "Passport"
+          },
+          "picture": "icon:idcard"
+        },
+        {
+          "title": {
+            "fr": "Permis de conduire",
+            "mg": "Fahazoan-dalana mitondra fiara",
+            "en": "Driving licence"
+          },
+          "picture": "icon:idcard"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Impôts et paiements",
+        "mg": "Hetra sy fandoavana",
+        "en": "Taxes and payments"
+      },
+      "prefix": "C",
+      "picture": "icon:cash",
+      "color": "#16a34a",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Déclaration d'impôts",
+            "mg": "Fanambarana hetra",
+            "en": "Tax return"
+          },
+          "picture": "icon:document"
+        },
+        {
+          "title": {
+            "fr": "Paiement de taxes / amendes",
+            "mg": "Fandoavana haba / sazy",
+            "en": "Fees / fines payment"
+          },
+          "picture": "icon:cash"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Permis et enregistrements",
+        "mg": "Fahazoan-dalana sy fisoratana",
+        "en": "Permits and registrations"
+      },
+      "prefix": "D",
+      "picture": "icon:building",
+      "color": "#ea580c",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Permis de construire",
+            "mg": "Fahazoan-dalana manorina",
+            "en": "Building permit"
+          },
+          "picture": "icon:building"
+        },
+        {
+          "title": {
+            "fr": "Enregistrement d'entreprise",
+            "mg": "Fisoratana orinasa",
+            "en": "Business registration"
+          },
+          "picture": "icon:building"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Affaires sociales",
+        "mg": "Raharaha sosialy",
+        "en": "Social services"
+      },
+      "prefix": "E",
+      "picture": "icon:user",
+      "color": "#db2777",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Aides sociales",
+            "mg": "Fanampiana sosialy",
+            "en": "Social assistance"
+          },
+          "picture": "icon:user"
+        },
+        {
+          "title": {
+            "fr": "Retraites",
+            "mg": "Fisotroan-dronono",
+            "en": "Pensions"
+          },
+          "picture": "icon:user"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Accueil et retrait de documents",
+        "mg": "Fandraisana sy fakana taratasy",
+        "en": "Reception and document collection"
+      },
+      "prefix": "F",
+      "picture": "icon:info",
+      "color": "#0d9488",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Renseignements",
+            "mg": "Fanazavana",
+            "en": "Information"
+          },
+          "picture": "icon:info"
+        },
+        {
+          "title": {
+            "fr": "Retrait de documents",
+            "mg": "Fakana taratasy vita",
+            "en": "Document collection"
+          },
+          "picture": "icon:document"
+        }
+      ]
+    }
+  ]
+}

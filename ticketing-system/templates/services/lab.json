@@ -1,0 +1,158 @@
+{
+  "format": "blitqs-service-template",
+  "version": 1,
+  "id": "lab",
+  "companyType": "lab",
+  "name": "Medical analysis center",
+  "description": "Medical laboratory: reception, sampling, results, cashier.",
+  "services": [
+    {
+      "title": {
+        "fr": "Accueil",
+        "mg": "Fandraisana",
+        "en": "Reception"
+      },
+      "prefix": "A",
+      "picture": "icon:info",
+      "color": "#2563eb",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Inscription / ordonnance",
+            "mg": "Fisoratana anarana / taratasy fitsaboana",
+            "en": "Registration / prescription"
+          },
+          "picture": "icon:document"
+        },
+        {
+          "title": {
+            "fr": "Rendez-vous",
+            "mg": "Fotoana voatendry",
+            "en": "Appointment"
+          },
+          "picture": "icon:calendar"
+        },
+        {
+          "title": {
+            "fr": "Renseignements et tarifs",
+            "mg": "Fanazavana sy saran-javatra",
+            "en": "Information and prices"
+          },
+          "picture": "icon:info"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Prélèvements",
+        "mg": "Fakana santionany",
+        "en": "Sampling"
+      },
+      "prefix": "B",
+      "picture": "icon:lab",
+      "color": "#7c3aed",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Prise de sang",
+            "mg": "Fakana ra",
+            "en": "Blood sample"
+          },
+          "picture": "icon:lab"
+        },
+        {
+          "title": {
+            "fr": "Analyses à jeun",
+            "mg": "Fitiliana tsy nisakafo",
+            "en": "Fasting tests"
+          },
+          "picture": "icon:lab"
+        },
+        {
+          "title": {
+            "fr": "Urines et autres prélèvements",
+            "mg": "Amany sy santionany hafa",
+            "en": "Urine and other samples"
+          },
+          "picture": "icon:lab"
+        },
+        {
+          "title": {
+            "fr": "Enfants",
+            "mg": "Ankizy",
+            "en": "Children"
+          },
+          "picture": "icon:lab"
+        },
+        {
+          "title": {
+            "fr": "Prélèvement à domicile",
+            "mg": "Fakana santionany an-trano",
+            "en": "Home sampling"
+          },
+          "picture": "icon:calendar"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Résultats",
+        "mg": "Valim-pitiliana",
+        "en": "Results"
+      },
+      "prefix": "C",
+      "picture": "icon:document",
+      "color": "#0d9488",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Retrait des résultats",
+            "mg": "Fakana ny valim-pitiliana",
+            "en": "Results collection"
+          },
+          "picture": "icon:document"
+        },
+        {
+          "title": {
+            "fr": "Explication des résultats",
+            "mg": "Fanazavana ny valim-pitiliana",
+            "en": "Results explained"
+          },
+          "picture": "icon:medical"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Caisse",
+        "mg": "Fandoavam-bola",
+        "en": "Cashier"
+      },
+      "prefix": "D",
+      "picture": "icon:cash",
+      "color": "#16a34a",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Paiement",
+            "mg": "Fandoavam-bola",
+            "en": "Payment"
+          },
+          "picture": "icon:cash"
+        },
+        {
+          "title": {
+            "fr": "Assurance / tiers payant",
+            "mg": "Fiantohana / mpandoa hafa",
+            "en": "Insurance / third-party payment"
+          },
+          "picture": "icon:document"
+        }
+      ]
+    }
+  ]
+}

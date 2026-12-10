@@ -1,0 +1,169 @@
+.sla-dashboard {
+  background: transparent;
+  margin-bottom: var(--spacing-2xl);
+}
+
+.sla-dashboard h2 {
+  margin: 0 0 16px 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sla-dashboard h2::before {
+  content: '';
+  width: 3px;
+  height: 18px;
+  background: var(--primary-500);
+  border-radius: 2px;
+}
+
+.sla-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.metric-card {
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  border: 1px solid var(--border-light);
+  background: var(--bg-primary);
+  transition: all var(--transition-fast);
+}
+
+.metric-card:hover {
+  border-color: var(--border-medium);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.metric-card.on-track {
+  border-left: 3px solid var(--success-500);
+}
+
+.metric-card.warning {
+  border-left: 3px solid var(--warning-500);
+}
+
+.metric-card.breached {
+  border-left: 3px solid var(--danger-500);
+}
+
+.metric-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.metric-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.metric-percent {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+  color: var(--primary-400);
+  margin-top: 8px;
+}
+
+.sla-status-bar {
+  background: var(--bg-primary);
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  margin-bottom: 24px;
+}
+
+.status-title {
+  font-size: 10px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  margin-bottom: 8px;
+}
+
+.status-segment.on-track {
+  background: var(--success-500);
+}
+
+.status-segment.warning {
+  background: var(--warning-500);
+}
+
+.status-segment.breached {
+  background: var(--danger-500);
+}
+
+.breached-tickets-section {
+  background: var(--bg-primary);
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--danger-900);
+  margin-bottom: 24px;
+}
+
+.breached-tickets-section h3 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--danger-500);
+  margin-bottom: 12px;
+}
+
+.breached-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.breached-table th {
+  text-align: left;
+  padding: 8px;
+  color: var(--text-tertiary);
+  font-size: 10px;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.breached-table td {
+  padding: 10px 8px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-light);
+  background: transparent;
+}
+
+.no-breaches-message {
+  background: rgba(16, 185, 129, 0.05);
+  border: 1px solid rgba(16, 185, 129, 0.1);
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  color: var(--success-500);
+  font-weight: 500;
+  text-align: center;
+  font-size: 13px;
+}

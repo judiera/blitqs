@@ -1,0 +1,50 @@
+<!--
+  Shared by every .NET program of BlitQS (tray, agent tray, Windows app, service, print service).
+  Version = packaging\VERSION; build number = commits in the git history (same rule as
+  packaging\build-info.js), or the BLITQS_BUILD environment variable when there is no git.
+  The programs show it through BlitQSBuild (packaging\BlitQSBuild.cs).
+-->
+<Project>
+  <PropertyGroup>
+    <BlitQSRoot>$(MSBuildThisFileDirectory)</BlitQSRoot>
+    <Product>BlitQS</Product>
+    <Company>BlitQS</Company>
+    <Version>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)packaging\VERSION').Trim())</Version>
+    <!-- The SDK would add the commit id itself: BlitQS writes its own "+build.N.commit" -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)packaging\BlitQSBuild.cs" Link="BlitQSBuild.cs" />
+  </ItemGroup>
+
+  <Target Name="BlitQSBuildNumber" BeforeTargets="GetAssemblyVersion;GenerateAssemblyInfo;CoreCompile">
+    <Exec Command="git rev-list --count HEAD" WorkingDirectory="$(BlitQSRoot)" ConsoleToMSBuild="true"
+          IgnoreExitCode="true" StandardOutputImportance="low" StandardErrorImportance="low" Condition="'$(BLITQS_BUILD)' == ''">
+      <Output TaskParameter="ConsoleOutput" PropertyName="_BlitQSCount" />
+      <Output TaskParameter="ExitCode" PropertyName="_BlitQSCountExit" />
+    </Exec>
+    <Exec Command="git rev-parse --short HEAD" WorkingDirectory="$(BlitQSRoot)" ConsoleToMSBuild="true"
+          IgnoreExitCode="true" StandardOutputImportance="low" StandardErrorImportance="low" Condition="'$(BLITQS_COMMIT)' == ''">
+      <Output TaskParameter="ConsoleOutput" PropertyName="_BlitQSCommit" />
+      <Output TaskParameter="ExitCode" PropertyName="_BlitQSCommitExit" />
+    </Exec>
+    <!-- Uncommitted changes in tracked files: "+" after the commit id, as in build-info.js -->
+    <Exec Command="git status --porcelain --untracked-files=no" WorkingDirectory="$(BlitQSRoot)" ConsoleToMSBuild="true"
+          IgnoreExitCode="true" StandardOutputImportance="low" StandardErrorImportance="low" Condition="'$(BLITQS_COMMIT)' == ''">
+      <Output TaskParameter="ConsoleOutput" PropertyName="_BlitQSDirty" />
+    </Exec>
+    <PropertyGroup>
+      <BlitQSBuildNumber Condition="'$(BLITQS_BUILD)' != ''">$(BLITQS_BUILD)</BlitQSBuildNumber>
+      <BlitQSBuildNumber Condition="'$(BlitQSBuildNumber)' == '' And '$(_BlitQSCountExit)' == '0'">$(_BlitQSCount)</BlitQSBuildNumber>
+      <BlitQSBuildNumber Condition="'$(BlitQSBuildNumber)' == ''">0</BlitQSBuildNumber>
+      <BlitQSCommitId Condition="'$(BLITQS_COMMIT)' != ''">$(BLITQS_COMMIT)</BlitQSCommitId>
+      <BlitQSCommitId Condition="'$(BlitQSCommitId)' == '' And '$(_BlitQSCommitExit)' == '0'">$(_BlitQSCommit)</BlitQSCommitId>
+      <BlitQSCommitId Condition="'$(BLITQS_COMMIT)' == '' And '$(BlitQSCommitId)' != '' And '$(_BlitQSDirty)' != ''">$(BlitQSCommitId)+</BlitQSCommitId>
+      <FileVersion>$(Version).$(BlitQSBuildNumber)</FileVersion>
+      <AssemblyVersion>$(Version).$(BlitQSBuildNumber)</AssemblyVersion>
+      <InformationalVersion>$(Version)+build.$(BlitQSBuildNumber)</InformationalVersion>
+      <InformationalVersion Condition="'$(BlitQSCommitId)' != ''">$(InformationalVersion).$(BlitQSCommitId)</InformationalVersion>
+    </PropertyGroup>
+  </Target>
+</Project>

@@ -1,0 +1,87 @@
+.iw {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family: 'Segoe UI Variable Display', 'Segoe UI', Arial, sans-serif;
+}
+
+.iw-title {
+  flex-shrink: 0;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Clock */
+.iw-clock {
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 4%;
+}
+
+.iw-clock-time {
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.iw-clock-date {
+  margin-top: 0.35em;
+  white-space: nowrap;
+}
+
+/* Image */
+.iw-image {
+  align-items: center;
+  justify-content: center;
+}
+
+.iw-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.iw-placeholder {
+  padding: 12px;
+  font-size: 14px;
+  text-align: center;
+  color: #94a3b8;
+  border: 2px dashed #475569;
+  border-radius: 10px;
+}
+
+/* Queue stats */
+.iw-stats {
+  align-items: center;
+  justify-content: center;
+}
+
+.iw-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.iw-stat-value {
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.iw-stat-label {
+  margin-top: 0.3em;
+  font-weight: 600;
+}
+
+.iw-stat-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+}
+

@@ -1,0 +1,208 @@
+{
+  "format": "blitqs-service-template",
+  "version": 1,
+  "id": "telecom",
+  "companyType": "telecom",
+  "name": "Telecom operator",
+  "description": "Shop of a mobile / internet operator: mobile money, SIM cards, internet, phones, bills, customer service.",
+  "services": [
+    {
+      "title": {
+        "fr": "Mobile Money",
+        "mg": "Mobile Money",
+        "en": "Mobile Money"
+      },
+      "prefix": "M",
+      "picture": "icon:wallet",
+      "color": "#db2777",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Dépôt / Retrait",
+            "mg": "Fametrahana / Fanalana vola",
+            "en": "Deposit / Withdrawal"
+          },
+          "picture": "icon:cash"
+        },
+        {
+          "title": {
+            "fr": "Transfert d'argent",
+            "mg": "Famindram-bola",
+            "en": "Money transfer"
+          },
+          "picture": "icon:transfer"
+        },
+        {
+          "title": {
+            "fr": "Ouverture de compte / code PIN",
+            "mg": "Fanokafana kaonty / kaody PIN",
+            "en": "Account opening / PIN code"
+          },
+          "picture": "icon:user"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Puce (SIM)",
+        "mg": "Puce (SIM)",
+        "en": "SIM card"
+      },
+      "prefix": "S",
+      "picture": "icon:sim",
+      "color": "#2563eb",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Nouvelle puce / identification",
+            "mg": "Puce vaovao / fanamarinana",
+            "en": "New SIM / registration"
+          },
+          "picture": "icon:sim"
+        },
+        {
+          "title": {
+            "fr": "Remplacement de puce",
+            "mg": "Fanoloana puce",
+            "en": "SIM replacement"
+          },
+          "picture": "icon:sim"
+        },
+        {
+          "title": {
+            "fr": "Déblocage (code PUK)",
+            "mg": "Famahana (kaody PUK)",
+            "en": "Unblocking (PUK code)"
+          },
+          "picture": "icon:sim"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Internet et forfaits",
+        "mg": "Internet sy fonosana",
+        "en": "Internet and bundles"
+      },
+      "prefix": "I",
+      "picture": "icon:wifi",
+      "color": "#0891b2",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Forfaits internet mobile",
+            "mg": "Fonosana internet finday",
+            "en": "Mobile data bundles"
+          },
+          "picture": "icon:wifi"
+        },
+        {
+          "title": {
+            "fr": "Internet fixe / box",
+            "mg": "Internet an-trano / box",
+            "en": "Home internet / box"
+          },
+          "picture": "icon:wifi"
+        },
+        {
+          "title": {
+            "fr": "Configuration et assistance technique",
+            "mg": "Fanamboarana sy fanampiana ara-teknika",
+            "en": "Setup and technical help"
+          },
+          "picture": "icon:headset"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Téléphones et appareils",
+        "mg": "Finday sy fitaovana",
+        "en": "Phones and devices"
+      },
+      "prefix": "P",
+      "picture": "icon:phone",
+      "color": "#7c3aed",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Achat de téléphone",
+            "mg": "Fividianana finday",
+            "en": "Buy a phone"
+          },
+          "picture": "icon:phone"
+        },
+        {
+          "title": {
+            "fr": "Réparation / garantie",
+            "mg": "Fanamboarana / antoka",
+            "en": "Repair / warranty"
+          },
+          "picture": "icon:phone"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Factures et abonnements",
+        "mg": "Faktiora sy famandrihana",
+        "en": "Bills and subscriptions"
+      },
+      "prefix": "F",
+      "picture": "icon:document",
+      "color": "#ea580c",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Paiement de facture",
+            "mg": "Fandoavana faktiora",
+            "en": "Bill payment"
+          },
+          "picture": "icon:cash"
+        },
+        {
+          "title": {
+            "fr": "Changement d'offre / résiliation",
+            "mg": "Fanovana tolotra / fanafoanana",
+            "en": "Change plan / cancel"
+          },
+          "picture": "icon:document"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Service client",
+        "mg": "Fikarakarana mpanjifa",
+        "en": "Customer service"
+      },
+      "prefix": "C",
+      "picture": "icon:headset",
+      "color": "#0d9488",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Réclamation",
+            "mg": "Fitarainana",
+            "en": "Complaint"
+          },
+          "picture": "icon:headset"
+        },
+        {
+          "title": {
+            "fr": "Renseignements",
+            "mg": "Fanazavana",
+            "en": "Information"
+          },
+          "picture": "icon:info"
+        }
+      ]
+    }
+  ]
+}

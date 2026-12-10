@@ -1,0 +1,13 @@
+
+# BlitQS Pro licence of this PC (pro/licence.js)
+licence.json
+
+# Local backups / migration artefacts (never publish)
+backups/
+
+# Runtime uploads (kiosk media, gallery images) — keep the folder, not the content
+/media/*
+!/media/.gitkeep
+!/media/logo.png
+/gallery/*
+!/gallery/.gitkeep

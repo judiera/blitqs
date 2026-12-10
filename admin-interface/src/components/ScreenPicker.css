@@ -1,0 +1,33 @@
+/* Screen picker: "All screens" or one or more screens (chips). Tokens only. */
+.screen-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.sp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-full);
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sp-chip:hover:not(:disabled) { background: var(--bg-hover); }
+.sp-chip.is-on { border-color: var(--accent); background: var(--bg-selected); color: var(--text-primary); }
+.sp-chip strong { font-weight: var(--font-weight-semibold); }
+.sp-chip span { color: var(--text-tertiary); }
+.sp-chip.is-on span { color: var(--text-secondary); }
+.sp-chip:disabled { opacity: 0.5; cursor: default; }
+.sp-other {
+  width: 62px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px dashed var(--border-medium);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+}

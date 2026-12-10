@@ -1,0 +1,229 @@
+{
+  "format": "blitqs-service-template",
+  "version": 1,
+  "id": "hospital",
+  "companyType": "hospital",
+  "name": "Hospital",
+  "description": "Hospital or clinic: reception and admission, consultations by specialty, laboratory and imaging, pharmacy, cashier.",
+  "services": [
+    {
+      "title": {
+        "fr": "Accueil et admission",
+        "mg": "Fandraisana sy fidirana",
+        "en": "Reception and admission"
+      },
+      "prefix": "A",
+      "picture": "icon:info",
+      "color": "#2563eb",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Inscription / dossier patient",
+            "mg": "Fisoratana anarana / antontan-taratasin'ny marary",
+            "en": "Registration / patient file"
+          },
+          "picture": "icon:document"
+        },
+        {
+          "title": {
+            "fr": "Hospitalisation (entrée / sortie)",
+            "mg": "Fidirana sy fivoahana hopitaly",
+            "en": "Hospital stay (admission / discharge)"
+          },
+          "picture": "icon:medical"
+        },
+        {
+          "title": {
+            "fr": "Rendez-vous",
+            "mg": "Fotoana voatendry",
+            "en": "Appointments"
+          },
+          "picture": "icon:calendar"
+        },
+        {
+          "title": {
+            "fr": "Renseignements",
+            "mg": "Fanazavana",
+            "en": "Information"
+          },
+          "picture": "icon:info"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Consultations",
+        "mg": "Fizahana",
+        "en": "Consultations"
+      },
+      "prefix": "C",
+      "picture": "icon:medical",
+      "color": "#0d9488",
+      "display": "grid",
+      "children": [
+        {
+          "title": {
+            "fr": "Médecine générale",
+            "mg": "Fitsaboana ankapobeny",
+            "en": "General medicine"
+          },
+          "picture": "icon:medical"
+        },
+        {
+          "title": {
+            "fr": "Pédiatrie",
+            "mg": "Fitsaboana ankizy",
+            "en": "Pediatrics"
+          },
+          "picture": "icon:medical"
+        },
+        {
+          "title": {
+            "fr": "Gynécologie / maternité",
+            "mg": "Fitsaboana vehivavy / fiterahana",
+            "en": "Gynecology / maternity"
+          },
+          "picture": "icon:medical"
+        },
+        {
+          "title": {
+            "fr": "Cardiologie",
+            "mg": "Fitsaboana fo",
+            "en": "Cardiology"
+          },
+          "picture": "icon:medical"
+        },
+        {
+          "title": {
+            "fr": "Ophtalmologie",
+            "mg": "Fitsaboana maso",
+            "en": "Ophthalmology"
+          },
+          "picture": "icon:medical"
+        },
+        {
+          "title": {
+            "fr": "Soins dentaires",
+            "mg": "Fitsaboana nify",
+            "en": "Dental care"
+          },
+          "picture": "icon:medical"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Soins infirmiers",
+        "mg": "Fitsaboana ataon'ny mpitsabo mpanampy",
+        "en": "Nursing care"
+      },
+      "prefix": "N",
+      "picture": "icon:medical",
+      "color": "#db2777",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Pansements / injections",
+            "mg": "Fehy fery / tsindrona",
+            "en": "Dressings / injections"
+          },
+          "picture": "icon:medical"
+        },
+        {
+          "title": {
+            "fr": "Vaccination",
+            "mg": "Vakisiny",
+            "en": "Vaccination"
+          },
+          "picture": "icon:medical"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Laboratoire et imagerie",
+        "mg": "Laboratoara sy sary",
+        "en": "Laboratory and imaging"
+      },
+      "prefix": "L",
+      "picture": "icon:lab",
+      "color": "#7c3aed",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Prise de sang / analyses",
+            "mg": "Fakana ra / fitiliana",
+            "en": "Blood tests"
+          },
+          "picture": "icon:lab"
+        },
+        {
+          "title": {
+            "fr": "Radiologie",
+            "mg": "Taratra (radio)",
+            "en": "X-ray"
+          },
+          "picture": "icon:medical"
+        },
+        {
+          "title": {
+            "fr": "Échographie",
+            "mg": "Échographie",
+            "en": "Ultrasound"
+          },
+          "picture": "icon:medical"
+        },
+        {
+          "title": {
+            "fr": "Retrait des résultats",
+            "mg": "Fakana ny valim-pitiliana",
+            "en": "Results collection"
+          },
+          "picture": "icon:document"
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Pharmacie",
+        "mg": "Fivarotam-panafody",
+        "en": "Pharmacy"
+      },
+      "prefix": "P",
+      "picture": "icon:pill",
+      "color": "#16a34a"
+    },
+    {
+      "title": {
+        "fr": "Caisse et facturation",
+        "mg": "Fandoavam-bola sy faktiora",
+        "en": "Cashier and billing"
+      },
+      "prefix": "K",
+      "picture": "icon:cash",
+      "color": "#ea580c",
+      "display": "list",
+      "children": [
+        {
+          "title": {
+            "fr": "Paiement",
+            "mg": "Fandoavam-bola",
+            "en": "Payment"
+          },
+          "picture": "icon:cash"
+        },
+        {
+          "title": {
+            "fr": "Assurance / prise en charge",
+            "mg": "Fiantohana / fandraisana an-tanana",
+            "en": "Insurance / coverage"
+          },
+          "picture": "icon:document"
+        }
+      ]
+    }
+  ]
+}

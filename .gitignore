@@ -1,0 +1,50 @@
+node_modules
+
+# Environment files hold secrets and machine-specific settings; commit only .env.example
+.env
+.env.*
+!.env.example
+
+# .NET build output (qms_tray, ticket_printer_service)
+bin/
+obj/
+
+# React production builds
+build/
+
+# Service logs (written by BlitQS Tray and start-all.ps1)
+logs/
+*.log
+
+# Archives and editor backups
+*.rar
+*.zip
+*.bak
+*.backup
+
+# Uploaded company logos (site data, Preferences -> Upload)
+ticketing-system/branding/
+
+# Distribution built by packaging/package.ps1
+dist/
+
+# Demo mode switch (ticketing-system/helpers/demo.js)
+ticketing-system/demo-mode.json
+
+# Build information written by packaging/build-info.js before each start / build
+admin-interface/src/buildInfo.json
+blitqs_touchscreen/src/buildInfo.json
+blitqs_screen_v2/src/buildInfo.json
+ticketing-system/build-info.json
+
+# BlitQS Windows and Android downloads, built by packaging/package.ps1 (blitqs_windows/build.ps1, blitqs_android/build.ps1)
+blitqs_screen_v2/public/blitqs-windows.exe
+blitqs_screen_v2/public/blitqs-android.apk
+
+# BlitQS Stress Test: reports of the test runs, build output
+blitqs_stress_test/reports/
+blitqs_stress_test/bin/
+blitqs_stress_test/obj/
+
+# Admin built without the Pro pages (packaging/package.ps1, Community edition)
+admin-interface/build-community/
