@@ -29,6 +29,16 @@ number of git commits, so each commit is one build. Newest changes first.
   back to …** button, and the first agent gets the customer at their next *Get Next Ticket*,
   before the queue (Pro: if that agent is not connected, the customer heads their service's
   queue). Accepting a transferred ticket now sets the counter and screens of the agent.
+- **New agent page (Agent Caller):** in English or French (FR/EN buttons). The current customer
+  is on the left: large ticket number, arrival, wait, time with you, and the calling screen. Next
+  to it are the actions, wrap-up codes and notes. On the right are tabs: Queue, On hold,
+  Transferred, Messages. Seven counts sit at the top. Keyboard shortcuts (N next, R call,
+  C close, H hold, T transfer, Q back to queue, B send back). User manual §7 is updated.
+- **Fix:** on the agent page, switching *Priority first / All as regular* no longer takes a
+  ticket by itself; the mode applies at the next *Next customer*.
+- **Fix:** installing a licence on **About › BlitQS Pro licence** failed on an installed server
+  (error 500): the service may not write `config`. The licence now lives in
+  `C:\ProgramData\BlitQS\licence\licence.json`; one copied into `config` is still read.
 - **Fix:** a licence file saved with a byte-order mark (Notepad, "UTF-8 with BOM") was refused as
   "not a BlitQS licence file".
 

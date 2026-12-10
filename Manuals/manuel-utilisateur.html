@@ -731,44 +731,48 @@
 
   <!-- ============================================================ 7 -->
   <section>
-  <h2 id="agent-caller">7. Agent Caller</h2>
-  <figure class="shot"><img src="img/caller.jpg" alt="Agent Caller pendant le service du ticket 6" loading="lazy"><figcaption>L’Agent Caller de Rakoto, qui sert le ticket 6 au Guichet 1.</figcaption></figure>
+  <h2 id="agent-caller">7. Poste agent (Agent Caller)</h2>
+  <figure class="shot"><img src="img/caller.jpg" alt="Poste agent pendant le service du ticket 1" loading="lazy"><figcaption>Le poste agent : le client en cours à gauche, la file et les autres listes à droite.</figcaption></figure>
+  <p>La page s’affiche en français ou en anglais : boutons <b class="ui">FR</b> / <b class="ui">EN</b> en haut à droite (le choix est gardé sur ce PC).</p>
   <h3>7.1 La barre du haut</h3>
   <ul>
-    <li><b class="ui">Counter</b> : votre guichet ; cliquez pour en changer (seuls vos guichets autorisés sont proposés) ou <b class="ui">Leave my counter</b>. À la connexion, la fenêtre <b class="ui">Where are you working?</b> le demande.</li>
-    <li><b class="ui">Ticket Mode</b> : <b class="ui">Priority First</b> (services prioritaires d’abord) ou <b class="ui">All as Regular</b>.</li>
-    <li><b class="ui">Shown on</b> : les écrans où vos appels s’affichent (réglés par l’administrateur, par guichet).</li>
-    <li><b class="ui">Auto-call on assign</b> : annoncer le ticket dès que vous le prenez.</li>
+    <li><b class="ui">Counter</b> (votre guichet) et ses écrans : cliquez pour changer de guichet (seuls vos guichets autorisés sont proposés) ou <b class="ui">Quitter mon guichet</b>. À la connexion, la fenêtre <b class="ui">Où travaillez-vous ?</b> le demande.</li>
+    <li><b class="ui">Priorité d’abord</b> / <b class="ui">Tout à la suite</b> : vos services prioritaires sont appelés avant les autres, ou le client arrivé le plus tôt d’abord. Le choix s’applique au prochain <b class="ui">Client suivant</b>.</li>
+    <li><b class="ui">Appel auto</b> : affiche et annonce chaque nouveau client à l’écran dès que vous le prenez.</li>
+    <li>Les icônes à droite : retour au tableau de bord et déconnexion.</li>
   </ul>
+  <p>Sous la barre, sept compteurs : en attente pour moi, prioritaires, normaux, en attente (tous), mis de côté, servis et annulés aujourd’hui.</p>
   <h3>7.2 Servir un client</h3>
   <ol>
-    <li><b class="ui">Get Next Ticket</b> : le ticket s’affiche (service, heure, guichet).</li>
-    <li><b class="ui">Call on Display</b> l’annonce à l’écran (automatique avec <b class="ui">Auto-call on assign</b>). Recliquez pour rappeler.</li>
-    <li><b class="ui">Work on Ticket</b> : codes de clôture (<b class="ui">Wrap-Up Codes</b>) et note (<b class="ui">Notes</b>) si besoin.</li>
-    <li>Terminez :</li>
+    <li><b class="ui">Client suivant</b> : le ticket s’affiche en grand avec le service, l’heure d’arrivée, l’attente, le temps passé avec vous et l’écran d’appel.</li>
+    <li><b class="ui">Appeler à l’écran</b> l’annonce (automatique avec <b class="ui">Appel auto</b>) ; <b class="ui">Rappeler</b> l’annonce de nouveau.</li>
+    <li>Si besoin, cochez les <b class="ui">Codes de clôture</b> et écrivez une note (<b class="ui">Notes</b>) : ils sont enregistrés avec le ticket.</li>
+    <li>Terminez avec l’un des boutons :</li>
   </ol>
   <table>
-    <thead><tr><th style="width:24%">Bouton</th><th>Quand l’utiliser</th></tr></thead>
+    <thead><tr><th style="width:24%">Bouton (touche)</th><th>Quand l’utiliser</th></tr></thead>
     <tbody>
-      <tr><td><b class="ui">Close Ticket</b></td><td>Le client a été servi.</td></tr>
-      <tr><td><b class="ui">Put on Hold</b></td><td>Le client revient plus tard (document manquant…).</td></tr>
-      <tr><td><b class="ui">Transfer</b></td><td>Le client doit passer par un autre service ou un collègue. Choisissez :
+      <tr><td><b class="ui">Clôturer</b> (C)</td><td>Le client a été servi.</td></tr>
+      <tr><td><b class="ui">Mettre de côté</b> (H)</td><td>Le client revient plus tard (document manquant…).</td></tr>
+      <tr><td><b class="ui">Transférer</b> (T)</td><td>Le client doit passer par un autre service ou un collègue. Choisissez :
         <ul>
-          <li><b class="ui">To a service</b> : le client retourne dans la file de ce service, n’importe lequel de ses agents peut le prendre. Il garde son heure d’arrivée : il passe devant ceux arrivés après lui. Cochez <b class="ui">Urgent</b> s’il doit être servi tout de suite (tête de file). Cochez <b class="ui">Send the customer back to me afterwards</b> pour le récupérer ensuite.</li>
-          <li><b class="ui">To an agent</b> : un collègue précis ; le ticket attend dans sa liste <b class="ui">Transferred</b>.</li>
+          <li><b class="ui">Vers un service</b> : le client retourne dans la file de ce service, n’importe lequel de ses agents peut le prendre. Il garde son heure d’arrivée : il passe devant ceux arrivés après lui. Cochez <b class="ui">Urgent</b> s’il doit être servi tout de suite (tête de file). Cochez <b class="ui">Me renvoyer le client ensuite</b> pour le récupérer ensuite.</li>
+          <li><b class="ui">Vers un agent</b> : un collègue précis ; le client attend dans sa liste <b class="ui">Transférés</b>.</li>
         </ul></td></tr>
-      <tr><td><b class="ui">Send back to …</b></td><td>Visible quand le collègue qui vous a envoyé le client a demandé à le récupérer : le client lui revient et sera servi à son prochain <b class="ui">Get Next Ticket</b>, avant la file. S’il n’est pas connecté (édition Pro, présence des agents), le client passe en tête de la file de son service.</td></tr>
-      <tr><td><b class="ui">Requeue</b></td><td>Remettre dans la file ; si le client s’est trompé de service, choisissez le bon avant de valider.</td></tr>
-      <tr><td><b class="ui">Revoke</b></td><td>Annuler (client parti, erreur).</td></tr>
+      <tr><td><b class="ui">Renvoyer à …</b> (B)</td><td>Visible quand le collègue qui vous a envoyé le client a demandé à le récupérer : le client lui revient et sera servi à son prochain <b class="ui">Client suivant</b>, avant la file. S’il n’est pas connecté (édition Pro, présence des agents), le client passe en tête de la file de son service.</td></tr>
+      <tr><td><b class="ui">Remettre en file</b> (Q)</td><td>Le client attend de nouveau, avec son heure d’arrivée ; s’il s’est trompé de service, choisissez le bon avant de valider.</td></tr>
+      <tr><td><b class="ui">Annuler</b></td><td>Annuler le ticket (client parti, erreur) ; une confirmation est demandée.</td></tr>
     </tbody>
   </table>
-  <div class="note"><strong>Exemple</strong>Un client déclare la perte de sa SIM. L’agent 1 enregistre la nouvelle SIM, puis <b class="ui">Transfer</b> › <b class="ui">To a service</b> › Caisse, en cochant <b class="ui">Send the customer back to me afterwards</b>. N’importe quel caissier encaisse, puis clique <b class="ui">Send back to Agent 1</b> : l’agent 1 retrouve le client à son prochain ticket et termine le dossier.</div>
-  <h3>7.3 Les listes</h3>
-  <figure class="shot"><img src="img/caller-queue.jpg" alt="Liste de la file d’attente avec type et agents possibles" loading="lazy"><figcaption><b class="ui">Queue</b> : chaque ticket en attente, son type pour vous (<b class="ui">Priority</b>, <b class="ui">Regular</b>, <b class="ui">Not Eligible</b>) et les agents qui peuvent le prendre.</figcaption></figure>
+  <figure class="shot"><img src="img/caller-transfer.jpg" alt="Fenêtre Transférer le ticket" loading="lazy"><figcaption><b class="ui">Transférer</b> : vers un service ou vers un agent, avec les options <b class="ui">Urgent</b> et <b class="ui">Me renvoyer le client ensuite</b>.</figcaption></figure>
+  <div class="note"><strong>Exemple</strong>Un client déclare la perte de sa SIM. L’agent 1 enregistre la nouvelle SIM, puis <b class="ui">Transférer</b> › <b class="ui">Vers un service</b> › Caisse, en cochant <b class="ui">Me renvoyer le client ensuite</b>. N’importe quel caissier encaisse, puis clique <b class="ui">Renvoyer à Agent 1</b> : l’agent 1 retrouve le client à son prochain <b class="ui">Client suivant</b> et termine le dossier.</div>
+  <div class="note"><strong>Raccourcis clavier</strong><b class="ui">N</b> client suivant, <b class="ui">R</b> appeler / rappeler, <b class="ui">C</b> clôturer, <b class="ui">H</b> mettre de côté, <b class="ui">T</b> transférer, <b class="ui">Q</b> remettre en file, <b class="ui">B</b> renvoyer, <b class="ui">Échap</b> fermer une fenêtre. Ils ne marchent pas pendant que vous écrivez dans un champ.</div>
+  <h3>7.3 Les listes (à droite)</h3>
   <ul>
-    <li><b class="ui">Hold</b> : vos tickets mis de côté → <b class="ui">Resume</b>.</li>
-    <li><b class="ui">Transferred</b> : les tickets qu’un collègue vous a passés → <b class="ui">Accept &amp; Work</b>. <b class="ui">Back to you</b> marque un client que vous aviez demandé à récupérer : il vous est donné automatiquement à votre prochain <b class="ui">Get Next Ticket</b>.</li>
-    <li><b class="ui">Queue Statistics</b> (à droite) : tickets ouverts, files prioritaire et normale, mis de côté, annulés, clôturés aujourd’hui.</li>
+    <li><b class="ui">File</b> : chaque ticket en attente, son attente, son type pour vous (<b class="ui">Prioritaire</b>, <b class="ui">Normal</b>, <b class="ui">Non</b>) et les agents qui peuvent le prendre. <b class="ui">Seulement les miens</b> cache ceux que vous ne pouvez pas prendre.</li>
+    <li><b class="ui">De côté</b> : vos clients mis de côté → <b class="ui">Reprendre</b>.</li>
+    <li><b class="ui">Transférés</b> : les clients qu’un collègue vous a passés → <b class="ui">Prendre</b>. <b class="ui">Revient vers vous</b> marque un client que vous aviez demandé à récupérer : il vous est donné automatiquement à votre prochain <b class="ui">Client suivant</b>.</li>
+    <li><b class="ui">Messages</b> : les messages entre agents ; écrivez-en un pour tous les agents.</li>
   </ul>
   </section>
 

@@ -5,7 +5,7 @@
 ; (database, configuration, Windows service, firewall). An update keeps the configuration and the data.
 ;
 ; Silent install: BlitQS-<Edition>-Setup.exe /VERYSILENT [/DB=embedded|external /DBHOST=... /DBPORT=3306 /DBNAME=qmsv2 /DBUSER=... /DBPASSWORD=...]
-;                 Pro only: [/LICENCE=C:\path\licence.json]  copies the licence key to C:\ProgramData\BlitQS\config\licence.json
+;                 Pro only: [/LICENCE=C:\path\licence.json]  copies the licence key to C:\ProgramData\BlitQS\licence\licence.json
 ;
 ; Edition (/DEdition=Pro|Community): which folder is installed (dist\BlitQS-Pro or dist\BlitQS-Community) and the
 ; installer's name. Both editions have the same AppId: installing Pro over Community (or back) updates in place.
@@ -330,7 +330,7 @@ begin
     Log('Licence file not found: ' + Src);
     Exit;
   end;
-  Dir := ExpandConstant('{commonappdata}\BlitQS\config');
+  Dir := ExpandConstant('{commonappdata}\BlitQS\licence');
   ForceDirectories(Dir);
   if FileCopy(Src, Dir + '\licence.json', False) then Log('Licence installed from ' + Src)
   else Log('Could not copy the licence from ' + Src);

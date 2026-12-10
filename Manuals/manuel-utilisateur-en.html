@@ -731,44 +731,47 @@
 
   <!-- ============================================================ 7 -->
   <section>
-  <h2 id="agent-caller">7. Agent Caller</h2>
-  <figure class="shot"><img src="img/caller.jpg" alt="Agent Caller while serving ticket 6" loading="lazy"><figcaption>Rakoto’s Agent Caller, serving ticket 6 at Guichet 1.</figcaption></figure>
+  <h2 id="agent-caller">7. Agent workspace (Agent Caller)</h2>
+  <figure class="shot"><img src="img/caller-en.jpg" alt="Agent workspace while serving ticket 1" loading="lazy"><figcaption>The agent workspace: the current customer on the left, the queue and the other lists on the right.</figcaption></figure>
+  <p>The page is shown in English or French: <b class="ui">EN</b> / <b class="ui">FR</b> buttons at the top right (the choice is kept on this PC).</p>
   <h3>7.1 The top bar</h3>
   <ul>
-    <li><b class="ui">Counter</b>: your counter; click to change it (only your allowed counters are offered) or <b class="ui">Leave my counter</b>. At sign-in, the <b class="ui">Where are you working?</b> window asks for it.</li>
-    <li><b class="ui">Ticket Mode</b>: <b class="ui">Priority First</b> (priority services first) or <b class="ui">All as Regular</b>.</li>
-    <li><b class="ui">Shown on</b>: the screens where your calls are shown (set by the administrator, per counter).</li>
-    <li><b class="ui">Auto-call on assign</b>: announce the ticket as soon as you take it.</li>
+    <li><b class="ui">Counter</b> (your counter) and its screens: click to change counter (only your allowed counters are offered) or <b class="ui">Leave my counter</b>. At sign-in, the <b class="ui">Where are you working?</b> window asks for it.</li>
+    <li><b class="ui">Priority first</b> / <b class="ui">All as regular</b>: your priority services are called before the others, or the customer who came first goes first. The choice applies at the next <b class="ui">Next customer</b>.</li>
+    <li><b class="ui">Auto-call</b>: shows and announces each new customer on the screen as soon as you take them.</li>
+    <li>The icons on the right: back to the dashboard, and sign out.</li>
   </ul>
+  <p>Under the bar, seven counts: waiting for me, priority, regular, waiting (all), on hold, served and revoked today.</p>
   <h3>7.2 Serving a customer</h3>
   <ol>
-    <li><b class="ui">Get Next Ticket</b>: the ticket is shown (service, time, counter).</li>
-    <li><b class="ui">Call on Display</b> announces it on the screen (automatic with <b class="ui">Auto-call on assign</b>). Click again to recall.</li>
-    <li><b class="ui">Work on Ticket</b>: wrap-up codes (<b class="ui">Wrap-Up Codes</b>) and a note (<b class="ui">Notes</b>) if needed.</li>
-    <li>Finish:</li>
+    <li><b class="ui">Next customer</b>: the ticket is shown in large type with the service, arrival time, wait, time spent with you and the calling screen.</li>
+    <li><b class="ui">Call on screen</b> announces it (automatic with <b class="ui">Auto-call</b>); <b class="ui">Call again</b> announces it once more.</li>
+    <li>If needed, tick <b class="ui">Wrap-up codes</b> and write a note (<b class="ui">Notes</b>): they are saved with the ticket.</li>
+    <li>Finish with one of the buttons:</li>
   </ol>
   <table>
-    <thead><tr><th style="width:24%">Button</th><th>When to use it</th></tr></thead>
+    <thead><tr><th style="width:24%">Button (key)</th><th>When to use it</th></tr></thead>
     <tbody>
-      <tr><td><b class="ui">Close Ticket</b></td><td>The customer has been served.</td></tr>
-      <tr><td><b class="ui">Put on Hold</b></td><td>The customer will come back later (missing document…).</td></tr>
-      <tr><td><b class="ui">Transfer</b></td><td>The customer must go through another service or a colleague. Choose:
+      <tr><td><b class="ui">Close</b> (C)</td><td>The customer has been served.</td></tr>
+      <tr><td><b class="ui">Put on hold</b> (H)</td><td>The customer will come back later (missing document…).</td></tr>
+      <tr><td><b class="ui">Transfer</b> (T)</td><td>The customer must go through another service or a colleague. Choose:
         <ul>
           <li><b class="ui">To a service</b>: the customer goes back to that service’s queue, and any of its agents can take them. They keep their arrival time, so they pass everyone who came after them. Tick <b class="ui">Urgent</b> if they must be served right away (head of the queue). Tick <b class="ui">Send the customer back to me afterwards</b> to get them back.</li>
-          <li><b class="ui">To an agent</b>: one colleague; the ticket waits in their <b class="ui">Transferred</b> list.</li>
+          <li><b class="ui">To an agent</b>: one colleague; the customer waits in their <b class="ui">Transferred</b> list.</li>
         </ul></td></tr>
-      <tr><td><b class="ui">Send back to …</b></td><td>Shown when the colleague who sent you the customer asked to get them back: the customer returns to them and is served at their next <b class="ui">Get Next Ticket</b>, before the queue. If that colleague is not connected (Pro edition, agent presence), the customer heads the queue of their service.</td></tr>
-      <tr><td><b class="ui">Requeue</b></td><td>Put back in the queue; if the customer chose the wrong service, select the right one before confirming.</td></tr>
-      <tr><td><b class="ui">Revoke</b></td><td>Cancel (customer left, mistake).</td></tr>
+      <tr><td><b class="ui">Send back to …</b> (B)</td><td>Shown when the colleague who sent you the customer asked to get them back: the customer returns to them and is served at their next <b class="ui">Next customer</b>, before the queue. If that colleague is not connected (Pro edition, agent presence), the customer heads the queue of their service.</td></tr>
+      <tr><td><b class="ui">Back to queue</b> (Q)</td><td>The customer waits again, keeping their arrival time; if they chose the wrong service, select the right one before confirming.</td></tr>
+      <tr><td><b class="ui">Revoke</b></td><td>Cancel the ticket (customer left, mistake); you are asked to confirm.</td></tr>
     </tbody>
   </table>
-  <div class="note"><strong>Example</strong>A customer reports a lost SIM. Agent 1 registers the new SIM, then <b class="ui">Transfer</b> › <b class="ui">To a service</b> › Cash desk, ticking <b class="ui">Send the customer back to me afterwards</b>. Any cashier takes the payment, then clicks <b class="ui">Send back to Agent 1</b>: agent 1 gets the customer at their next ticket and finishes the file.</div>
-  <h3>7.3 The lists</h3>
-  <figure class="shot"><img src="img/caller-queue.jpg" alt="Queue list with type and possible agents" loading="lazy"><figcaption><b class="ui">Queue</b>: each waiting ticket, its type for you (<b class="ui">Priority</b>, <b class="ui">Regular</b>, <b class="ui">Not Eligible</b>) and the agents who can take it.</figcaption></figure>
+  <div class="note"><strong>Example</strong>A customer reports a lost SIM. Agent 1 registers the new SIM, then <b class="ui">Transfer</b> › <b class="ui">To a service</b> › Cash desk, ticking <b class="ui">Send the customer back to me afterwards</b>. Any cashier takes the payment, then clicks <b class="ui">Send back to Agent 1</b>: agent 1 gets the customer at their next <b class="ui">Next customer</b> and finishes the file.</div>
+  <div class="note"><strong>Keyboard shortcuts</strong><b class="ui">N</b> next customer, <b class="ui">R</b> call / call again, <b class="ui">C</b> close, <b class="ui">H</b> put on hold, <b class="ui">T</b> transfer, <b class="ui">Q</b> back to queue, <b class="ui">B</b> send back, <b class="ui">Esc</b> close a window. They do not work while you are typing in a field.</div>
+  <h3>7.3 The lists (on the right)</h3>
   <ul>
-    <li><b class="ui">Hold</b>: your tickets on hold → <b class="ui">Resume</b>.</li>
-    <li><b class="ui">Transferred</b>: tickets a colleague passed to you → <b class="ui">Accept &amp; Work</b>. <b class="ui">Back to you</b> marks a customer you asked to get back: they are given to you automatically at your next <b class="ui">Get Next Ticket</b>.</li>
-    <li><b class="ui">Queue Statistics</b> (on the right): open tickets, priority and regular queues, on hold, cancelled, closed today.</li>
+    <li><b class="ui">Queue</b>: each waiting ticket, its wait, its type for you (<b class="ui">Priority</b>, <b class="ui">Regular</b>, <b class="ui">No</b>) and the agents who can take it. <b class="ui">Only mine</b> hides the ones you cannot take.</li>
+    <li><b class="ui">On hold</b>: your customers on hold → <b class="ui">Resume</b>.</li>
+    <li><b class="ui">Transferred</b>: customers a colleague passed to you → <b class="ui">Take</b>. <b class="ui">Back to you</b> marks a customer you asked to get back: they are given to you automatically at your next <b class="ui">Next customer</b>.</li>
+    <li><b class="ui">Messages</b>: messages between agents; write one to all agents.</li>
   </ul>
   </section>
 
