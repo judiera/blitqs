@@ -20,15 +20,23 @@ BlitQS is **open core**. This repository is the free, open-source **Community** 
 - Backup, restore and configuration transfer.
 - Runs on Windows with an embedded database, or against your own MySQL / MariaDB.
 
+## Download
+
+**[⬇ Download the Windows installer (latest release)](https://github.com/judiera/blitqs/releases/latest)**
+
+Run `BlitQS-Community-Setup-<version>-build<n>.exe` as administrator on the PC that will be the server (Windows 10 or 11, 64-bit) and choose **Embedded database**. It installs everything it needs: the database, the .NET runtimes, the Windows service and the firewall rules. At the end it opens the admin; then open `http://<server>:3001/welcome` on the other devices.
+
+The installer is not code-signed yet: if Windows SmartScreen warns you, click **More info**, then **Run anyway**.
+
 ## Getting started
 
-**Option A — Windows installer (recommended).** Build it once, then run it on the server PC:
+**Option A — build the installer yourself:**
 
 ```powershell
 .\packaging\package.ps1
 ```
 
-This produces `dist\installer\BlitQS-Community-Setup-<version>-build<n>.exe`, a turnkey installer that bundles Node.js and the embedded database and sets up the Windows service. It needs [Inno Setup 6](https://jrsoftware.org/isinfo.php) (`winget install JRSoftware.InnoSetup`).
+This produces `dist\installer\BlitQS-Community-Setup-<version>-build<n>.exe`. It needs [Inno Setup 6](https://jrsoftware.org/isinfo.php) (`winget install JRSoftware.InnoSetup`).
 
 **Option B — from source** (for development):
 
@@ -56,7 +64,8 @@ The illustrated user manual (French and English) is in [Manuals/manuel-utilisate
 | Reports, Excel exports, SLA analytics | — | ✓ |
 | Pre-printed tokens, service prefixes | — | ✓ |
 | Native Windows / Android kiosk & screen apps, agent tray | — | ✓ |
-| Ready-made installer and support | — | ✓ |
+| Windows installer | ✓ | ✓ |
+| Support | — | ✓ |
 
 The Pro edition unlocks its modules with an offline licence key. It is distributed separately, under a proprietary licence ([EULA-PRO.md](EULA-PRO.md)).
 
